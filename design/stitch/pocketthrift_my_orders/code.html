@@ -1,0 +1,1024 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders — PocketThrift Curated 1-of-1 Vault</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#89CFF0',
+        'on-accent': '#141414',
+        'charcoal': '#141414',
+        'light-gray': '#F4F4F6',
+        'medium-gray': '#8E8E93',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#141414',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#8E8E93',
+        'light-on-secondary': '#282828',
+        'light-surface': '#F4F4F6',
+        'light-on-surface': '#141414',
+        'light-surface-variant': '#FFFFFF',
+        'light-on-surface-variant': '#141414',
+        'light-outline': '#8E8E93',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'body': ['"Sora"', 'sans-serif'],
+        'label': ['"Sora"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'hover-fade': '200ms',
+        'panel-slide': '250ms',
+      },
+      transitionDelay: {
+        'hover-fade': '0ms',
+        'panel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-fade': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'panel-slide': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-charcoal font-body min-h-[1024px] flex flex-col antialiased selection:bg-accent selection:text-charcoal pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP TICKER BAR: 1-OF-1 SCARCITY RULES (CONSISTENT SHELL) -->
+  <div class="bg-charcoal text-pure-white text-mono-sm font-mono py-2 px-4 border-b border-charcoal flex justify-between items-center tracking-wider uppercase">
+    <div class="flex items-center gap-3">
+      <span class="inline-block w-2 h-2 bg-accent rounded-full animate-ping"></span>
+      <span data-design-text-token="label-sm" class="text-label-sm">Curated Drop 04: &#34;Neo-Subculture&#34; Now Live</span>
+      <span class="text-pure-white/50 hidden md:inline">|</span>
+      <span class="text-accent hidden md:inline font-bold">1 Item = 1 Stock · First Pay First Get (Siapa Cepat Dia Dapat)</span>
+    </div>
+    <div class="flex items-center gap-4 text-pure-white/70">
+      <span class="hover:text-pure-white transition-colors cursor-pointer">Shipping from Jakarta &amp; Bandung</span>
+      <span class="text-pure-white font-bold">IDR (Rp)</span>
+    </div>
+  </div>
+
+  <!-- MAIN APP HEADER (SHELL PARITY WITH ACCESSIBLE LOGO CONTRAST) -->
+  <header class="sticky top-0 z-50 bg-pure-white border-b border-charcoal/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        
+        <!-- BRAND LOGO -->
+        <a href="../homepage/PocketThriftHome.html" class="flex flex-col flex-shrink-0 group">
+          <div class="flex items-center">
+            <span class="font-headline font-extrabold text-headline-lg tracking-tighter text-charcoal uppercase">
+              POCKET
+            </span>
+            <span class="font-headline font-extrabold text-headline-lg tracking-tighter bg-charcoal text-accent px-1.5 py-0.5 ml-1 uppercase">
+              THRIFT
+            </span>
+          </div>
+          <span class="font-mono text-mono-sm uppercase tracking-widest text-charcoal/70 -mt-0.5">
+            Archival &amp; Preloved Vault
+          </span>
+        </a>
+
+        <!-- DEPOP-STYLE SEARCHBAR -->
+        <div class="flex-1 max-w-xl mx-4">
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" action="../catalog/PocketThriftCatalog.html" method="GET" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined absolute left-3.5 text-charcoal/70 text-body-lg pointer-events-none">search</span>
+            <input type="search" aria-label="Search curated preloved items" placeholder="Search by aesthetic, tag, style (e.g. &#39;y2k bolero&#39;, &#39;oversized tee&#39;)..." class="w-full bg-light-surface text-charcoal placeholder-charcoal/60 text-body-sm pl-10 pr-20 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none transition-all">
+            <div class="absolute right-2 flex items-center gap-1">
+              <span class="hidden lg:inline-block font-mono text-mono-sm text-charcoal/70 bg-pure-white px-1.5 py-0.5 border border-charcoal/20">⌘K</span>
+              <button type="submit" aria-label="Submit search" class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal px-2.5 py-1 font-headline text-label-sm uppercase tracking-wider transition-colors">
+                Find
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- RIGHT GLOBAL ACTIONS -->
+        <div class="flex items-center gap-4 sm:gap-6">
+          <nav class="hidden md:flex items-center gap-6">
+            <a href="../homepage/PocketThriftHome.html" class="font-headline font-bold text-label-md uppercase tracking-wider text-charcoal/80 hover:text-charcoal transition-colors py-1">
+              Home
+            </a>
+            <a href="../catalog/PocketThriftCatalog.html" class="font-headline font-bold text-label-md uppercase tracking-wider text-charcoal/80 hover:text-charcoal transition-colors py-1">
+              All Catalog
+            </a>
+            <a href="PocketThriftOrders.html" class="font-headline font-bold text-label-md uppercase tracking-wider text-charcoal border-b-2 border-charcoal py-1">
+              My Orders
+            </a>
+          </nav>
+
+          <div class="h-5 w-0 border-l border-charcoal/30 hidden md:block"></div>
+
+          <!-- USER IDENTITY / LOGIN STATUS -->
+          <div class="flex items-center gap-2 bg-light-surface border border-charcoal/30 px-3 py-1.5">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            <span class="font-mono text-mono-sm text-charcoal font-semibold">reza.pratama@gmail.com</span>
+          </div>
+
+          <!-- CART ICON -->
+          <a href="../checkout/PocketThriftCheckout.html" aria-label="Shopping bag" class="relative p-2 text-charcoal hover:text-accent transition-colors bg-light-surface border border-charcoal">
+            <span class="material-symbols-outlined text-headline-sm">shopping_bag</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB & STATE CONTROLS BAR -->
+  <div class="border-b border-charcoal/20 bg-pure-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      <nav class="flex items-center gap-2 text-label-sm font-mono uppercase text-charcoal/80" aria-label="Breadcrumb">
+        <a href="../homepage/PocketThriftHome.html" class="hover:text-charcoal transition-colors">Home</a>
+        <span class="text-charcoal font-bold">/</span>
+        <span class="text-charcoal font-bold">Order History &amp; Tracking</span>
+      </nav>
+
+      <!-- DEMO STATE TOGGLE BUTTONS (ACTIVE ORDERS vs EMPTY STATE) -->
+      <div class="flex items-center gap-2">
+        <span class="font-mono text-mono-sm text-charcoal/80 uppercase">Demo States:</span>
+        <button id="btn-state-populated" onclick="setOrdersViewState(&#39;populated&#39;)" class="font-mono text-mono-sm px-2.5 py-1 border border-charcoal bg-charcoal text-pure-white transition-colors">
+          1. Active Orders &amp; Detail
+        </button>
+        <button id="btn-state-empty" onclick="setOrdersViewState(&#39;empty&#39;)" class="font-mono text-mono-sm px-2.5 py-1 border border-charcoal/30 bg-pure-white text-charcoal hover:border-charcoal transition-colors">
+          2. Empty State
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+
+    <!-- ======================================================== -->
+    <!-- VIEW A: POPULATED ORDERS VIEW WITH DETAIL PANEL (DEFAULT) -->
+    <!-- ======================================================== -->
+    <div id="orders-view-populated" class="space-y-8">
+
+      <!-- PAGE HEADER TITLE -->
+      <div class="border-b-2 border-charcoal pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="inline-block bg-charcoal text-accent font-mono text-mono-sm px-2 py-0.5 uppercase tracking-wider mb-2">
+            Archival Buyer Dashboard
+          </div>
+          <h1 class="font-headline font-extrabold text-headline-md md:text-headline-lg uppercase text-charcoal">
+            My Orders (Pesanan Saya)
+          </h1>
+          <p class="font-body text-body-sm text-charcoal/80 mt-1">
+            Track verification, shipping, and delivery for your 1-of-1 adopted thrift pieces.
+          </p>
+        </div>
+
+        <!-- FILTER TABS: ALL / MENUNGGU / DIKIRIM / SELESAI -->
+        <div class="flex flex-wrap gap-1 bg-light-surface p-1 border border-charcoal/30">
+          <button type="button" onclick="filterOrdersList(&#39;all&#39;, this)" class="filter-tab-btn font-mono text-mono-sm px-3 py-1.5 uppercase font-bold bg-charcoal text-pure-white border border-charcoal">
+            All (3)
+          </button>
+          <button type="button" onclick="filterOrdersList(&#39;shipping&#39;, this)" class="filter-tab-btn font-mono text-mono-sm px-3 py-1.5 uppercase font-bold bg-pure-white text-charcoal border border-transparent hover:border-charcoal transition-colors">
+            Dikirim (1)
+          </button>
+          <button type="button" onclick="filterOrdersList(&#39;waiting&#39;, this)" class="filter-tab-btn font-mono text-mono-sm px-3 py-1.5 uppercase font-bold bg-pure-white text-charcoal border border-transparent hover:border-charcoal transition-colors">
+            Menunggu (1)
+          </button>
+          <button type="button" onclick="filterOrdersList(&#39;completed&#39;, this)" class="filter-tab-btn font-mono text-mono-sm px-3 py-1.5 uppercase font-bold bg-pure-white text-charcoal border border-transparent hover:border-charcoal transition-colors">
+            Selesai (1)
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-COLUMN SPLIT: ORDERS LIST (5 COLS) + SELECTED ORDER DETAIL VIEW (7 COLS) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- LEFT COLUMN: ORDER CARDS LIST (5 COLS) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center justify-between pb-2 border-b border-charcoal/20">
+            <span class="font-headline font-bold text-label-md uppercase text-charcoal">Select Order to Inspect</span>
+            <span class="font-mono text-mono-sm text-charcoal/70">3 Orders Found</span>
+          </div>
+
+          <!-- ORDER CARD 1 (ACTIVE / DIKIRIM - CURRENTLY SELECTED) -->
+          <article id="order-card-1" onclick="selectOrder(1)" class="order-list-card bg-pure-white border-2 border-charcoal p-5 cursor-pointer hover:border-charcoal transition-all shadow-sm relative">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-mono font-bold text-mono-sm text-charcoal">#PKT-ORD-2024-9182</span>
+                <div class="font-mono text-mono-sm text-charcoal/70">18 Nov 2024 · 14:22 WIB</div>
+              </div>
+              <span class="bg-charcoal text-accent font-headline text-label-sm font-extrabold uppercase px-2.5 py-0.5 tracking-wider border border-charcoal">
+                Dikirim (In Transit)
+              </span>
+            </div>
+
+            <!-- PREVIEW ITEMS ROW -->
+            <div class="mt-4 flex items-center gap-3">
+              <div class="w-12 h-14 bg-light-surface border border-charcoal/20 flex-shrink-0 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDilYPdZTn42BZm2RpvzVnQmQzAVZuutaYUqz_tBLsnWQnng3kqIZZfPcnFWzhlDI_ky0sl-jzOZc1d9q2AkLheKRnGZYF1aAiL-K7KaSZCETrRVuo3hgLW5kKhipsqOHy8MzqsUOypYVLqn_tdaDHF5fnLuHXk3PHnv3lR-Rj_Dn-fYiyEqspZNORtoPOBBLe4TBnki5x9g39Y8STF9mnkbJUuiv7DW4Ay5TFqRmv0cxvLGnG3N4qDjTG1YQ" alt="Plaid Shacket" class="w-full h-full object-cover">
+              </div>
+              <div class="w-12 h-14 bg-light-surface border border-charcoal/20 flex-shrink-0 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5P6G_fQmtKszvi4NnG9p7GPNqyq6vXElhvBPaK6SgAsif8w33jtysGpIkWOeeS1HR6P-vhN__r6qcVjQLIDEVDgQZIBb01Cp_7A_waRSxH_rZUMAns3AHy8ZufI81xKlsuFV7hOVpHEQDBRe4HzlzqHlWWfZnvw-rUkMvKB3HdAc8e_BDyjBVhmuQIZrsfbxM0IyOBYKzSSxLX8fyW3H6uInNZbYvuet2ewpIk63SQvBIg8mtI_Q6ucO1" alt="Cargo Pants" class="w-full h-full object-cover">
+              </div>
+              <div class="text-body-sm text-charcoal/80">
+                <div class="font-headline font-bold text-label-md uppercase text-charcoal truncate max-w-[200px]">
+                  Deconstructed Plaid Shacket +1
+                </div>
+                <div class="font-mono text-mono-sm text-charcoal/70">2 Items · 1-of-1 Adopted</div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between">
+              <div>
+                <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Total Amount</span>
+                <div class="font-mono font-bold text-body-lg text-charcoal">Rp 618.000</div>
+              </div>
+              <div class="flex items-center gap-1 font-headline text-label-sm uppercase font-bold text-charcoal group">
+                <span>View Details</span>
+                <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ORDER CARD 2 (MENUNGGU PEMBAYARAN) -->
+          <article id="order-card-2" onclick="selectOrder(2)" class="order-list-card bg-pure-white border border-charcoal/30 p-5 cursor-pointer hover:border-charcoal transition-all">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-mono font-bold text-mono-sm text-charcoal">#PKT-ORD-2024-9170</span>
+                <div class="font-mono text-mono-sm text-charcoal/70">18 Nov 2024 · 09:15 WIB</div>
+              </div>
+              <span class="bg-light-surface text-charcoal font-headline text-label-sm font-bold uppercase px-2.5 py-0.5 tracking-wider border border-charcoal/40">
+                Menunggu Pembayaran
+              </span>
+            </div>
+
+            <!-- PREVIEW ITEMS ROW -->
+            <div class="mt-4 flex items-center gap-3">
+              <div class="w-12 h-14 bg-light-surface border border-charcoal/20 flex-shrink-0 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8cB4v9tyM2SxRGyCYrEEq0fdUYlK4vke1mbjAvoTcXoqsN_mhe8XPF-FE5_uGexLVoIT8PTgtarNydpFg6lh1m-PEpzh8wrgVYubpj_XyGUSgHy8vXYxfHZd4BYPCiYj09vxU02MNxqVCiuOfHM5cBwPtoUXgkIOcBRds1cNEUmjVZLwQqt0dw-mDK3KaqaHvMaM52GatirZcPx91DAULJwawexOvU-EEIhVbIOSMYMKYzmbtk6f6dHs" alt="Subculture Mesh Longsleeve" class="w-full h-full object-cover">
+              </div>
+              <div class="text-body-sm text-charcoal/80">
+                <div class="font-headline font-bold text-label-md uppercase text-charcoal truncate max-w-[200px]">
+                  Subculture Distressed Mesh Top
+                </div>
+                <div class="font-mono text-mono-sm text-charcoal/70">1 Item · Lock Timer Active</div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between">
+              <div>
+                <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Total Amount</span>
+                <div class="font-mono font-bold text-body-lg text-charcoal">Rp 193.000</div>
+              </div>
+              <div class="flex items-center gap-1 font-headline text-label-sm uppercase font-bold text-charcoal/70">
+                <span>View Details</span>
+                <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ORDER CARD 3 (SELESAI / DELIVERED ARCHIVE) -->
+          <article id="order-card-3" onclick="selectOrder(3)" class="order-list-card bg-pure-white border border-charcoal/30 p-5 cursor-pointer hover:border-charcoal transition-all">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-mono font-bold text-mono-sm text-charcoal">#PKT-ORD-2024-8742</span>
+                <div class="font-mono text-mono-sm text-charcoal/70">04 Nov 2024 · 18:40 WIB</div>
+              </div>
+              <span class="bg-charcoal text-pure-white font-headline text-label-sm font-bold uppercase px-2.5 py-0.5 tracking-wider border border-charcoal">
+                Selesai (Delivered)
+              </span>
+            </div>
+
+            <!-- PREVIEW ITEMS ROW -->
+            <div class="mt-4 flex items-center gap-3">
+              <div class="w-12 h-14 bg-light-surface border border-charcoal/20 flex-shrink-0 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjMeBfjE0SCs8tvDP3qqvVBbdRdLD5KOo26MQBcTe0gsCMlNZ0B-0a1n361oURHk8s8KPiAs-x1iNWmxyTo7HK79opaM-8y4MdW5Lx4bXBDFKCnF2lTNEMzkriHS8FagG5QyO8d5Zi509rX5wc_0MdIjzfCH7vVwEJUKFpPok8Z4oP6pbc8BvRNL_DhlbvN7Z65GW9sXM7xcJQ8PwX_vr3MJNe-PWo28lE-3jCLKV4tAMWPUZsym0gVB0" alt="Combat Platform Boots" class="w-full h-full object-cover">
+              </div>
+              <div class="text-body-sm text-charcoal/80">
+                <div class="font-headline font-bold text-label-md uppercase text-charcoal truncate max-w-[200px]">
+                  Streetech Chunky Lugged Boots
+                </div>
+                <div class="font-mono text-mono-sm text-charcoal/70">1 Item · Adopted &amp; Archived</div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between">
+              <div>
+                <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Total Amount</span>
+                <div class="font-mono font-bold text-body-lg text-charcoal">Rp 468.000</div>
+              </div>
+              <div class="flex items-center gap-1 font-headline text-label-sm uppercase font-bold text-charcoal/70">
+                <span>View Details</span>
+                <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- RIGHT COLUMN: DETAILED ORDER INSPECTION PANEL (7 COLS STICKY) -->
+        <div class="lg:col-span-7 sticky top-28 space-y-6">
+
+          <!-- ORDER DETAIL MAIN CONTAINER -->
+          <div class="bg-pure-white border-2 border-charcoal p-6 md:p-8 shadow-sm">
+            
+            <!-- HEADER BAR OF DETAIL VIEW -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-charcoal/20">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="detail-order-id" class="font-mono font-bold text-headline-sm text-charcoal">
+                    #PKT-ORD-2024-9182
+                  </span>
+                  <button type="button" onclick="copyText(&#39;PKT-ORD-2024-9182&#39;, &#39;Order ID copied!&#39;)" class="text-charcoal/60 hover:text-charcoal transition-colors p-1" title="Copy Order ID">
+                    <span class="material-symbols-outlined text-body-lg">content_copy</span>
+                  </button>
+                </div>
+                <div id="detail-order-date" class="font-mono text-mono-sm text-charcoal/70 mt-0.5">
+                  Ordered on 18 Nov 2024, 14:22 WIB · Via QRIS Instant
+                </div>
+              </div>
+
+              <div id="detail-status-badge">
+                <span class="bg-charcoal text-accent font-headline text-label-sm font-extrabold uppercase px-3 py-1 tracking-wider border border-charcoal">
+                  Dikirim (In Transit)
+                </span>
+              </div>
+            </div>
+
+            <!-- ======================================================== -->
+            <!-- 4-STEP STATUS STEPPER: MENUNGGU -> DIBUAT -> DIKIRIM -> SELESAI -->
+            <!-- ======================================================== -->
+            <section class="py-8 border-b border-charcoal/20" aria-label="Order progress">
+              <div class="font-mono text-mono-sm uppercase text-charcoal/80 mb-6 font-semibold">
+                Fulfillment Milestones (Status Progres)
+              </div>
+
+              <!-- STEPPER CONTAINER -->
+              <div class="relative">
+                <!-- STEPPER BACKGROUND TRACK -->
+                <div class="absolute top-4 left-6 right-6 h-0.5 bg-charcoal/20 -z-0"></div>
+                <!-- STEPPER ACTIVE TRACK (PROGRESS TO STEP 3: DIKIRIM = ~68%) -->
+                <div id="stepper-progress-fill" class="absolute top-4 left-6 h-0.5 bg-charcoal -z-0 transition-all duration-500" style="width: 68%;"></div>
+
+                <!-- 4 STEP NODES -->
+                <div class="grid grid-cols-4 gap-2 relative z-10 text-center">
+
+                  <!-- STEP 1: MENUNGGU PEMBAYARAN (COMPLETED) -->
+                  <div id="step-node-1" class="flex flex-col items-center">
+                    <div class="w-8 h-8 rounded-full bg-charcoal text-pure-white flex items-center justify-center font-mono text-mono-sm font-bold border-2 border-charcoal">
+                      <span class="material-symbols-outlined text-body-md font-bold">check</span>
+                    </div>
+                    <div class="mt-2 font-headline font-bold text-label-sm uppercase text-charcoal">
+                      Menunggu
+                    </div>
+                    <span class="font-mono text-mono-sm text-charcoal/80 hidden sm:block">Pembayaran</span>
+                    <span class="font-mono text-mono-sm text-charcoal/70 mt-0.5">14:22 WIB</span>
+                  </div>
+
+                  <!-- STEP 2: PESANAN DIBUAT / VERIFIKASI (COMPLETED) -->
+                  <div id="step-node-2" class="flex flex-col items-center">
+                    <div class="w-8 h-8 rounded-full bg-charcoal text-pure-white flex items-center justify-center font-mono text-mono-sm font-bold border-2 border-charcoal">
+                      <span class="material-symbols-outlined text-body-md font-bold">check</span>
+                    </div>
+                    <div class="mt-2 font-headline font-bold text-label-sm uppercase text-charcoal">
+                      Pesanan
+                    </div>
+                    <span class="font-mono text-mono-sm text-charcoal/80 hidden sm:block">Dibuat</span>
+                    <span class="font-mono text-mono-sm text-charcoal/70 mt-0.5">14:35 WIB</span>
+                  </div>
+
+                  <!-- STEP 3: DIKIRIM (CURRENTLY ACTIVE) -->
+                  <div id="step-node-3" class="flex flex-col items-center">
+                    <div class="w-8 h-8 rounded-full bg-accent text-charcoal flex items-center justify-center font-mono text-mono-sm font-bold border-2 border-charcoal animate-pulse">
+                      <span class="material-symbols-outlined text-body-md font-bold">local_shipping</span>
+                    </div>
+                    <div class="mt-2 font-headline font-extrabold text-label-sm uppercase text-charcoal">
+                      Dikirim
+                    </div>
+                    <span class="font-mono text-mono-sm text-charcoal font-semibold hidden sm:block">In Transit</span>
+                    <span class="font-mono text-mono-sm text-charcoal/80 mt-0.5">16:10 WIB</span>
+                  </div>
+
+                  <!-- STEP 4: SELESAI (PENDING - WCAG COMPLIANT TEXT CONTRAST) -->
+                  <div id="step-node-4" class="flex flex-col items-center">
+                    <div class="w-8 h-8 rounded-full bg-pure-white text-charcoal flex items-center justify-center font-mono text-mono-sm font-bold border-2 border-charcoal">
+                      4
+                    </div>
+                    <div class="mt-2 font-headline font-semibold text-label-sm uppercase text-charcoal">
+                      Selesai
+                    </div>
+                    <span class="font-mono text-mono-sm text-charcoal/80 hidden sm:block">Delivered</span>
+                    <span class="font-mono text-mono-sm text-charcoal/70 mt-0.5">Estimated 19 Nov</span>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- TRACKING NUMBER & LIVE COURIER STATUS BOX -->
+              <div id="tracking-info-box" class="mt-8 bg-light-surface border-2 border-charcoal p-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div class="font-mono text-mono-sm uppercase text-charcoal/70">Nomor Resi Pengiriman (Tracking Number)</div>
+                    <div class="flex items-center gap-2 mt-1">
+                      <span class="material-symbols-outlined text-headline-sm text-charcoal">inventory_2</span>
+                      <span id="detail-tracking-number" class="font-mono font-bold text-headline-sm text-charcoal tracking-wider">
+                        JT918239014ID
+                      </span>
+                      <button type="button" onclick="copyText(&#39;JT918239014ID&#39;, &#39;Tracking number copied!&#39;)" class="bg-pure-white border border-charcoal/40 px-2 py-0.5 font-mono text-mono-sm hover:bg-accent transition-colors">
+                        Copy
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="text-left sm:text-right">
+                    <span class="font-mono text-mono-sm uppercase text-charcoal/70">Courier Partner</span>
+                    <div class="font-headline font-bold text-label-md text-charcoal">J&amp;T Express Regular</div>
+                  </div>
+                </div>
+
+                <!-- LATEST TELEMETRY EVENT -->
+                <div class="mt-3 pt-3 border-t border-charcoal/10 flex items-start gap-2 text-body-sm text-charcoal/80">
+                  <span class="material-symbols-outlined text-body-lg text-charcoal flex-shrink-0 mt-0.5">location_on</span>
+                  <div>
+                    <strong>Latest Event:</strong> [Jakarta Gateway DC] Paket sedang dibawa kurir menuju alamat tujuan (Hub Senopati).
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION: ORDERED 1-OF-1 ITEMS LIST -->
+            <section class="py-6 border-b border-charcoal/20">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-headline font-bold text-headline-sm uppercase text-charcoal">
+                  Adopted Pieces (<span id="detail-items-count">2</span>)
+                </h2>
+                <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Curated 1-of-1 Inventory</span>
+              </div>
+
+              <!-- ITEMS LIST -->
+              <div id="detail-items-list" class="space-y-4">
+                
+                <!-- ITEM A -->
+                <div class="flex items-start justify-between gap-4 p-3 bg-light-surface border border-charcoal/20">
+                  <div class="flex items-start gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDilYPdZTn42BZm2RpvzVnQmQzAVZuutaYUqz_tBLsnWQnng3kqIZZfPcnFWzhlDI_ky0sl-jzOZc1d9q2AkLheKRnGZYF1aAiL-K7KaSZCETrRVuo3hgLW5kKhipsqOHy8MzqsUOypYVLqn_tdaDHF5fnLuHXk3PHnv3lR-Rj_Dn-fYiyEqspZNORtoPOBBLe4TBnki5x9g39Y8STF9mnkbJUuiv7DW4Ay5TFqRmv0cxvLGnG3N4qDjTG1YQ" alt="Plaid Shacket" class="w-16 h-20 object-cover border border-charcoal/20">
+                    <div>
+                      <div class="inline-block bg-charcoal text-accent font-mono text-mono-sm px-1.5 py-0.2 leading-none uppercase">
+                        ADOPTED
+                      </div>
+                      <h3 class="font-headline font-bold text-label-md uppercase text-charcoal mt-1">
+                        Deconstructed Plaid Shacket
+                      </h3>
+                      <div class="font-mono text-mono-sm text-charcoal/70 mt-0.5">
+                        SKU: #ST-8840 · Size: Boxy M-L (Pit-to-pit 62cm)
+                      </div>
+                      <div class="font-body text-body-sm text-charcoal/80">
+                        Condition: 9.5/10 (Mint vintage)
+                      </div>
+                    </div>
+                  </div>
+                  <span class="font-mono font-bold text-body-lg text-charcoal">Rp 320.000</span>
+                </div>
+
+                <!-- ITEM B -->
+                <div class="flex items-start justify-between gap-4 p-3 bg-light-surface border border-charcoal/20">
+                  <div class="flex items-start gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5P6G_fQmtKszvi4NnG9p7GPNqyq6vXElhvBPaK6SgAsif8w33jtysGpIkWOeeS1HR6P-vhN__r6qcVjQLIDEVDgQZIBb01Cp_7A_waRSxH_rZUMAns3AHy8ZufI81xKlsuFV7hOVpHEQDBRe4HzlzqHlWWfZnvw-rUkMvKB3HdAc8e_BDyjBVhmuQIZrsfbxM0IyOBYKzSSxLX8fyW3H6uInNZbYvuet2ewpIk63SQvBIg8mtI_Q6ucO1" alt="Parachute Cargo" class="w-16 h-20 object-cover border border-charcoal/20">
+                    <div>
+                      <div class="inline-block bg-charcoal text-accent font-mono text-mono-sm px-1.5 py-0.2 leading-none uppercase">
+                        ADOPTED
+                      </div>
+                      <h3 class="font-headline font-bold text-label-md uppercase text-charcoal mt-1">
+                        Cyber Parachute Cargo Pants
+                      </h3>
+                      <div class="font-mono text-mono-sm text-charcoal/70 mt-0.5">
+                        SKU: #CG-3129 · Size: Waist 28-32 Adj (Length 104cm)
+                      </div>
+                      <div class="font-body text-body-sm text-charcoal/80">
+                        Condition: 9/10 (Tactical ripstop)
+                      </div>
+                    </div>
+                  </div>
+                  <span class="font-mono font-bold text-body-lg text-charcoal">Rp 280.000</span>
+                </div>
+
+              </div>
+            </section>
+
+            <!-- SECTION: PAYMENT PROOF & TRANSACTION LEDGER -->
+            <section class="py-6 border-b border-charcoal/20">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-headline font-bold text-headline-sm uppercase text-charcoal">
+                  Payment Verification &amp; Proof
+                </h2>
+                <span class="bg-charcoal text-pure-white font-mono text-mono-sm px-2 py-0.5 uppercase">
+                  Verified by Admin
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                
+                <!-- PAYMENT PROOF THUMBNAIL / CARD -->
+                <div class="bg-light-surface border border-charcoal/30 p-3 flex items-center gap-3">
+                  <div class="w-14 h-16 bg-pure-white border border-charcoal/30 flex items-center justify-center flex-shrink-0">
+                    <span class="material-symbols-outlined text-headline-md text-charcoal">receipt_long</span>
+                  </div>
+                  <div>
+                    <div class="font-mono text-mono-sm font-bold text-charcoal truncate max-w-[180px]">
+                      receipt_qris_pkt9182.jpg
+                    </div>
+                    <div class="font-mono text-mono-sm text-charcoal/70">
+                      Uploaded: 18 Nov, 14:24 WIB
+                    </div>
+                    <button type="button" onclick="openReceiptModal()" class="font-mono text-mono-sm text-charcoal underline hover:text-accent transition-colors mt-1 block">
+                      View Receipt Fullscreen
+                    </button>
+                  </div>
+                </div>
+
+                <!-- DESTINATION SUMMARY -->
+                <div class="bg-light-surface border border-charcoal/30 p-3">
+                  <div class="font-mono text-mono-sm uppercase text-charcoal/70">Shipping To</div>
+                  <div class="font-headline font-bold text-label-md text-charcoal mt-1">Reza Pratama (+62 812-8923-4410)</div>
+                  <p class="font-body text-body-sm text-charcoal/80 mt-0.5 truncate">
+                    Jl. Senopati No. 42B, Kebayoran Baru, Jakarta Selatan 12190
+                  </p>
+                </div>
+
+              </div>
+            </section>
+
+            <!-- SECTION: PRICE BREAKDOWN & RECEIPT TOTAL (CENTERED ROW ALIGNMENT) -->
+            <div class="pt-6 space-y-2 font-body text-body-sm">
+              <div class="flex justify-between items-center text-charcoal/80">
+                <span>Subtotal Items (2 pcs)</span>
+                <span class="font-mono font-semibold text-charcoal">Rp 600.000</span>
+              </div>
+              <div class="flex justify-between items-center text-charcoal/80">
+                <span>Shipping Fee (J&amp;T Regular)</span>
+                <span class="font-mono font-semibold text-charcoal">Rp 18.000</span>
+              </div>
+              <div class="flex justify-between items-center text-charcoal/80">
+                <span>Eco-Packaging &amp; Vault Curation</span>
+                <span class="font-mono font-semibold text-charcoal">Included</span>
+              </div>
+              <div class="pt-4 border-t-2 border-charcoal flex justify-between items-center">
+                <div>
+                  <span class="font-headline font-extrabold text-label-md uppercase text-charcoal">Paid in Full</span>
+                  <span class="block font-mono text-mono-sm text-charcoal/70">Settled via QRIS ID1020394857182</span>
+                </div>
+                <span id="detail-grand-total" class="font-mono font-extrabold text-headline-md text-charcoal tabular-nums">
+                  Rp 618.000
+                </span>
+              </div>
+            </div>
+
+            <!-- ACTION FOOTER: CONFIRM ARRIVAL / HELP -->
+            <div class="mt-8 pt-6 border-t border-charcoal/20 flex flex-col sm:flex-row gap-3">
+              <button type="button" onclick="alert(&#39;Pesanan dikonfirmasi selesai. Terima kasih telah mengadopsi 1-of-1 archival piece PocketThrift!&#39;)" class="flex-1 bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-md uppercase py-3.5 px-4 border-2 border-charcoal transition-all text-center focus-visible:ring-2 focus-visible:ring-charcoal">
+                Konfirmasi Pesanan Diterima (Selesai)
+              </button>
+              <a href="https://wa.me/6281299887711" target="_blank" class="bg-pure-white text-charcoal hover:bg-light-surface font-headline font-bold text-label-md uppercase py-3.5 px-4 border border-charcoal transition-all flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-charcoal">
+                <span class="material-symbols-outlined text-body-lg">support_agent</span>
+                <span>Bantuan Admin</span>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- VIEW B: EMPTY STATE VIEW (TOGGLEABLE) -->
+    <!-- ======================================================== -->
+    <div id="orders-view-empty" class="hidden space-y-8">
+      <div class="bg-pure-white border-2 border-charcoal p-12 md:p-16 text-center max-w-2xl mx-auto">
+        <div class="w-16 h-16 bg-light-surface text-charcoal mx-auto flex items-center justify-center border-2 border-charcoal mb-4">
+          <span class="material-symbols-outlined text-headline-lg">receipt_long</span>
+        </div>
+
+        <div class="inline-block bg-charcoal text-pure-white font-mono text-mono-sm px-2.5 py-0.5 uppercase tracking-wider mb-2">
+          No Orders Yet
+        </div>
+
+        <h2 class="font-headline font-extrabold text-headline-md uppercase text-charcoal">
+          Belum Ada Pesanan Dibuat
+        </h2>
+
+        <p class="font-body text-body-md text-charcoal/80 mt-2 max-w-md mx-auto">
+          Kamu belum memiliki riwayat pesanan aktif maupun selesai di PocketThrift. Koleksi 1-of-1 preloved drop harian kami selalu diperbarui—temukan piece unikmu sekarang!
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="../catalog/PocketThriftCatalog.html" class="w-full sm:w-auto bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-md uppercase px-8 py-3.5 border-2 border-charcoal transition-all text-center">
+            Explore Catalog Drops
+          </a>
+          <a href="../homepage/PocketThriftHome.html" class="w-full sm:w-auto bg-pure-white text-charcoal hover:bg-light-surface font-headline font-bold text-label-md uppercase px-6 py-3.5 border border-charcoal transition-all text-center">
+            Back to Home
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- RECEIPT FULLSCREEN MODAL OVERLAY -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-pure-white border-2 border-charcoal max-w-md w-full p-6 text-center shadow-2xl relative">
+      <button type="button" onclick="closeReceiptModal()" class="absolute top-4 right-4 text-charcoal hover:text-accent font-mono text-mono-sm p-1" aria-label="Close receipt modal">
+        <span class="material-symbols-outlined text-headline-sm">close</span>
+      </button>
+
+      <div class="font-mono text-mono-sm text-charcoal/70 uppercase">Digital Payment Proof</div>
+      <h3 class="font-headline font-extrabold text-headline-sm uppercase text-charcoal mt-1">
+        QRIS Transfer Receipt
+      </h3>
+
+      <div class="mt-4 p-4 bg-light-surface border border-charcoal/20 text-left font-mono text-mono-sm space-y-2">
+        <div class="flex justify-between">
+          <span class="text-charcoal/70">Merchant:</span>
+          <strong class="text-charcoal">POCKETTHRIFT INDONESIA</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-charcoal/70">Transaction Date:</span>
+          <span class="text-charcoal">18 Nov 2024, 14:24 WIB</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-charcoal/70">Ref Number:</span>
+          <span class="text-charcoal">QRIS-20241118-8921</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-charcoal/70">Status:</span>
+          <span class="bg-charcoal text-accent font-bold px-1.5 py-0.5">BERHASIL / SETTLED</span>
+        </div>
+        <div class="pt-2 border-t border-charcoal/20 flex justify-between font-bold text-body-md text-charcoal">
+          <span>Total Paid:</span>
+          <span>Rp 618.000</span>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <button type="button" onclick="closeReceiptModal()" class="w-full bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-md uppercase py-3 border-2 border-charcoal transition-colors">
+          Close Inspection
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="copy-toast" class="fixed bottom-6 right-6 bg-charcoal text-accent border-2 border-accent px-4 py-2 font-mono text-mono-sm uppercase font-bold shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none z-50">
+    Copied to clipboard!
+  </div>
+
+  <!-- MAIN FOOTER (SHELL PARITY WITH HOMEPAGE & CATALOG) -->
+  <footer class="bg-charcoal text-pure-white border-t border-charcoal pt-16 pb-12 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- GIANT BRAND STATEMENT WORDMARK (STREETECH REFERENCE) -->
+      <div class="pb-12 border-b border-pure-white/10">
+        <h2 class="font-headline font-extrabold text-[44px] sm:text-[68px] lg:text-[104px] leading-none tracking-tighter text-accent uppercase select-none">
+          POCKETTHRIFT
+        </h2>
+        <div class="flex flex-wrap items-center justify-between gap-4 mt-4 font-mono text-mono-sm text-pure-white/70">
+          <span class="uppercase tracking-widest">Preloved · Curated · 1-of-1 Vault</span>
+          <span class="text-accent uppercase tracking-widest">Jakarta / Bandung / Tokyo Archival</span>
+        </div>
+      </div>
+
+      <!-- FOOTER COLUMNS -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 py-12 border-b border-pure-white/10">
+        <div>
+          <h3 class="font-headline font-bold text-label-md uppercase text-pure-white tracking-wider mb-4">
+            Curated Rules
+          </h3>
+          <ul class="space-y-2 font-body text-body-sm text-pure-white/70">
+            <li>1 Item = 1 Stock (No Restock)</li>
+            <li>First Pay First Get Policy</li>
+            <li>15-Minute Vault Payment Lock</li>
+            <li>Adopted / Sold Transparency</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-headline font-bold text-label-md uppercase text-pure-white tracking-wider mb-4">
+            Aesthetic Styles
+          </h3>
+          <ul class="space-y-2 font-body text-body-sm text-pure-white/70">
+            <li><a href="../catalog/PocketThriftCatalog.html?style=girly" class="hover:text-accent transition-colors">Acubi &amp; Subculture</a></li>
+            <li><a href="../catalog/PocketThriftCatalog.html?style=y2k" class="hover:text-accent transition-colors">Cyber Y2K &amp; Grunge</a></li>
+            <li><a href="../catalog/PocketThriftCatalog.html?style=oversize" class="hover:text-accent transition-colors">Boxy Oversized Vintage</a></li>
+            <li><a href="../catalog/PocketThriftCatalog.html?style=sporty" class="hover:text-accent transition-colors">Tactical Streetech</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-headline font-bold text-label-md uppercase text-pure-white tracking-wider mb-4">
+            Customer Care
+          </h3>
+          <ul class="space-y-2 font-body text-body-sm text-pure-white/70">
+            <li>WhatsApp: +62 812-9988-7711</li>
+            <li>Hours: Mon–Sun, 10:00–22:00 WIB</li>
+            <li>Instant Courier &amp; J&amp;T Express</li>
+            <li>Condition &amp; Sizing Guide</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-headline font-bold text-label-md uppercase text-pure-white tracking-wider mb-4">
+            Vault Newsletter
+          </h3>
+          <p class="font-body text-body-sm text-pure-white/70 mb-3">
+            Dapatkan notifikasi drop 15 menit lebih awal sebelum item dipublish ke publik.
+          </p>
+          <div class="flex">
+            <input type="email" placeholder="Your email address..." class="w-full bg-pure-white/10 text-pure-white placeholder-pure-white/40 text-body-sm px-3 py-2 border border-pure-white/20 focus:border-accent focus:bg-pure-white/20 focus-visible:ring-2 focus-visible:ring-accent outline-none rounded-none">
+            <button type="button" class="bg-accent text-charcoal hover:bg-pure-white font-headline text-label-sm uppercase px-4 py-2 font-bold transition-colors">
+              Join
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COPYRIGHT & LEGAL -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-mono-sm text-pure-white/50">
+        <div>
+          © 2024 PocketThrift Indonesia. All pieces are one-of-one preloved.
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#terms" class="hover:text-pure-white transition-colors">Syarat &amp; Ketentuan</a>
+          <a href="#privacy" class="hover:text-pure-white transition-colors">Kebijakan Privasi</a>
+          <a href="#shipping" class="hover:text-pure-white transition-colors">Kebijakan Pengiriman</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- CONTROLLERS: ORDER SWITCHER, FILTER TABS, CLIPBOARD -->
+  <script data-stitch-original-script="33cdc563d018644e===../../images/item_jacket_front.jpg|||3d19d68988bbfca0===../../images/item_cargo_front.jpg|||b5fa4408ce8dd183===../../images/item_mesh_front.jpg|||13dd19682b0b1beb===../../images/item_boots_front.jpg">
+    const orderData = {
+      1: {
+        id: "#PKT-ORD-2024-9182",
+        date: "Ordered on 18 Nov 2024, 14:22 WIB · Via QRIS Instant",
+        statusBadge: `<span class="bg-charcoal text-accent font-headline text-label-sm font-extrabold uppercase px-3 py-1 tracking-wider border border-charcoal">Dikirim (In Transit)</span>`,
+        step: 3,
+        stepProgress: "68%",
+        trackingNumber: "JT918239014ID",
+        courier: "J&T Express Regular",
+        eventText: "<strong>Latest Event:</strong> [Jakarta Gateway DC] Paket sedang dibawa kurir menuju alamat hub Senopati.",
+        itemsCount: 2,
+        grandTotal: "Rp 618.000",
+        itemsHtml: `
+          <div class="flex items-start justify-between gap-4 p-3 bg-light-surface border border-charcoal/20">
+            <div class="flex items-start gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDilYPdZTn42BZm2RpvzVnQmQzAVZuutaYUqz_tBLsnWQnng3kqIZZfPcnFWzhlDI_ky0sl-jzOZc1d9q2AkLheKRnGZYF1aAiL-K7KaSZCETrRVuo3hgLW5kKhipsqOHy8MzqsUOypYVLqn_tdaDHF5fnLuHXk3PHnv3lR-Rj_Dn-fYiyEqspZNORtoPOBBLe4TBnki5x9g39Y8STF9mnkbJUuiv7DW4Ay5TFqRmv0cxvLGnG3N4qDjTG1YQ" alt="Plaid Shacket" class="w-16 h-20 object-cover border border-charcoal/20">
+              <div>
+                <div class="inline-block bg-charcoal text-accent font-mono text-mono-sm px-1.5 py-0.2 leading-none uppercase">ADOPTED</div>
+                <h3 class="font-headline font-bold text-label-md uppercase text-charcoal mt-1">Deconstructed Plaid Shacket</h3>
+                <div class="font-mono text-mono-sm text-charcoal/70 mt-0.5">SKU: #ST-8840 · Size: Boxy M-L (Pit-to-pit 62cm)</div>
+                <div class="font-body text-body-sm text-charcoal/80">Condition: 9.5/10 (Mint vintage)</div>
+              </div>
+            </div>
+            <span class="font-mono font-bold text-body-lg text-charcoal">Rp 320.000</span>
+          </div>
+          <div class="flex items-start justify-between gap-4 p-3 bg-light-surface border border-charcoal/20">
+            <div class="flex items-start gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5P6G_fQmtKszvi4NnG9p7GPNqyq6vXElhvBPaK6SgAsif8w33jtysGpIkWOeeS1HR6P-vhN__r6qcVjQLIDEVDgQZIBb01Cp_7A_waRSxH_rZUMAns3AHy8ZufI81xKlsuFV7hOVpHEQDBRe4HzlzqHlWWfZnvw-rUkMvKB3HdAc8e_BDyjBVhmuQIZrsfbxM0IyOBYKzSSxLX8fyW3H6uInNZbYvuet2ewpIk63SQvBIg8mtI_Q6ucO1" alt="Parachute Cargo" class="w-16 h-20 object-cover border border-charcoal/20">
+              <div>
+                <div class="inline-block bg-charcoal text-accent font-mono text-mono-sm px-1.5 py-0.2 leading-none uppercase">ADOPTED</div>
+                <h3 class="font-headline font-bold text-label-md uppercase text-charcoal mt-1">Cyber Parachute Cargo Pants</h3>
+                <div class="font-mono text-mono-sm text-charcoal/70 mt-0.5">SKU: #CG-3129 · Size: Waist 28-32 Adj (Length 104cm)</div>
+                <div class="font-body text-body-sm text-charcoal/80">Condition: 9/10 (Tactical ripstop)</div>
+              </div>
+            </div>
+            <span class="font-mono font-bold text-body-lg text-charcoal">Rp 280.000</span>
+          </div>
+        `
+      },
+      2: {
+        id: "#PKT-ORD-2024-9170",
+        date: "Ordered on 18 Nov 2024, 09:15 WIB · Via BCA Virtual Account",
+        statusBadge: `<span class="bg-light-surface text-charcoal font-headline text-label-sm font-bold uppercase px-3 py-1 tracking-wider border border-charcoal/40">Menunggu Pembayaran</span>`,
+        step: 1,
+        stepProgress: "12%",
+        trackingNumber: "Awaiting Payment Verification",
+        courier: "SiCepat BEST (Pending)",
+        eventText: "<strong>Status:</strong> Menunggu upload bukti bayar atau konfirmasi otomatis Virtual Account.",
+        itemsCount: 1,
+        grandTotal: "Rp 193.000",
+        itemsHtml: `
+          <div class="flex items-start justify-between gap-4 p-3 bg-light-surface border border-charcoal/20">
+            <div class="flex items-start gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8cB4v9tyM2SxRGyCYrEEq0fdUYlK4vke1mbjAvoTcXoqsN_mhe8XPF-FE5_uGexLVoIT8PTgtarNydpFg6lh1m-PEpzh8wrgVYubpj_XyGUSgHy8vXYxfHZd4BYPCiYj09vxU02MNxqVCiuOfHM5cBwPtoUXgkIOcBRds1cNEUmjVZLwQqt0dw-mDK3KaqaHvMaM52GatirZcPx91DAULJwawexOvU-EEIhVbIOSMYMKYzmbtk6f6dHs" alt="Mesh Top" class="w-16 h-20 object-cover border border-charcoal/20">
+              <div>
+                <div class="inline-block bg-charcoal text-accent font-mono text-mono-sm px-1.5 py-0.2 leading-none uppercase">LOCKED</div>
+                <h3 class="font-headline font-bold text-label-md uppercase text-charcoal mt-1">Subculture Distressed Mesh Top</h3>
+                <div class="font-mono text-mono-sm text-charcoal/70 mt-0.5">SKU: #MS-1102 · Size: Slim S-M</div>
+                <div class="font-body text-body-sm text-charcoal/80">Condition: 9/10 (Acubi layering staple)</div>
+              </div>
+            </div>
+            <span class="font-mono font-bold text-body-lg text-charcoal">Rp 175.000</span>
+          </div>
+        `
+      },
+      3: {
+        id: "#PKT-ORD-2024-8742",
+        date: "Ordered on 04 Nov 2024, 18:40 WIB · Completed & Archived",
+        statusBadge: `<span class="bg-charcoal text-pure-white font-headline text-label-sm font-bold uppercase px-3 py-1 tracking-wider border border-charcoal">Selesai (Delivered)</span>`,
+        step: 4,
+        stepProgress: "100%",
+        trackingNumber: "JT874210988ID",
+        courier: "J&T Express Regular",
+        eventText: "<strong>Completed:</strong> Paket telah diterima oleh Reza Pratama pada 06 Nov 2024, 11:20 WIB.",
+        itemsCount: 1,
+        grandTotal: "Rp 468.000",
+        itemsHtml: `
+          <div class="flex items-start justify-between gap-4 p-3 bg-light-surface border border-charcoal/20">
+            <div class="flex items-start gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjMeBfjE0SCs8tvDP3qqvVBbdRdLD5KOo26MQBcTe0gsCMlNZ0B-0a1n361oURHk8s8KPiAs-x1iNWmxyTo7HK79opaM-8y4MdW5Lx4bXBDFKCnF2lTNEMzkriHS8FagG5QyO8d5Zi509rX5wc_0MdIjzfCH7vVwEJUKFpPok8Z4oP6pbc8BvRNL_DhlbvN7Z65GW9sXM7xcJQ8PwX_vr3MJNe-PWo28lE-3jCLKV4tAMWPUZsym0gVB0" alt="Lugged Boots" class="w-16 h-20 object-cover border border-charcoal/20">
+              <div>
+                <div class="inline-block bg-charcoal text-accent font-mono text-mono-sm px-1.5 py-0.2 leading-none uppercase">ARCHIVED</div>
+                <h3 class="font-headline font-bold text-label-md uppercase text-charcoal mt-1">Streetech Chunky Lugged Boots</h3>
+                <div class="font-mono text-mono-sm text-charcoal/70 mt-0.5">SKU: #BT-0092 · Size: EUR 42 / 26.5 cm</div>
+                <div class="font-body text-body-sm text-charcoal/80">Condition: 9.5/10 (Vibram profile sole)</div>
+              </div>
+            </div>
+            <span class="font-mono font-bold text-body-lg text-charcoal">Rp 450.000</span>
+          </div>
+        `
+      }
+    };
+
+    function selectOrder(orderId) {
+      document.querySelectorAll('.order-list-card').forEach(c => {
+        c.classList.remove('border-2', 'border-charcoal', 'shadow-sm');
+        c.classList.add('border', 'border-charcoal/30');
+      });
+      const selectedCard = document.getElementById(`order-card-${orderId}`);
+      if (selectedCard) {
+        selectedCard.classList.remove('border', 'border-charcoal/30');
+        selectedCard.classList.add('border-2', 'border-charcoal', 'shadow-sm');
+      }
+
+      const data = orderData[orderId];
+      if (!data) return;
+
+      document.getElementById('detail-order-id').textContent = data.id;
+      document.getElementById('detail-order-date').textContent = data.date;
+      document.getElementById('detail-status-badge').innerHTML = data.statusBadge;
+      document.getElementById('detail-tracking-number').textContent = data.trackingNumber;
+      document.getElementById('detail-items-count').textContent = data.itemsCount;
+      document.getElementById('detail-grand-total').textContent = data.grandTotal;
+      document.getElementById('detail-items-list').innerHTML = data.itemsHtml;
+      document.getElementById('stepper-progress-fill').style.width = data.stepProgress;
+
+      // Update Stepper Nodes State
+      for (let s = 1; s <= 4; s++) {
+        const node = document.getElementById(`step-node-${s}`);
+        const circle = node.querySelector('div');
+        if (s < data.step) {
+          circle.className = "w-8 h-8 rounded-full bg-charcoal text-pure-white flex items-center justify-center font-mono text-mono-sm font-bold border-2 border-charcoal";
+          circle.innerHTML = `<span class="material-symbols-outlined text-body-md font-bold">check</span>`;
+        } else if (s === data.step) {
+          circle.className = "w-8 h-8 rounded-full bg-accent text-charcoal flex items-center justify-center font-mono text-mono-sm font-bold border-2 border-charcoal animate-pulse";
+          circle.innerHTML = s === 3 ? `<span class="material-symbols-outlined text-body-md font-bold">local_shipping</span>` : s;
+        } else {
+          circle.className = "w-8 h-8 rounded-full bg-pure-white text-charcoal flex items-center justify-center font-mono text-mono-sm font-bold border-2 border-charcoal";
+          circle.innerHTML = s;
+        }
+      }
+    }
+
+    function setOrdersViewState(state) {
+      const populated = document.getElementById('orders-view-populated');
+      const empty = document.getElementById('orders-view-empty');
+      const btnPopulated = document.getElementById('btn-state-populated');
+      const btnEmpty = document.getElementById('btn-state-empty');
+
+      if (state === 'empty') {
+        populated.classList.add('hidden');
+        empty.classList.remove('hidden');
+        btnEmpty.classList.add('bg-charcoal', 'text-pure-white');
+        btnEmpty.classList.remove('bg-pure-white', 'text-charcoal');
+        btnPopulated.classList.remove('bg-charcoal', 'text-pure-white');
+        btnPopulated.classList.add('bg-pure-white', 'text-charcoal');
+      } else {
+        empty.classList.add('hidden');
+        populated.classList.remove('hidden');
+        btnPopulated.classList.add('bg-charcoal', 'text-pure-white');
+        btnPopulated.classList.remove('bg-pure-white', 'text-charcoal');
+        btnEmpty.classList.remove('bg-charcoal', 'text-pure-white');
+        btnEmpty.classList.add('bg-pure-white', 'text-charcoal');
+      }
+    }
+
+    function filterOrdersList(status, btn) {
+      document.querySelectorAll('.filter-tab-btn').forEach(b => {
+        b.classList.remove('bg-charcoal', 'text-pure-white');
+        b.classList.add('bg-pure-white', 'text-charcoal');
+      });
+      btn.classList.add('bg-charcoal', 'text-pure-white');
+      btn.classList.remove('bg-pure-white', 'text-charcoal');
+
+      const card1 = document.getElementById('order-card-1');
+      const card2 = document.getElementById('order-card-2');
+      const card3 = document.getElementById('order-card-3');
+
+      [card1, card2, card3].forEach(c => c.classList.remove('hidden'));
+
+      if (status === 'shipping') {
+        card2.classList.add('hidden');
+        card3.classList.add('hidden');
+        selectOrder(1);
+      } else if (status === 'waiting') {
+        card1.classList.add('hidden');
+        card3.classList.add('hidden');
+        selectOrder(2);
+      } else if (status === 'completed') {
+        card1.classList.add('hidden');
+        card2.classList.add('hidden');
+        selectOrder(3);
+      } else {
+        selectOrder(1);
+      }
+    }
+
+    function openReceiptModal() {
+      document.getElementById('receipt-modal').classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receipt-modal').classList.add('hidden');
+    }
+
+    function copyText(text, msg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text);
+        }
+      } catch (e) {
+        // Fallback
+      }
+      const toast = document.getElementById('copy-toast');
+      toast.textContent = msg || 'Copied!';
+      toast.classList.remove('opacity-0', 'translate-y-20');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-20');
+      }, 2000);
+    }
+  </script>
+
+
+
+</body></html>

@@ -1,0 +1,830 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deconstructed Plaid Shacket — PocketThrift Curated 1-of-1 Vault</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#89CFF0',
+        'on-accent': '#141414',
+        'charcoal': '#141414',
+        'light-gray': '#F4F4F6',
+        'medium-gray': '#8E8E93',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#141414',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#8E8E93',
+        'light-on-secondary': '#282828',
+        'light-surface': '#F4F4F6',
+        'light-on-surface': '#141414',
+        'light-surface-variant': '#FFFFFF',
+        'light-on-surface-variant': '#141414',
+        'light-outline': '#8E8E93',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'body': ['"Sora"', 'sans-serif'],
+        'label': ['"Sora"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'hover-fade': '200ms',
+        'panel-slide': '250ms',
+      },
+      transitionDelay: {
+        'hover-fade': '0ms',
+        'panel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-fade': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'panel-slide': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .photo-swap-card:hover .photo-back {
+      opacity: 1;
+    }
+    .photo-swap-card:hover .photo-front {
+      opacity: 0;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 4px;
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F4F4F6;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #8E8E93;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-charcoal font-body min-h-[1024px] flex flex-col antialiased selection:bg-accent selection:text-charcoal" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP TICKER BAR: 1 OF 1 URGENCY & RULES (MATCHING HOMEPAGE & CATALOG SHELL) -->
+  <div class="bg-charcoal text-pure-white text-mono-sm font-mono py-2 px-4 border-b border-charcoal flex justify-between items-center tracking-wider uppercase">
+    <div class="flex items-center gap-3">
+      <span class="inline-block w-2 h-2 bg-accent rounded-full animate-ping"></span>
+      <span data-design-text-token="label-sm" class="text-label-sm">Curated Drop 04: &#34;Neo-Subculture&#34; Now Live</span>
+      <span class="text-pure-white/50 hidden md:inline">|</span>
+      <span class="text-accent hidden md:inline font-bold">1 Item = 1 Stock · First Pay First Get (Siapa Cepat Dia Dapat)</span>
+    </div>
+    <div class="flex items-center gap-4 text-pure-white/70">
+      <span class="hover:text-pure-white transition-colors cursor-pointer">Shipping from Jakarta &amp; Bandung</span>
+      <span class="text-pure-white font-bold">IDR (Rp)</span>
+    </div>
+  </div>
+
+  <!-- MAIN APP HEADER (VERBATIM SHELL PARITY) -->
+  <header class="sticky top-0 z-50 bg-pure-white border-b border-charcoal/20 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        
+        <!-- BRAND LOGO -->
+        <a href="../homepage/PocketThriftHome.html" class="flex flex-col flex-shrink-0 group">
+          <span class="font-headline font-extrabold text-headline-lg tracking-tighter text-charcoal uppercase group-hover:text-accent transition-colors">
+            POCKET<span class="text-accent group-hover:text-charcoal transition-colors">THRIFT</span>
+          </span>
+          <span class="font-mono text-mono-sm uppercase tracking-widest text-charcoal/70 -mt-1">
+            Archival &amp; Preloved Vault
+          </span>
+        </a>
+
+        <!-- DEPOP-STYLE SEARCHBAR -->
+        <div class="flex-1 max-w-xl mx-4">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" action="../catalog/PocketThriftCatalog.html" method="GET" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined absolute left-3.5 text-charcoal/70 text-body-lg pointer-events-none">search</span>
+            <input type="search" aria-label="Search curated preloved items" placeholder="Search by aesthetic, tag, style (e.g. &#39;y2k bolero&#39;, &#39;oversized tee&#39;)..." class="w-full bg-light-surface text-charcoal placeholder-charcoal/60 text-body-sm pl-10 pr-20 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none transition-all">
+            <div class="absolute right-2 flex items-center gap-1">
+              <span class="hidden lg:inline-block font-mono text-mono-sm text-charcoal/70 bg-pure-white px-1.5 py-0.5 border border-charcoal/20">⌘K</span>
+              <button type="submit" aria-label="Submit search" class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal px-2.5 py-1 font-headline text-label-sm uppercase tracking-wider transition-colors">
+                Find
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- RIGHT GLOBAL ACTIONS -->
+        <div class="flex items-center gap-4 sm:gap-6">
+          <nav class="hidden md:flex items-center gap-6">
+            <a href="../homepage/PocketThriftHome.html" class="font-headline font-bold text-label-md uppercase tracking-wider text-charcoal/80 hover:text-charcoal transition-colors py-1">
+              Home
+            </a>
+            <a href="../catalog/PocketThriftCatalog.html" class="font-headline font-bold text-label-md uppercase tracking-wider text-charcoal border-b-2 border-charcoal py-1">
+              All Catalog
+            </a>
+            <a href="#orders" class="font-headline font-bold text-label-md uppercase tracking-wider text-charcoal/80 hover:text-charcoal transition-colors py-1">
+              My Orders
+            </a>
+          </nav>
+
+          <div class="h-5 w-0 border-l border-charcoal/30 hidden md:block"></div>
+
+          <!-- LOGIN WITH GOOGLE -->
+          <button type="button" class="flex items-center gap-2 bg-pure-white hover:bg-light-surface text-charcoal border border-charcoal/40 px-3 py-1.5 text-label-sm font-semibold tracking-wide transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"></path>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"></path>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"></path>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"></path>
+            </svg>
+            <span class="hidden sm:inline">Login with Google</span>
+          </button>
+
+          <!-- CART WITH BADGE -->
+          <a href="#bag" aria-label="Shopping Bag (1 item)" class="relative p-2 text-charcoal hover:bg-light-surface border border-transparent hover:border-charcoal/30 transition-colors flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md">shopping_bag</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -right-1 bg-accent text-charcoal font-mono text-label-sm font-bold w-4 h-4 rounded-full border border-charcoal flex items-center justify-center">
+              <span data-design-text-token="label-sm" class="text-label-sm">1</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS & LIVE ITEM CONTEXT -->
+  <div class="bg-pure-white border-b border-charcoal/15 py-3 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-mono text-mono-sm text-charcoal/70 uppercase">
+        <a href="../homepage/PocketThriftHome.html" class="hover:text-charcoal transition-colors">Home</a>
+        <span>/</span>
+        <a href="../catalog/PocketThriftCatalog.html" class="hover:text-charcoal transition-colors">All Catalog</a>
+        <span>/</span>
+        <a href="../catalog/PocketThriftCatalog.html?cat=outerwear" class="hover:text-charcoal transition-colors">Outerwear</a>
+        <span>/</span>
+        <span class="text-charcoal font-bold">Item #PT-04-019</span>
+      </div>
+
+      <div class="flex items-center gap-3 font-mono text-mono-sm">
+        <span class="inline-flex items-center gap-1.5 text-charcoal font-semibold uppercase">
+          <span class="w-2 h-2 bg-accent rounded-full animate-ping"></span>
+          <span>1 Unit Available · First Pay First Get</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN PRODUCT DETAIL VIEW (DEPOP.COM LAYOUT WITH STREETECH EDITORIAL SPECIFICATION) -->
+  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+    
+    <!-- TOP PRODUCT HERO GRID: LARGE PHOTO GALLERY (LEFT) + PRODUCT INFO PANEL (RIGHT) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      
+      <!-- ================= LEFT COLUMN: LARGE PHOTO GALLERY WITH THUMBNAILS ================= -->
+      <div class="lg:col-span-7 flex flex-col gap-4">
+        
+        <!-- Large Main Display Photo Container -->
+        <div class="relative w-full aspect-[3/4] bg-pure-white border border-charcoal/20 overflow-hidden shadow-sm">
+          <img id="main-gallery-image" src="https://lh3.googleusercontent.com/aida/ALJJyrDilYPdZTn42BZm2RpvzVnQmQzAVZuutaYUqz_tBLsnWQnng3kqIZZfPcnFWzhlDI_ky0sl-jzOZc1d9q2AkLheKRnGZYF1aAiL-K7KaSZCETrRVuo3hgLW5kKhipsqOHy8MzqsUOypYVLqn_tdaDHF5fnLuHXk3PHnv3lR-Rj_Dn-fYiyEqspZNORtoPOBBLe4TBnki5x9g39Y8STF9mnkbJUuiv7DW4Ay5TFqRmv0cxvLGnG3N4qDjTG1YQ" alt="Deconstructed Plaid Shacket" class="w-full h-full object-cover object-center transition-all duration-300">
+
+          <!-- 1-of-1 Scarcity Badge Overlay -->
+          <div class="absolute top-4 left-4 z-10 flex flex-col gap-1.5">
+            <span class="bg-charcoal text-pure-white font-mono text-label-sm font-bold px-3 py-1 uppercase tracking-widest border border-charcoal shadow-sm">
+              1-of-1 Single Unit
+            </span>
+            <span class="bg-accent text-charcoal font-headline text-label-sm font-extrabold px-3 py-1 uppercase tracking-widest border border-charcoal shadow-sm">
+              Drop 04 Vault Pick
+            </span>
+          </div>
+
+          <!-- Quick Action Buttons on Photo -->
+          <div class="absolute top-4 right-4 z-10 flex flex-col gap-2">
+            <button type="button" id="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Save to Wishlist" class="w-10 h-10 bg-pure-white hover:bg-accent border border-charcoal/30 flex items-center justify-center text-charcoal transition-colors shadow-sm">
+              <span class="material-symbols-outlined text-body-lg">favorite</span>
+            </button>
+            <button type="button" onclick="openZoomModal()" aria-label="Zoom Photo" class="w-10 h-10 bg-pure-white hover:bg-light-gray border border-charcoal/30 flex items-center justify-center text-charcoal transition-colors shadow-sm">
+              <span class="material-symbols-outlined text-body-lg">zoom_in</span>
+            </button>
+          </div>
+
+          <!-- Editorial Model Height Tag -->
+          <div class="absolute bottom-4 left-4 z-10 bg-pure-white/95 border border-charcoal/20 px-3 py-1 font-mono text-label-sm text-charcoal">
+            Model: 172cm · 54kg · Natural Oversized Drape
+          </div>
+        </div>
+
+        <!-- 4-Thumbnail Strip (Depop & Streetech Gallery) -->
+        <div class="grid grid-cols-4 gap-3 sm:gap-4">
+          
+          <button type="button" onclick="switchMainPhoto(&#39;../../images/item_jacket_front.jpg&#39;, this)" class="thumb-btn active relative aspect-[3/4] bg-pure-white border-2 border-charcoal overflow-hidden p-0.5 focus:outline-none transition-all">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDilYPdZTn42BZm2RpvzVnQmQzAVZuutaYUqz_tBLsnWQnng3kqIZZfPcnFWzhlDI_ky0sl-jzOZc1d9q2AkLheKRnGZYF1aAiL-K7KaSZCETrRVuo3hgLW5kKhipsqOHy8MzqsUOypYVLqn_tdaDHF5fnLuHXk3PHnv3lR-Rj_Dn-fYiyEqspZNORtoPOBBLe4TBnki5x9g39Y8STF9mnkbJUuiv7DW4Ay5TFqRmv0cxvLGnG3N4qDjTG1YQ" alt="Front Studio View" class="w-full h-full object-cover">
+            <span class="absolute bottom-1 right-1 bg-charcoal text-pure-white font-mono text-[9px] px-1 uppercase">01 Front</span>
+          </button>
+
+          <button type="button" onclick="switchMainPhoto(&#39;../../images/item_jacket_back.jpg&#39;, this)" class="thumb-btn relative aspect-[3/4] bg-pure-white border border-charcoal/30 hover:border-charcoal overflow-hidden p-0.5 focus:outline-none transition-all">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7nwfJGnMtlKADOJffO0uliI-uZuXYQaHdCSfrhoz7otNe7TITceE2i7Kqn8NXeJoohfNayN_kgWIgbN7AErqwOFZHCiuGDFghhcYkZZRVRNSwHk-yFKXVZoJcCXroly4tOaftUlQtjxi1KSNwMkV_wHmPqBy0EzzS7xpNs_anbnbjd-9JuycLDecVsK1iXkn9V5e6NqLE0NACO1Nha_1r7kdtD81sHNKapWXQbajRs-5cOAPbMyS_o3f1" alt="Model Fit Back View" class="w-full h-full object-cover">
+            <span class="absolute bottom-1 right-1 bg-charcoal text-pure-white font-mono text-[9px] px-1 uppercase">02 Fit</span>
+          </button>
+
+          <button type="button" onclick="switchMainPhoto(&#39;../../images/item_detail_macro.jpg&#39;, this)" class="thumb-btn relative aspect-[3/4] bg-pure-white border border-charcoal/30 hover:border-charcoal overflow-hidden p-0.5 focus:outline-none transition-all">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfpa2GiNpejMoeFK__5m32eLnRrUMqUG-ksgrwwPzsw5R7RBZlYFSxlT5y9GwPL2C-IXsY0pUGvMKfe_G4OUhbcrk0nBw6Xmx5KqTVRmvEAOy6zKDKGU_bRiRJNd85gqtV8yFCWtqtdW-xidx4LZqVXtRTmGc0SZ5p2KazsSPJqx663W1kXbFp65gi_ns-MKO7_g1TEwwXyStnSN9S3wmC__6pD_K8O6QvjF0uc2OMU8CrhlvVcaCrHzD0hg" alt="Macro Texture Close-up" class="w-full h-full object-cover">
+            <span class="absolute bottom-1 right-1 bg-charcoal text-pure-white font-mono text-[9px] px-1 uppercase">03 Macro</span>
+          </button>
+
+          <button type="button" onclick="switchMainPhoto(&#39;../../images/item_detail_flatlay.jpg&#39;, this)" class="thumb-btn relative aspect-[3/4] bg-pure-white border border-charcoal/30 hover:border-charcoal overflow-hidden p-0.5 focus:outline-none transition-all">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5VbsZ3MufKgoVfA9sDY9fU2c2W6J4CMKSlCJyHmsDHLkTrYT0-w7zBIfQEIAroL0tInQietQsFS_2MbCln6yXHqCyRhGG-b_b81Jxov20lxccCmXGPKeUMKzB6IcC6I3nPbVDmcwZ699P384j2-Q-9y0ux6ikVDMFhIlcxlRZ0fiLalvM-lBH6CKN-0MKsfFD9tpSDktpQbygfGG9k9wnAyVWGZPP1WWUuA0LmzFzqEEYKzyNe0YF12GNueKO" alt="Tailor Measurement Flatlay" class="w-full h-full object-cover">
+            <span class="absolute bottom-1 right-1 bg-charcoal text-pure-white font-mono text-[9px] px-1 uppercase">04 Scale</span>
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- ================= RIGHT COLUMN: PRODUCT INFO PANEL (STREETECH MINIMAL DARK/LIGHT ACCENTS) ================= -->
+      <div class="lg:col-span-5 bg-pure-white border border-charcoal/20 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+        
+        <div>
+          <!-- Top Tag & SKU -->
+          <div class="flex items-center justify-between font-mono text-mono-sm mb-3">
+            <span class="bg-charcoal text-accent px-2 py-0.5 font-bold uppercase tracking-wider text-label-sm">
+              Vault Archival Piece
+            </span>
+            <span class="text-charcoal/70 uppercase">SKU: PT-04-019</span>
+          </div>
+
+          <!-- Product Name -->
+          <h1 class="font-headline font-extrabold text-display-md text-charcoal uppercase tracking-tight leading-tight">
+            Deconstructed Plaid Shacket
+          </h1>
+
+          <!-- Price in Rupiah -->
+          <div class="mt-3 flex items-center gap-3">
+            <span class="font-mono text-display-md text-charcoal font-bold tracking-tight">
+              Rp 340.000
+            </span>
+            <span class="font-mono text-mono-sm text-charcoal/70 line-through">
+              Rp 520.000
+            </span>
+            <span class="bg-accent text-charcoal font-headline text-label-sm font-extrabold px-2 py-0.5 uppercase tracking-wider">
+              Thrift Value
+            </span>
+          </div>
+
+          <!-- Availability Status Panel (Interactive Live Simulation) -->
+          <div class="mt-5 p-4 bg-light-surface border border-charcoal/20 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-label-sm uppercase font-bold text-charcoal">Status:</span>
+              <div id="status-badge-container">
+                <span class="bg-charcoal text-pure-white font-mono text-label-sm px-2.5 py-1 uppercase tracking-wider font-bold inline-flex items-center gap-1.5 border border-charcoal">
+                  <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
+                  <span>Available (In Ready Stock)</span>
+                </span>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-charcoal/80">
+              Only <strong>1 unit</strong> exists. Putting it in your cart does not lock it. First pay first get (siapa cepat dia dapat).
+            </p>
+          </div>
+
+          <!-- Specific Tailored Measurements (Chest Width and Length) -->
+          <div class="mt-6 border-t border-charcoal/15 pt-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-headline font-extrabold text-label-lg uppercase tracking-wider text-charcoal">
+                Garment Measurements
+              </h3>
+              <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Flat Lay (cm)</span>
+            </div>
+
+            <!-- Key Measurements Grid -->
+            <div class="grid grid-cols-2 gap-3 font-mono text-body-sm mb-3">
+              
+              <!-- Chest Width (LD) -->
+              <div class="p-3 bg-light-surface border border-charcoal/20 flex flex-col justify-between">
+                <span class="text-charcoal/70 text-label-sm uppercase">Chest Width:</span>
+                <div class="mt-1 flex items-baseline gap-1">
+                  <span class="font-bold text-headline-sm text-charcoal">62</span>
+                  <span class="text-label-sm text-charcoal/80">cm (LD 124)</span>
+                </div>
+              </div>
+
+              <!-- Length (Panjang) -->
+              <div class="p-3 bg-light-surface border border-charcoal/20 flex flex-col justify-between">
+                <span class="text-charcoal/70 text-label-sm uppercase">Body Length:</span>
+                <div class="mt-1 flex items-baseline gap-1">
+                  <span class="font-bold text-headline-sm text-charcoal">74</span>
+                  <span class="text-label-sm text-charcoal/80">cm</span>
+                </div>
+              </div>
+
+              <!-- Shoulder Width -->
+              <div class="p-3 bg-light-surface border border-charcoal/20 flex flex-col justify-between">
+                <span class="text-charcoal/70 text-label-sm uppercase">Shoulder:</span>
+                <div class="mt-1 flex items-baseline gap-1">
+                  <span class="font-bold text-body-lg text-charcoal">54</span>
+                  <span class="text-label-sm text-charcoal/80">cm</span>
+                </div>
+              </div>
+
+              <!-- Sleeve Length -->
+              <div class="p-3 bg-light-surface border border-charcoal/20 flex flex-col justify-between">
+                <span class="text-charcoal/70 text-label-sm uppercase">Sleeve:</span>
+                <div class="mt-1 flex items-baseline gap-1">
+                  <span class="font-bold text-body-lg text-charcoal">60</span>
+                  <span class="text-label-sm text-charcoal/80">cm</span>
+                </div>
+              </div>
+
+            </div>
+
+            <p class="font-mono text-mono-sm text-charcoal/70">
+              *Fit recommendation: Best for Unisex Size M to XL. Boxy relaxed Korean Acubi silhouette.
+            </p>
+          </div>
+
+          <!-- Condition Note -->
+          <div class="mt-6 border-t border-charcoal/15 pt-5">
+            <h3 class="font-headline font-extrabold text-label-lg uppercase tracking-wider text-charcoal mb-2">
+              Curator Condition Note
+            </h3>
+            <div class="p-3.5 bg-light-surface border border-charcoal/20 space-y-1.5 font-body text-body-sm text-charcoal/85">
+              <div class="flex items-center gap-2 font-mono text-label-sm font-bold uppercase text-charcoal">
+                <span class="text-accent bg-charcoal px-1.5 py-0.2">Grade 9 / 10</span>
+                <span>Excellent Preloved Vintage</span>
+              </div>
+              <p>
+                Imported Japanese heavy cotton tartan. Intentionally raw distressed frayed hem with lockstitch reinforcement. Heavy-duty silver YKK two-way zipper in flawless working order. No stains, no pinholes, completely steam sanitized.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ACTION BUTTONS: "ADD TO CART" & "CHECKOUT" (WITH "ADOPTED" SOLD STATE HANDLING) -->
+        <div class="border-t border-charcoal/20 pt-6 space-y-3">
+          
+          <div id="active-action-buttons" class="grid grid-cols-2 gap-3">
+            <!-- Add to Cart (Charcoal Secondary) -->
+            <button type="button" onclick="handleAddToCart()" class="w-full bg-pure-white hover:bg-light-gray text-charcoal border-2 border-charcoal py-3 px-3 font-headline font-extrabold uppercase text-label-sm tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-charcoal">
+              <span class="material-symbols-outlined text-body-md">shopping_bag</span>
+              <span class="whitespace-nowrap">Add to cart</span>
+            </button>
+
+            <!-- Checkout (Sky Blue Accent Primary) -->
+            <button type="button" onclick="handleInstantCheckout()" class="w-full bg-accent text-charcoal hover:bg-charcoal hover:text-pure-white border-2 border-charcoal py-3 px-3 font-headline font-extrabold uppercase text-label-sm tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 shadow-sm focus-visible:ring-2 focus-visible:ring-charcoal">
+              <span class="whitespace-nowrap">Checkout</span>
+              <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+            </button>
+          </div>
+
+          <!-- DISABLED ADOPTED STATE (VISIBLE WHEN SOLD) -->
+          <div id="sold-action-container" class="hidden">
+            <button type="button" disabled class="w-full bg-light-surface text-charcoal/50 border-2 border-charcoal/30 py-4 px-6 font-headline font-extrabold uppercase text-label-lg tracking-widest cursor-not-allowed inline-flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-body-md">lock</span>
+              <span>Adopted (Sold Out)</span>
+            </button>
+            <p class="font-mono text-mono-sm text-center text-charcoal/70 mt-2 uppercase">
+              This 1-of-1 garment has been paid &amp; locked by another shopper.
+            </p>
+          </div>
+
+          <!-- Toggle Demo Switch: Switch Between "Available" & "Sold / Adopted" -->
+          <div class="pt-2 flex items-center justify-between border-t border-charcoal/10 font-mono text-mono-sm text-charcoal/70">
+            <span>Interactive Demo State:</span>
+            <button type="button" onclick="toggleSoldDemoState()" id="state-toggle-btn" class="text-accent bg-charcoal hover:bg-accent hover:text-charcoal px-2.5 py-1 uppercase font-bold transition-colors">
+              Simulate: Mark as Sold
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ================= STYLING NOTES SECTION (OUTFIT IDEAS & EDITORIAL ADVICE) ================= -->
+    <section class="mt-16 bg-pure-white border border-charcoal/20 p-8 sm:p-12">
+      <div class="border-b border-charcoal/20 pb-4 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="inline-block bg-charcoal text-accent px-2 py-0.5 font-mono text-label-sm uppercase tracking-widest font-bold mb-1">
+            Styling Vault Editorial
+          </span>
+          <h2 class="font-headline font-extrabold text-headline-lg uppercase text-charcoal tracking-wide">
+            Styling Notes &amp; Outfit Ideas
+          </h2>
+        </div>
+        <span class="font-mono text-mono-sm text-charcoal/70">Korean Acubi Streetech Formulation</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+        
+        <!-- Outfit Look 01 -->
+        <div class="bg-light-surface border border-charcoal/20 p-6 flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[3/4] bg-pure-white overflow-hidden mb-4 border border-charcoal/10">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtNabx1cEcHHeW1lQMbiLuHJhtde3gm-a887btpwSqJe9Gq6LU6_3jdqVIjzWGNCC7idlwIZe5S2L0qP110bnSezxuCOZziGdTirX_tMWfRX67OulbYfbLkkaD2WV6EGYtmVZcdfxL0wIPdz3nCaHVzTXGO3HOtWzt9gaXdirc5tgI71Vol7eVchpnWZUtFAGBBJvN1PG86_dXfrVys8iJzQ7z7BOai6P50dXZ5v401jObcLhfGW41" alt="Tactical Parachute Streetwear Outfit Idea" class="w-full h-full object-cover">
+              <span class="absolute top-2.5 left-2.5 bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 uppercase tracking-wider">
+                Look 01 · Tactical D-Ring
+              </span>
+            </div>
+            <h3 class="font-headline font-extrabold text-headline-sm uppercase text-charcoal mb-2">
+              Tactical Parachute &amp; Moto Heavy
+            </h3>
+            <p class="font-body text-body-sm text-charcoal/80 leading-relaxed mb-4">
+              Wear the shacket partially unzipped from the bottom to create an aggressive A-line drape. Pair with our <em>Washed Tactical Parachute Pants</em> (size M) and heavy tread platform moto boots. Keep accessories cold: chunky silver chain chokers and our futuristic metallic crescent bag.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-charcoal/15 flex items-center justify-between font-mono text-mono-sm">
+            <span class="text-charcoal/70 uppercase">Silhouette: Oversized V-Shape</span>
+            <span class="text-charcoal font-bold">Vibe: Cyber Subculture</span>
+          </div>
+        </div>
+
+        <!-- Outfit Look 02 -->
+        <div class="bg-light-surface border border-charcoal/20 p-6 flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[3/4] bg-pure-white overflow-hidden mb-4 border border-charcoal/10">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlVK4qdNXUE2XSeMS77FaXtPut_5QjWJ37QTEv-Iutyh2127_paNYWBlzgIlsyslIqf5pWamoaJulOl29_2o-2ohH45PSWsCofeHicqORa54eSvY2Xa9CQZt2ZnDf2HVvjUv16cb175TA2bSFdFL5mK2Av8o7yNcmQAHWpSBSdK8XL-gFWShmVxRLttsIedHgwABYTYQqpyt3b3HW3IalLWHKHO9mYppOBflEI3AOUYflucqRsXiQQyg" alt="Acubi Layered Bolero &amp; Midi Skirt Outfit Idea" class="w-full h-full object-cover">
+              <span class="absolute top-2.5 left-2.5 bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 uppercase tracking-wider">
+                Look 02 · Distressed Layering
+              </span>
+            </div>
+            <h3 class="font-headline font-extrabold text-headline-sm uppercase text-charcoal mb-2">
+              Layered Acubi Mesh &amp; Nylon Midi
+            </h3>
+            <p class="font-body text-body-sm text-charcoal/80 leading-relaxed mb-4">
+              Style fully unbuttoned as an overshirt over our <em>Distressed Cyber Bolero Top</em> or a sheer safety-pin baby tee. Balance the boxy upper volume with a cinch-toggle nylon parachute midi skirt and low-profile tech sneakers for an effortless Seoul underground lookbook presence.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-charcoal/15 flex items-center justify-between font-mono text-mono-sm">
+            <span class="text-charcoal/70 uppercase">Silhouette: High-Low Ratio</span>
+            <span class="text-charcoal font-bold">Vibe: Acubi Clean</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= "YOU MAY ALSO LIKE" PRODUCT ROW (DEPOP STYLE RECOMMENDATIONS) ================= -->
+    <section class="mt-16 bg-pure-white border border-charcoal/20 p-8 sm:p-12">
+      <div class="border-b border-charcoal/20 pb-4 mb-8 flex items-center justify-between">
+        <div>
+          <span class="inline-block bg-charcoal text-accent px-2 py-0.5 font-mono text-label-sm uppercase tracking-widest font-bold mb-1">
+            Archival Matches
+          </span>
+          <h2 class="font-headline font-extrabold text-headline-lg uppercase text-charcoal tracking-wide">
+            You May Also Like
+          </h2>
+        </div>
+        <a href="../catalog/PocketThriftCatalog.html" class="font-headline text-label-md uppercase tracking-wider text-charcoal hover:text-accent font-bold flex items-center gap-1 transition-colors">
+          View Entire Vault <span class="material-symbols-outlined text-body-sm">north_east</span>
+        </a>
+      </div>
+
+      <!-- 4-Product Recommendation Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Rec 1: Tactical Cargo -->
+        <article class="photo-swap-card group relative bg-light-surface border border-charcoal/20 hover:border-charcoal flex flex-col transition-all">
+          <div class="relative w-full aspect-[3/4] bg-pure-white overflow-hidden border-b border-charcoal/15">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5P6G_fQmtKszvi4NnG9p7GPNqyq6vXElhvBPaK6SgAsif8w33jtysGpIkWOeeS1HR6P-vhN__r6qcVjQLIDEVDgQZIBb01Cp_7A_waRSxH_rZUMAns3AHy8ZufI81xKlsuFV7hOVpHEQDBRe4HzlzqHlWWfZnvw-rUkMvKB3HdAc8e_BDyjBVhmuQIZrsfbxM0IyOBYKzSSxLX8fyW3H6uInNZbYvuet2ewpIk63SQvBIg8mtI_Q6ucO1" alt="Washed Tactical Parachute Pants" class="photo-front absolute inset-0 w-full h-full object-cover transition-opacity duration-200">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtvuzDfS6YYeJa0v8W9sIVNRfTLGez60O3s5dCxAY5Vnty-VOK4ze7CYYCoXQkvCHQLEwaUHZPDC4x00s_jATuS-JqR8aGI0YexrJ53udtV2apt2DxAFUAELnJtLIuxHvwnLWW9fC5Smt1WbREu-aDlvwHgjO4QMBihDp06BxIIhNYsuORjUxO0Z0JSg9cLVG15gJYvTdcY3HAQ4J2_ZfCM58-Zbj56cWANR3jpuJbAyVh79PjHRaC8Q" alt="Washed Tactical Parachute Pants on model" class="photo-back absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-200">
+            <span class="absolute top-2.5 left-2.5 bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 tracking-wider uppercase">1 Unit</span>
+          </div>
+          <div class="p-4 flex flex-col flex-1 justify-between bg-pure-white">
+            <div>
+              <div class="flex items-center justify-between text-charcoal/70 font-mono text-mono-sm mb-1 uppercase">
+                <span class="font-bold text-charcoal">Size M</span>
+                <span>Tactical Cut</span>
+              </div>
+              <h3 class="font-headline font-bold text-label-lg uppercase text-charcoal tracking-wide mb-1 group-hover:text-accent transition-colors truncate">
+                Tactical Parachute Pants
+              </h3>
+            </div>
+            <div class="mt-3 pt-3 border-t border-charcoal/15 flex items-center justify-between">
+              <span class="font-mono text-body-lg font-bold text-charcoal">Rp 280.000</span>
+              <a href="../product-detail/PocketThriftProductDetail.html" class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal px-3 py-1 font-headline font-bold text-label-sm uppercase tracking-wider transition-colors">
+                View
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Rec 2: Platform Moto Boots -->
+        <article class="photo-swap-card group relative bg-light-surface border border-charcoal/20 hover:border-charcoal flex flex-col transition-all">
+          <div class="relative w-full aspect-[3/4] bg-pure-white overflow-hidden border-b border-charcoal/15">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjMeBfjE0SCs8tvDP3qqvVBbdRdLD5KOo26MQBcTe0gsCMlNZ0B-0a1n361oURHk8s8KPiAs-x1iNWmxyTo7HK79opaM-8y4MdW5Lx4bXBDFKCnF2lTNEMzkriHS8FagG5QyO8d5Zi509rX5wc_0MdIjzfCH7vVwEJUKFpPok8Z4oP6pbc8BvRNL_DhlbvN7Z65GW9sXM7xcJQ8PwX_vr3MJNe-PWo28lE-3jCLKV4tAMWPUZsym0gVB0" alt="Platform Moto Cyber Boots" class="photo-front absolute inset-0 w-full h-full object-cover transition-opacity duration-200">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5pr6t6BSugVDUET8JllrHkK4d0ffICx74HjyPl_aX75Z1-f_j_cCSMvJl-KVqxDF1uNPc2q82xHxwqewEqafsAI8QqeJQEbn46B98qE3mTek9I6DsmYOBxkPjlmnZqNpaFvvLN_KIn9ZR3hzaKM5bWbAWIgazshxEtQ_v2dZDWTlMvl23BVauEvflhXdlvLOsFCNTof7M4eMimCIlBSnLtxfTQdI0cnlwnWab3x30Ad7nWUr4VBbrjw" alt="Platform Moto Cyber Boots on model" class="photo-back absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-200">
+            <span class="absolute top-2.5 left-2.5 bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 tracking-wider uppercase">1 Unit</span>
+          </div>
+          <div class="p-4 flex flex-col flex-1 justify-between bg-pure-white">
+            <div>
+              <div class="flex items-center justify-between text-charcoal/70 font-mono text-mono-sm mb-1 uppercase">
+                <span class="font-bold text-charcoal">Size 38</span>
+                <span>Tokyo Leather</span>
+              </div>
+              <h3 class="font-headline font-bold text-label-lg uppercase text-charcoal tracking-wide mb-1 group-hover:text-accent transition-colors truncate">
+                Moto Cyber Boots
+              </h3>
+            </div>
+            <div class="mt-3 pt-3 border-t border-charcoal/15 flex items-center justify-between">
+              <span class="font-mono text-body-lg font-bold text-charcoal">Rp 420.000</span>
+              <a href="../product-detail/PocketThriftProductDetail.html" class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal px-3 py-1 font-headline font-bold text-label-sm uppercase tracking-wider transition-colors">
+                View
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Rec 3: Pinned Baby Tee -->
+        <article class="photo-swap-card group relative bg-light-surface border border-charcoal/20 hover:border-charcoal flex flex-col transition-all">
+          <div class="relative w-full aspect-[3/4] bg-pure-white overflow-hidden border-b border-charcoal/15">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnZSP8QeZ2I7k1vSt8bryQUb4TgRKll0XoW92__sXr-8W7Xv3WjYg3UFGil-pzhYwW0tjkmWgyjD2MmkIcyC6ivyXznmGB9kouDVGCIfaDOhzX-d9TjbaXpbP71aqduX2RWGT5YZNbQO2m4m7n7XyqvlH1iDOjr95dQIGAYJAza-Vhj0TDxvo2Rmq-VaQtx74eDLOnfbPnAyJ1AAYT4r1MoB6WwoXP0X_eRO6wtESDqg7opwf39qrMib-sGVrlEg" alt="Safety-Pin Ribbed Baby Tee" class="photo-front absolute inset-0 w-full h-full object-cover transition-opacity duration-200">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBf3LK5I4W6X1bNn_tqfpHa7yLNx6S7QSC4WNtTUu9FbaWTQDYkwrykaK4bZ6USpq7w_oqwmtE759TbM8k8ah2VdZMUNs24EJxblxFJOW1xoNkFMQCHFqsWwEZtpdWWTe5lgLQbTN77VnF37DZ6sDaTt4TBJq4xsSCQrFPO2fSP_wbkefz28J0kZChho8QHdfxtFQcQd_nWAobWYfCjuTvsNYjlX8FngMelD-OS8p-IKQ1USt5fw9_g8FH26i01" alt="Safety-Pin Ribbed Baby Tee on model" class="photo-back absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-200">
+            <span class="absolute top-2.5 left-2.5 bg-accent text-charcoal font-headline text-label-sm font-bold px-2 py-0.5 tracking-wider uppercase">Under 100k</span>
+          </div>
+          <div class="p-4 flex flex-col flex-1 justify-between bg-pure-white">
+            <div>
+              <div class="flex items-center justify-between text-charcoal/70 font-mono text-mono-sm mb-1 uppercase">
+                <span class="font-bold text-charcoal">Size S</span>
+                <span>Girly Coquette</span>
+              </div>
+              <h3 class="font-headline font-bold text-label-lg uppercase text-charcoal tracking-wide mb-1 group-hover:text-accent transition-colors truncate">
+                Safety-Pin Ribbed Baby Tee
+              </h3>
+            </div>
+            <div class="mt-3 pt-3 border-t border-charcoal/15 flex items-center justify-between">
+              <span class="font-mono text-body-lg font-bold text-charcoal">Rp 95.000</span>
+              <a href="../product-detail/PocketThriftProductDetail.html" class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal px-3 py-1 font-headline font-bold text-label-sm uppercase tracking-wider transition-colors">
+                View
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Rec 4: Nylon Parachute Skirt -->
+        <article class="photo-swap-card group relative bg-light-surface border border-charcoal/20 hover:border-charcoal flex flex-col transition-all">
+          <div class="relative w-full aspect-[3/4] bg-pure-white overflow-hidden border-b border-charcoal/15">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDmkNdORJ8GaFik6Ii_GsYF6g_ILDh8HlwKqBhsyZx-_hXLbHKgnThsWnWfUv-zNOYGdnWX-ErHQ_OLtPagZ7dYBpzrB5vPYuWzkbRmYEgriBwHCUsB3ZzvAnqSiMQHoURgQoDb9bQpKAlduNZp8qOdOi9hk7Ysb8cROa19uYogIBVZ8m79tR636fXd7bbFS87QsTwOHiLaT0sw3g6sQo8jGp-Dj50bhA9AoFcbEYvVfhX0gA9CCr2V7m0EOHq73Jf" alt="Bungee Parachute Midi Skirt" class="photo-front absolute inset-0 w-full h-full object-cover transition-opacity duration-200">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCx7J8t3otW0ou9tfCsUTy3jiN00S4KvYIi6MfnZw4SU5A_o9S0xygPoEwm4qDw8QAHLKlmf5W7Sn5oXoSxBljWu1WZ2uUDDVs0Vb8MK01ltadSvy_qnHtoIWQ0-b3sO6yKjZ3Hs9se68XWZfGoO5WxpMjHk6kfLZ_M57I8kXHiAU5zTziLR09hprf5JAPZUSX-_WwHGYpD0SDNgpfqCCBGVOo-pmK-CCDjWp7uZoVJt915u5WRAmCznOuq7KKcqlU" alt="Bungee Parachute Midi Skirt on model" class="photo-back absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-200">
+            <span class="absolute top-2.5 left-2.5 bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 tracking-wider uppercase">1 Unit</span>
+          </div>
+          <div class="p-4 flex flex-col flex-1 justify-between bg-pure-white">
+            <div>
+              <div class="flex items-center justify-between text-charcoal/70 font-mono text-mono-sm mb-1 uppercase">
+                <span class="font-bold text-charcoal">Size M</span>
+                <span>Tactical Nylon</span>
+              </div>
+              <h3 class="font-headline font-bold text-label-lg uppercase text-charcoal tracking-wide mb-1 group-hover:text-accent transition-colors truncate">
+                Bungee Parachute Midi
+              </h3>
+            </div>
+            <div class="mt-3 pt-3 border-t border-charcoal/15 flex items-center justify-between">
+              <span class="font-mono text-body-lg font-bold text-charcoal">Rp 185.000</span>
+              <a href="../product-detail/PocketThriftProductDetail.html" class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal px-3 py-1 font-headline font-bold text-label-sm uppercase tracking-wider transition-colors">
+                View
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- STATEMENT FOOTER (VERBATIM SAME CHARCOAL FOOTER & LARGE SKY BLUE WORDMARK) -->
+  <footer class="bg-charcoal text-pure-white border-t border-charcoal mt-16 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- GIANT STREETECH-STYLE WORDMARK IN SKY BLUE (#89CFF0) -->
+      <div class="border-b border-pure-white/10 pb-8 mb-10 overflow-hidden">
+        <div class="font-headline font-extrabold text-display-lg sm:text-display-lg uppercase tracking-tighter text-accent select-none transition-all">
+          POCKETTHRIFT®
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between text-pure-white/70 font-mono text-mono-sm mt-3 uppercase tracking-wider gap-2">
+          <span>Curated Archival Fashion · 1-of-1 Vault Mechanics</span>
+          <span>Depop Structure · Acubi Streetech Form</span>
+        </div>
+      </div>
+
+      <!-- FOOTER LINKS & STORE INFO GRID -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+        
+        <!-- Column 1: Store Information -->
+        <div>
+          <h4 class="font-headline font-bold text-headline-sm uppercase tracking-wider text-pure-white mb-4">
+            Store Info
+          </h4>
+          <p class="text-body-sm text-pure-white/80 mb-3 font-body">
+            PocketThrift is a curated online preloved vault based in Jakarta &amp; Bandung, specializing in Acubi, Streetech, Y2K, and rare archival streetwear.
+          </p>
+          <ul class="space-y-1.5 text-mono-sm font-mono text-pure-white/80">
+            <li><span class="text-pure-white font-semibold">Vault Hours:</span> 24/7 Online</li>
+            <li><span class="text-pure-white font-semibold">Drop Schedule:</span> Every Friday 19:00 WIB</li>
+            <li><span class="text-pure-white font-semibold">Authenticity:</span> 100% Inspected</li>
+          </ul>
+        </div>
+
+        <!-- Column 2: First Pay First Get Policy -->
+        <div>
+          <h4 class="font-headline font-bold text-headline-sm uppercase tracking-wider text-pure-white mb-4">
+            Policy &amp; Rules
+          </h4>
+          <ul class="space-y-2 text-body-sm text-pure-white/80 font-body">
+            <li><strong class="text-pure-white">1-of-1 Only:</strong> Exactly 1 item per stock.</li>
+            <li><strong class="text-pure-white">First Pay First Get:</strong> Cart checkout does not lock item until payment starts.</li>
+            <li><strong class="text-pure-white">15 Min Booking:</strong> Auto-release timer on unpaid checkout.</li>
+            <li><strong class="text-pure-white">Adopted Items:</strong> Remain in catalog dimmed for archive transparency.</li>
+            <li><strong class="text-pure-white">Delivery:</strong> JNE, SiCepat, Paxel with tracking.</li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Navigation -->
+        <div>
+          <h4 class="font-headline font-bold text-headline-sm uppercase tracking-wider text-pure-white mb-4">
+            Navigation
+          </h4>
+          <ul class="space-y-2 text-body-sm text-pure-white/80 font-body">
+            <li><a href="../homepage/PocketThriftHome.html" class="hover:text-accent transition-colors">Home Page</a></li>
+            <li><a href="../catalog/PocketThriftCatalog.html" class="hover:text-accent transition-colors">All Catalog (Vault)</a></li>
+            <li><a href="../homepage/PocketThriftHome.html#cat-women" class="hover:text-accent transition-colors">Women&#39;s Collection</a></li>
+            <li><a href="../homepage/PocketThriftHome.html#cat-men" class="hover:text-accent transition-colors">Men&#39;s Collection</a></li>
+            <li><a href="../homepage/PocketThriftHome.html#cat-kids" class="hover:text-accent transition-colors">Kids&#39; Collection</a></li>
+            <li><a href="../catalog/PocketThriftCatalog.html?cat=adopted" class="hover:text-accent transition-colors">Adopted Archive</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Social Links & Drop Alerts -->
+        <div>
+          <h4 class="font-headline font-bold text-headline-sm uppercase tracking-wider text-pure-white mb-4">
+            Social &amp; Alerts
+          </h4>
+          <p class="text-body-sm text-pure-white/80 mb-3 font-body">
+            Follow our drops &amp; lookbooks on social media:
+          </p>
+          <div class="flex flex-col gap-2 mb-4 font-mono text-mono-sm">
+            <a href="https://instagram.com" target="_blank" rel="noreferrer" class="text-pure-white/80 hover:text-accent transition-colors flex items-center gap-2">
+              <span class="w-1.5 h-1.5 bg-accent rounded-full"></span>
+              <span>Instagram: @pocketthrift</span>
+            </a>
+            <a href="https://tiktok.com" target="_blank" rel="noreferrer" class="text-pure-white/80 hover:text-accent transition-colors flex items-center gap-2">
+              <span class="w-1.5 h-1.5 bg-accent rounded-full"></span>
+              <span>TikTok: @pocketthrift.id</span>
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noreferrer" class="text-pure-white/80 hover:text-accent transition-colors flex items-center gap-2">
+              <span class="w-1.5 h-1.5 bg-accent rounded-full"></span>
+              <span>Twitter / X: @pocketthrift</span>
+            </a>
+          </div>
+
+          <form class="flex flex-col gap-2">
+            <input type="email" placeholder="Drop alerts via email..." class="bg-pure-white/10 text-pure-white placeholder-pure-white/60 border border-pure-white/20 px-3 py-2 text-body-sm outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent">
+            <button type="submit" class="bg-accent text-charcoal font-headline font-bold uppercase text-label-sm py-2 px-4 hover:bg-pure-white transition-colors">
+              Get Notified
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM ROW -->
+      <div class="border-t border-pure-white/10 pt-6 flex flex-col sm:flex-row sm:items-center justify-between text-pure-white/70 font-mono text-mono-sm gap-4">
+        <div>
+          © 2026 PocketThrift Indonesia. All Rights Reserved. Curated 1-of-1 Preloved Vault.
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#terms" class="hover:text-pure-white transition-colors">Syarat &amp; Ketentuan</a>
+          <a href="#privacy" class="hover:text-pure-white transition-colors">Kebijakan Privasi</a>
+          <a href="#shipping" class="hover:text-pure-white transition-colors">Kebijakan Pengiriman</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- SIMPLE INTERACTIVE SCRIPTS: PHOTO SWITCHING & SOLD DEMO TOGGLE -->
+  <script>
+    let isAdopted = false;
+
+    function switchMainPhoto(src, btn) {
+      const mainImg = document.getElementById('main-gallery-image');
+      mainImg.style.opacity = '0.5';
+      setTimeout(() => {
+        mainImg.src = src;
+        mainImg.style.opacity = '1';
+      }, 150);
+
+      document.querySelectorAll('.thumb-btn').forEach(b => {
+        b.classList.remove('active', 'border-2', 'border-charcoal');
+        b.classList.add('border', 'border-charcoal/30');
+      });
+      btn.classList.add('active', 'border-2', 'border-charcoal');
+      btn.classList.remove('border-charcoal/30');
+    }
+
+    function toggleWishlist(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (icon.textContent === 'favorite') {
+        icon.textContent = 'favorite';
+        btn.classList.toggle('bg-accent');
+      }
+    }
+
+    function handleAddToCart() {
+      if (isAdopted) return;
+      alert("Added to bag: Deconstructed Plaid Shacket (1 unit reserved in session). Note: item remains live to other shoppers until payment starts.");
+    }
+
+    function handleInstantCheckout() {
+      if (isAdopted) return;
+      alert("Redirecting to 15-Minute Booking Checkout: Starting payment locks this 1-of-1 piece.");
+    }
+
+    function toggleSoldDemoState() {
+      isAdopted = !isAdopted;
+      const statusContainer = document.getElementById('status-badge-container');
+      const actionButtons = document.getElementById('active-action-buttons');
+      const soldContainer = document.getElementById('sold-action-container');
+      const toggleBtn = document.getElementById('state-toggle-btn');
+
+      if (isAdopted) {
+        statusContainer.innerHTML = `
+          <span class="bg-charcoal text-pure-white font-headline text-label-sm font-extrabold px-3 py-1 uppercase tracking-widest border border-charcoal shadow-sm">
+            Adopted / Sold
+          </span>
+        `;
+        actionButtons.classList.add('hidden');
+        soldContainer.classList.remove('hidden');
+        toggleBtn.textContent = 'Simulate: Mark as Available';
+      } else {
+        statusContainer.innerHTML = `
+          <span class="bg-charcoal text-pure-white font-mono text-label-sm px-2.5 py-1 uppercase tracking-wider font-bold inline-flex items-center gap-1.5 border border-charcoal">
+            <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
+            <span>Available (In Ready Stock)</span>
+          </span>
+        `;
+        actionButtons.classList.remove('hidden');
+        soldContainer.classList.add('hidden');
+        toggleBtn.textContent = 'Simulate: Mark as Sold';
+      }
+    }
+
+    function openZoomModal() {
+      const src = document.getElementById('main-gallery-image').src;
+      window.open(src, '_blank');
+    }
+  </script>
+
+
+
+</body></html>

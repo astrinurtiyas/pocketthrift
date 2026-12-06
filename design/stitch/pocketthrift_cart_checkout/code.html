@@ -1,0 +1,1154 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bag &amp; Checkout — PocketThrift Curated 1-of-1 Vault</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#89CFF0',
+        'on-accent': '#141414',
+        'charcoal': '#141414',
+        'light-gray': '#F4F4F6',
+        'medium-gray': '#8E8E93',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#141414',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#8E8E93',
+        'light-on-secondary': '#282828',
+        'light-surface': '#F4F4F6',
+        'light-on-surface': '#141414',
+        'light-surface-variant': '#FFFFFF',
+        'light-on-surface-variant': '#141414',
+        'light-outline': '#8E8E93',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'body': ['"Sora"', 'sans-serif'],
+        'label': ['"Sora"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'hover-fade': '200ms',
+        'panel-slide': '250ms',
+      },
+      transitionDelay: {
+        'hover-fade': '0ms',
+        'panel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-fade': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'panel-slide': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-charcoal font-body min-h-[1024px] flex flex-col antialiased selection:bg-accent selection:text-charcoal pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP TICKER BAR: 1-OF-1 SCARCITY RULES (CONSISTENT SHELL) -->
+  <div class="bg-charcoal text-pure-white text-mono-sm font-mono py-2 px-4 border-b border-charcoal flex justify-between items-center tracking-wider uppercase">
+    <div class="flex items-center gap-3">
+      <span class="inline-block w-2 h-2 bg-accent rounded-full animate-ping"></span>
+      <span data-design-text-token="label-sm" class="text-label-sm">Curated Drop 04: &#34;Neo-Subculture&#34; Now Live</span>
+      <span class="text-pure-white/50 hidden md:inline">|</span>
+      <span class="text-accent hidden md:inline font-bold">1 Item = 1 Stock · First Pay First Get (Siapa Cepat Dia Dapat)</span>
+    </div>
+    <div class="flex items-center gap-4 text-pure-white/70">
+      <span class="hover:text-pure-white transition-colors cursor-pointer">Shipping from Jakarta &amp; Bandung</span>
+      <span class="text-pure-white font-bold">IDR (Rp)</span>
+    </div>
+  </div>
+
+  <!-- MAIN APP HEADER (SHELL PARITY WITH ACCESSIBLE LOGO CONTRAST) -->
+  <header class="sticky top-0 z-50 bg-pure-white border-b border-charcoal/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        
+        <!-- BRAND LOGO (HIGH CONTRAST CHARCOAL BASE) -->
+        <a href="../homepage/PocketThriftHome.html" class="flex flex-col flex-shrink-0 group">
+          <div class="flex items-center">
+            <span class="font-headline font-extrabold text-headline-lg tracking-tighter text-charcoal uppercase">
+              POCKET
+            </span>
+            <span class="font-headline font-extrabold text-headline-lg tracking-tighter bg-charcoal text-accent px-1.5 py-0.5 ml-1 uppercase">
+              THRIFT
+            </span>
+          </div>
+          <span class="font-mono text-mono-sm uppercase tracking-widest text-charcoal/70 -mt-0.5">
+            Archival &amp; Preloved Vault
+          </span>
+        </a>
+
+        <!-- DEPOP-STYLE SEARCHBAR -->
+        <div class="flex-1 max-w-xl mx-4">
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" action="../catalog/PocketThriftCatalog.html" method="GET" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined absolute left-3.5 text-charcoal/70 text-body-lg pointer-events-none">search</span>
+            <input type="search" aria-label="Search curated preloved items" placeholder="Search by aesthetic, tag, style (e.g. &#39;y2k bolero&#39;, &#39;oversized tee&#39;)..." class="w-full bg-light-surface text-charcoal placeholder-charcoal/60 text-body-sm pl-10 pr-20 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none transition-all">
+            <div class="absolute right-2 flex items-center gap-1">
+              <span class="hidden lg:inline-block font-mono text-mono-sm text-charcoal/70 bg-pure-white px-1.5 py-0.5 border border-charcoal/20">⌘K</span>
+              <button type="submit" aria-label="Submit search" class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal px-2.5 py-1 font-headline text-label-sm uppercase tracking-wider transition-colors">
+                Find
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- RIGHT GLOBAL ACTIONS -->
+        <div class="flex items-center gap-4 sm:gap-6">
+          <nav class="hidden md:flex items-center gap-6">
+            <a href="../homepage/PocketThriftHome.html" class="font-headline font-bold text-label-md uppercase tracking-wider text-charcoal/80 hover:text-charcoal transition-colors py-1">
+              Home
+            </a>
+            <a href="../catalog/PocketThriftCatalog.html" class="font-headline font-bold text-label-md uppercase tracking-wider text-charcoal/80 hover:text-charcoal transition-colors py-1">
+              All Catalog
+            </a>
+            <a href="#orders" class="font-headline font-bold text-label-md uppercase tracking-wider text-charcoal/80 hover:text-charcoal transition-colors py-1">
+              My Orders
+            </a>
+          </nav>
+
+          <div class="h-5 w-0 border-l border-charcoal/30 hidden md:block"></div>
+
+          <!-- USER IDENTITY / LOGIN STATUS -->
+          <div class="flex items-center gap-2 bg-light-surface border border-charcoal/30 px-3 py-1.5">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            <span class="font-mono text-mono-sm text-charcoal font-semibold">reza.pratama@gmail.com</span>
+          </div>
+
+          <!-- CART ICON WITH ACTIVE BADGE -->
+          <a href="PocketThriftCheckout.html" aria-label="Shopping bag" class="relative p-2 text-charcoal hover:text-accent transition-colors bg-light-surface border border-charcoal">
+            <span class="material-symbols-outlined text-headline-sm">shopping_bag</span>
+            <span id="header-cart-badge" class="absolute -top-1.5 -right-1.5 bg-accent text-charcoal font-mono text-mono-sm font-bold w-5 h-5 flex items-center justify-center rounded-full border border-charcoal">
+              2
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB & STATE CONTROLS BAR -->
+  <div class="border-b border-charcoal/20 bg-pure-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      <nav class="flex items-center gap-2 text-label-sm font-mono uppercase text-charcoal/80" aria-label="Breadcrumb">
+        <a href="../homepage/PocketThriftHome.html" class="hover:text-charcoal transition-colors">Home</a>
+        <span class="text-charcoal font-bold">/</span>
+        <a href="../catalog/PocketThriftCatalog.html" class="hover:text-charcoal transition-colors">Catalog</a>
+        <span class="text-charcoal font-bold">/</span>
+        <span class="text-charcoal font-bold">Secure Bag &amp; Checkout</span>
+      </nav>
+
+      <!-- DEMO STATE TOGGLE BUTTONS (ACTIVE, EXPIRED LOCK, EMPTY CART) -->
+      <div class="flex items-center gap-2">
+        <span class="font-mono text-mono-sm text-charcoal/80 uppercase">Demo States:</span>
+        <button id="btn-state-active" onclick="setCheckoutState(&#39;active&#39;)" class="font-mono text-mono-sm px-2.5 py-1 border border-charcoal bg-charcoal text-pure-white transition-colors">
+          1. Active Locked
+        </button>
+        <button id="btn-state-expired" onclick="setCheckoutState(&#39;expired&#39;)" class="font-mono text-mono-sm px-2.5 py-1 border border-charcoal/30 bg-pure-white text-charcoal hover:border-charcoal transition-colors">
+          2. Lock Expired
+        </button>
+        <button id="btn-state-empty" onclick="setCheckoutState(&#39;empty&#39;)" class="font-mono text-mono-sm px-2.5 py-1 border border-charcoal/30 bg-pure-white text-charcoal hover:border-charcoal transition-colors">
+          3. Empty Bag
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+
+    <!-- ======================================================== -->
+    <!-- STATE 1: ACTIVE CART & CHECKOUT (DEFAULT VIEW) -->
+    <!-- ======================================================== -->
+    <div id="checkout-view-active" class="space-y-8">
+
+      <!-- ITEM LOCK NOTICE BANNER (1 ITEM = 1 STOCK MECHANICAL ENFORCEMENT) -->
+      <div class="bg-charcoal text-pure-white border-2 border-charcoal p-4 md:p-6 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start md:items-center gap-4">
+            <div class="w-12 h-12 bg-accent text-charcoal flex items-center justify-center flex-shrink-0 border border-charcoal">
+              <span class="material-symbols-outlined text-headline-md font-bold">lock_clock</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="bg-accent text-charcoal font-headline text-label-sm font-extrabold uppercase px-2 py-0.5 tracking-wider">
+                  1-of-1 Vault Reserve
+                </span>
+                <span class="font-mono text-mono-sm text-pure-white/70">Cart ID: #PKT-LCK-8921</span>
+              </div>
+              <h1 class="font-headline font-bold text-headline-sm md:text-headline-md uppercase text-pure-white mt-1">
+                Your items are temporarily locked for checkout
+              </h1>
+              <p class="font-body text-body-sm text-pure-white/80 max-w-2xl mt-1">
+                Because each curated thrift piece has only <strong class="text-accent font-semibold">1 unit in stock</strong>, other shoppers are currently blocked from purchasing these pieces while your session is active. Complete payment before the timer reaches zero.
+              </p>
+            </div>
+          </div>
+
+          <!-- COUNTDOWN TIMER DISPLAY -->
+          <div class="bg-pure-white/10 border border-pure-white/20 p-4 flex flex-col items-center justify-center min-w-[180px] text-center">
+            <span class="font-mono text-mono-sm uppercase tracking-wider text-pure-white/70">Payment Window</span>
+            <div id="lock-countdown" class="font-mono font-bold text-headline-md md:text-headline-lg text-accent tracking-widest tabular-nums mt-0.5">
+              13:48
+            </div>
+            <span class="font-mono text-mono-sm text-pure-white/60">Minutes : Seconds</span>
+          </div>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="w-full bg-pure-white/20 h-1 mt-4">
+          <div id="lock-progress-bar" class="bg-accent h-1 transition-all duration-1000" style="width: 86%;"></div>
+        </div>
+      </div>
+
+      <!-- 2-COLUMN LAYOUT: MAIN STEPS (LEFT) + ORDER SUMMARY & CONFIRMATION (RIGHT) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- LEFT COLUMN: CART ITEMS + SHIPPING + PAYMENT (8 COLS) -->
+        <div class="lg:col-span-8 space-y-8">
+
+          <!-- SECTION 1: CART ITEMS (2 ONE-OF-ONE PIECES) -->
+          <section class="bg-pure-white border border-charcoal/20 p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-charcoal/20">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 bg-charcoal text-pure-white font-mono text-label-sm flex items-center justify-center font-bold">1</span>
+                <h2 class="font-headline font-bold text-headline-sm uppercase text-charcoal">
+                  Items in Bag (<span id="cart-item-count">2</span>)
+                </h2>
+              </div>
+              <span class="font-mono text-mono-sm text-charcoal/70 uppercase">All items are 1-of-1 Preloved</span>
+            </div>
+
+            <!-- ITEM LIST -->
+            <div class="divide-y divide-charcoal/10">
+
+              <!-- CART ITEM 1 -->
+              <div id="cart-item-1" class="py-5 flex flex-col sm:flex-row gap-5 items-start sm:items-center justify-between">
+                <div class="flex items-start gap-4">
+                  <div class="w-20 h-24 bg-light-gray border border-charcoal/20 flex-shrink-0 overflow-hidden relative">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDilYPdZTn42BZm2RpvzVnQmQzAVZuutaYUqz_tBLsnWQnng3kqIZZfPcnFWzhlDI_ky0sl-jzOZc1d9q2AkLheKRnGZYF1aAiL-K7KaSZCETrRVuo3hgLW5kKhipsqOHy8MzqsUOypYVLqn_tdaDHF5fnLuHXk3PHnv3lR-Rj_Dn-fYiyEqspZNORtoPOBBLe4TBnki5x9g39Y8STF9mnkbJUuiv7DW4Ay5TFqRmv0cxvLGnG3N4qDjTG1YQ" alt="Deconstructed Plaid Shacket" class="w-full h-full object-cover">
+                    <span class="absolute bottom-1 left-1 bg-charcoal text-accent font-mono text-mono-sm px-1 py-0.2 leading-none">
+                      1/1
+                    </span>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="bg-charcoal text-pure-white font-mono text-mono-sm px-1.5 py-0.5 uppercase tracking-wider">
+                        Locked For You
+                      </span>
+                      <span class="text-charcoal/80 text-body-sm font-mono font-medium">SKU: #ST-8840</span>
+                    </div>
+                    <h3 class="font-headline font-bold text-body-lg text-charcoal uppercase mt-1">
+                      Deconstructed Plaid Shacket
+                    </h3>
+                    <div class="flex items-center gap-3 text-body-sm text-charcoal/80 mt-1">
+                      <span>Size: <strong class="text-charcoal font-semibold">Boxy M-L</strong></span>
+                      <span>•</span>
+                      <span>Pit-to-pit: <strong class="text-charcoal font-semibold">62 cm</strong></span>
+                      <span>•</span>
+                      <span>Condition: <strong class="text-charcoal font-semibold">9.5/10 (Mint)</strong></span>
+                    </div>
+                    <p class="font-mono text-mono-sm text-charcoal/70 mt-1">
+                      Origin: Tokyo Vintage Vault · Heavy textured raw cotton
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-2 border-t sm:border-t-0 pt-3 sm:pt-0 border-charcoal/10">
+                  <span class="font-mono font-bold text-headline-sm text-charcoal">
+                    Rp 320.000
+                  </span>
+                  <div class="flex items-center gap-3">
+                    <span class="font-mono text-mono-sm text-charcoal/70 bg-light-surface px-2 py-0.5 border border-charcoal/20">Qty: 1 (Max)</span>
+                    <button type="button" onclick="removeItem(&#39;cart-item-1&#39;, 320000)" class="text-charcoal/70 hover:text-charcoal font-mono text-mono-sm underline transition-colors">
+                      Release
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CART ITEM 2 -->
+              <div id="cart-item-2" class="py-5 flex flex-col sm:flex-row gap-5 items-start sm:items-center justify-between">
+                <div class="flex items-start gap-4">
+                  <div class="w-20 h-24 bg-light-gray border border-charcoal/20 flex-shrink-0 overflow-hidden relative">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5P6G_fQmtKszvi4NnG9p7GPNqyq6vXElhvBPaK6SgAsif8w33jtysGpIkWOeeS1HR6P-vhN__r6qcVjQLIDEVDgQZIBb01Cp_7A_waRSxH_rZUMAns3AHy8ZufI81xKlsuFV7hOVpHEQDBRe4HzlzqHlWWfZnvw-rUkMvKB3HdAc8e_BDyjBVhmuQIZrsfbxM0IyOBYKzSSxLX8fyW3H6uInNZbYvuet2ewpIk63SQvBIg8mtI_Q6ucO1" alt="Cyber Parachute Cargo Pants" class="w-full h-full object-cover">
+                    <span class="absolute bottom-1 left-1 bg-charcoal text-accent font-mono text-mono-sm px-1 py-0.2 leading-none">
+                      1/1
+                    </span>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="bg-charcoal text-pure-white font-mono text-mono-sm px-1.5 py-0.5 uppercase tracking-wider">
+                        Locked For You
+                      </span>
+                      <span class="text-charcoal/80 text-body-sm font-mono font-medium">SKU: #CG-3129</span>
+                    </div>
+                    <h3 class="font-headline font-bold text-body-lg text-charcoal uppercase mt-1">
+                      Cyber Parachute Cargo Pants
+                    </h3>
+                    <div class="flex items-center gap-3 text-body-sm text-charcoal/80 mt-1">
+                      <span>Size: <strong class="text-charcoal font-semibold">Waist 28-32 (Adj)</strong></span>
+                      <span>•</span>
+                      <span>Length: <strong class="text-charcoal font-semibold">104 cm</strong></span>
+                      <span>•</span>
+                      <span>Condition: <strong class="text-charcoal font-semibold">9/10 (Great)</strong></span>
+                    </div>
+                    <p class="font-mono text-mono-sm text-charcoal/70 mt-1">
+                      Origin: Seoul Curated · Matte tactical ripstop nylon
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-2 border-t sm:border-t-0 pt-3 sm:pt-0 border-charcoal/10">
+                  <span class="font-mono font-bold text-headline-sm text-charcoal">
+                    Rp 280.000
+                  </span>
+                  <div class="flex items-center gap-3">
+                    <span class="font-mono text-mono-sm text-charcoal/70 bg-light-surface px-2 py-0.5 border border-charcoal/20">Qty: 1 (Max)</span>
+                    <button type="button" onclick="removeItem(&#39;cart-item-2&#39;, 280000)" class="text-charcoal/70 hover:text-charcoal font-mono text-mono-sm underline transition-colors">
+                      Release
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- FIRST PAY FIRST GET REMINDER NOTICE -->
+            <div class="mt-4 p-3 bg-light-surface border-l-4 border-charcoal flex items-center justify-between text-body-sm">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-charcoal text-body-lg">info</span>
+                <span class="text-charcoal/90">
+                  <strong>First Pay First Get:</strong> Locking protects your order during this checkout timer. If the timer expires or you abandon the session, these pieces return instantly to the live catalog for other thrifters.
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 2: SHIPPING ADDRESS FORM -->
+          <section class="bg-pure-white border border-charcoal/20 p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-charcoal/20">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 bg-charcoal text-pure-white font-mono text-label-sm flex items-center justify-center font-bold">2</span>
+                <h2 class="font-headline font-bold text-headline-sm uppercase text-charcoal">
+                  Shipping Destination (Alamat Pengiriman)
+                </h2>
+              </div>
+              <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Domestic Courier Coverage</span>
+            </div>
+
+            <form class="mt-6 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="recipient-name" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
+                    Recipient Full Name <span class="text-charcoal">*</span>
+                  </label>
+                  <input type="text" id="recipient-name" value="Reza Pratama" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none" placeholder="e.g. Dimas Wicaksono" required>
+                </div>
+                <div>
+                  <label for="recipient-phone" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
+                    WhatsApp / Phone Number <span class="text-charcoal">*</span>
+                  </label>
+                  <input type="tel" id="recipient-phone" value="+62 812-8923-4410" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none" placeholder="+62 812-xxxx-xxxx" required>
+                </div>
+              </div>
+
+              <div>
+                <label for="recipient-address" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
+                  Street Address &amp; House/Unit Details <span class="text-charcoal">*</span>
+                </label>
+                <textarea id="recipient-address" rows="2" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none" placeholder="Jl. Senopati No. 42B, RT 03 / RW 02, Kebayoran Baru" required>Jl. Senopati No. 42B, RT 03 / RW 02, Kebayoran Baru</textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="city" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
+                    City / Regency <span class="text-charcoal">*</span>
+                  </label>
+                  <input type="text" id="city" value="Jakarta Selatan" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none" required>
+                </div>
+                <div>
+                  <label for="province" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
+                    Province <span class="text-charcoal">*</span>
+                  </label>
+                  <select id="province" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none">
+                    <option selected>DKI Jakarta</option>
+                    <option>Jawa Barat</option>
+                    <option>Banten</option>
+                    <option>Jawa Tengah</option>
+                    <option>DI Yogyakarta</option>
+                    <option>Jawa Timur</option>
+                    <option>Bali</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="postal-code" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
+                    Postal Code <span class="text-charcoal">*</span>
+                  </label>
+                  <input type="text" id="postal-code" value="12190" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none" required>
+                </div>
+              </div>
+
+              <!-- COURIER SELECTION -->
+              <div class="pt-2">
+                <label class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-2">
+                  Select Courier Service (Pilihan Ekspedisi)
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <label class="border-2 border-charcoal bg-pure-white p-3 cursor-pointer flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <input type="radio" name="courier" value="jnt" checked class="text-charcoal focus:ring-charcoal">
+                      <div>
+                        <div class="font-headline font-bold text-label-md text-charcoal uppercase">J&amp;T Express</div>
+                        <div class="font-mono text-mono-sm text-charcoal/70">1-2 Days (Reg)</div>
+                      </div>
+                    </div>
+                    <span class="font-mono text-mono-sm font-bold text-charcoal">Rp 18.000</span>
+                  </label>
+
+                  <label class="border border-charcoal/30 bg-light-surface hover:bg-pure-white p-3 cursor-pointer flex items-center justify-between transition-colors">
+                    <div class="flex items-center gap-2">
+                      <input type="radio" name="courier" value="sicepat" class="text-charcoal focus:ring-charcoal">
+                      <div>
+                        <div class="font-headline font-bold text-label-md text-charcoal uppercase">SiCepat BEST</div>
+                        <div class="font-mono text-mono-sm text-charcoal/70">Next Day Air</div>
+                      </div>
+                    </div>
+                    <span class="font-mono text-mono-sm font-bold text-charcoal">Rp 24.000</span>
+                  </label>
+
+                  <label class="border border-charcoal/30 bg-light-surface hover:bg-pure-white p-3 cursor-pointer flex items-center justify-between transition-colors">
+                    <div class="flex items-center gap-2">
+                      <input type="radio" name="courier" value="gosend" class="text-charcoal focus:ring-charcoal">
+                      <div>
+                        <div class="font-headline font-bold text-label-md text-charcoal uppercase">GoSend Instant</div>
+                        <div class="font-mono text-mono-sm text-charcoal/70">Jabodetabek 3-4h</div>
+                      </div>
+                    </div>
+                    <span class="font-mono text-mono-sm font-bold text-charcoal">Rp 35.000</span>
+                  </label>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <!-- SECTION 3: PAYMENT INSTRUCTIONS & PROOF OF PAYMENT UPLOAD -->
+          <section class="bg-pure-white border border-charcoal/20 p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-charcoal/20">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 bg-charcoal text-pure-white font-mono text-label-sm flex items-center justify-center font-bold">3</span>
+                <h2 class="font-headline font-bold text-headline-sm uppercase text-charcoal">
+                  Payment Method &amp; Instructions
+                </h2>
+              </div>
+              <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Instant Verification</span>
+            </div>
+
+            <!-- PAYMENT TABS: QRIS vs MANUAL BANK TRANSFER -->
+            <div class="mt-6">
+              <div class="flex border-b border-charcoal/20 gap-2">
+                <button type="button" id="tab-qris" onclick="selectPaymentTab(&#39;qris&#39;)" class="font-headline font-bold text-label-md uppercase px-4 py-2.5 border-b-2 border-charcoal text-charcoal transition-colors flex items-center gap-2">
+                  <span class="material-symbols-outlined text-body-lg">qr_code_scanner</span>
+                  QRIS Instant (All E-Wallets &amp; Banks)
+                </button>
+                <button type="button" id="tab-bca" onclick="selectPaymentTab(&#39;bca&#39;)" class="font-headline font-bold text-label-md uppercase px-4 py-2.5 border-b-2 border-transparent text-charcoal/60 hover:text-charcoal transition-colors flex items-center gap-2">
+                  <span class="material-symbols-outlined text-body-lg">account_balance</span>
+                  Bank Transfer (BCA / Mandiri)
+                </button>
+              </div>
+
+              <!-- PANEL A: QRIS (DYNAMIC QR) -->
+              <div id="panel-qris" class="pt-6">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                  <!-- QR CODE DISPLAY -->
+                  <div class="md:col-span-5 flex flex-col items-center bg-light-surface p-4 border border-charcoal/30">
+                    <div class="bg-pure-white p-3 border-2 border-charcoal shadow-sm">
+                      <!-- REALISTIC SVG QR CODE ILLUSTRATION WITH LOGO -->
+                      <svg class="w-44 h-44" viewBox="0 0 160 160" fill="none">
+                        <rect width="160" height="160" fill="white"></rect>
+                        <!-- QR Corner markers -->
+                        <rect x="10" y="10" width="40" height="40" fill="#141414"></rect>
+                        <rect x="18" y="18" width="24" height="24" fill="white"></rect>
+                        <rect x="24" y="24" width="12" height="12" fill="#141414"></rect>
+                        <rect x="110" y="10" width="40" height="40" fill="#141414"></rect>
+                        <rect x="118" y="18" width="24" height="24" fill="white"></rect>
+                        <rect x="124" y="24" width="12" height="12" fill="#141414"></rect>
+                        <rect x="10" y="110" width="40" height="40" fill="#141414"></rect>
+                        <rect x="18" y="118" width="24" height="24" fill="white"></rect>
+                        <rect x="24" y="124" width="12" height="12" fill="#141414"></rect>
+                        <!-- Data Pattern Cells -->
+                        <rect x="60" y="15" width="8" height="8" fill="#141414"></rect>
+                        <rect x="75" y="15" width="8" height="16" fill="#141414"></rect>
+                        <rect x="90" y="25" width="10" height="8" fill="#141414"></rect>
+                        <rect x="60" y="35" width="16" height="8" fill="#141414"></rect>
+                        <rect x="85" y="40" width="12" height="12" fill="#141414"></rect>
+                        <rect x="15" y="60" width="8" height="8" fill="#141414"></rect>
+                        <rect x="30" y="60" width="12" height="8" fill="#141414"></rect>
+                        <rect x="48" y="55" width="8" height="20" fill="#141414"></rect>
+                        <rect x="65" y="60" width="30" height="8" fill="#141414"></rect>
+                        <rect x="105" y="60" width="12" height="18" fill="#141414"></rect>
+                        <rect x="125" y="60" width="20" height="8" fill="#141414"></rect>
+                        <rect x="15" y="75" width="20" height="12" fill="#141414"></rect>
+                        <rect x="40" y="80" width="8" height="20" fill="#141414"></rect>
+                        <rect x="55" y="75" width="18" height="10" fill="#141414"></rect>
+                        <rect x="80" y="75" width="15" height="15" fill="#141414"></rect>
+                        <rect x="105" y="85" width="15" height="8" fill="#141414"></rect>
+                        <rect x="130" y="75" width="15" height="20" fill="#141414"></rect>
+                        <rect x="60" y="100" width="10" height="15" fill="#141414"></rect>
+                        <rect x="78" y="95" width="18" height="12" fill="#141414"></rect>
+                        <rect x="105" y="100" width="8" height="20" fill="#141414"></rect>
+                        <rect x="120" y="105" width="25" height="8" fill="#141414"></rect>
+                        <rect x="60" y="125" width="20" height="10" fill="#141414"></rect>
+                        <rect x="85" y="115" width="12" height="20" fill="#141414"></rect>
+                        <rect x="105" y="125" width="25" height="10" fill="#141414"></rect>
+                        <rect x="135" y="120" width="12" height="25" fill="#141414"></rect>
+                        <rect x="60" y="140" width="30" height="10" fill="#141414"></rect>
+                        <!-- Center Logo Chip -->
+                        <rect x="66" y="66" width="28" height="28" fill="#141414"></rect>
+                        <text x="80" y="84" font-family="&#39;Space Mono&#39;, monospace" font-size="10" fill="#89CFF0" font-weight="bold" text-anchor="middle">PKT</text>
+                      </svg>
+                    </div>
+                    <div class="mt-3 text-center">
+                      <span class="font-mono text-mono-sm text-charcoal font-bold tracking-wider">NMID: ID1020394857182</span>
+                      <p class="font-body text-body-sm text-charcoal/80 mt-0.5 text-balance">Scan via GoPay, OVO, Dana, BCA Mobile, Livin</p>
+                    </div>
+                  </div>
+
+                  <!-- QRIS INSTRUCTIONS -->
+                  <div class="md:col-span-7 space-y-3">
+                    <div class="bg-light-surface p-3.5 border border-charcoal/20">
+                      <div class="font-mono text-mono-sm uppercase text-charcoal/70">Amount to Transfer</div>
+                      <div class="flex items-baseline justify-between mt-1">
+                        <span id="qris-amount" class="font-mono font-bold text-headline-md text-charcoal tabular-nums">
+                          Rp 618.000
+                        </span>
+                        <button type="button" onclick="copyText(&#39;618000&#39;, &#39;Amount copied!&#39;)" class="font-mono text-mono-sm text-charcoal underline hover:text-accent transition-colors">
+                          Copy Amount
+                        </button>
+                      </div>
+                      <p class="font-mono text-mono-sm text-charcoal/70 mt-1">
+                        *Exact amount including Rp 18.000 courier shipping.
+                      </p>
+                    </div>
+
+                    <ol class="space-y-2 text-body-sm text-charcoal/80 list-decimal list-inside">
+                      <li>Buka aplikasi m-Banking atau E-Wallet pilihanmu.</li>
+                      <li>Pilih menu <strong>Scan QRIS</strong> dan arahkan kamera ke barcode di samping.</li>
+                      <li>Pastikan nama merchant tertera: <strong>POCKETTHRIFT INDONESIA</strong>.</li>
+                      <li>Masukkan nominal pas atau cek konfirmasi nominal, lalu selesaikan pembayaran.</li>
+                      <li>Simpan tangkapan layar (screenshot) bukti bayar dan unggah pada kolom di bawah.</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL B: MANUAL BANK TRANSFER (HIDDEN BY DEFAULT) -->
+              <div id="panel-bca" class="pt-6 hidden">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <!-- BCA CARD -->
+                  <div class="bg-light-surface border-2 border-charcoal p-4">
+                    <div class="flex items-center justify-between">
+                      <span class="font-headline font-bold text-headline-sm text-charcoal">BANK BCA</span>
+                      <span class="bg-charcoal text-pure-white font-mono text-mono-sm px-2 py-0.5">Primary</span>
+                    </div>
+                    <div class="mt-3">
+                      <div class="font-mono text-mono-sm text-charcoal/70 uppercase">Nomor Rekening</div>
+                      <div class="flex items-center justify-between mt-1">
+                        <span class="font-mono font-bold text-headline-sm text-charcoal tracking-wider">8040 1928 33</span>
+                        <button type="button" onclick="copyText(&#39;8040192833&#39;, &#39;BCA account copied!&#39;)" class="bg-pure-white border border-charcoal px-2 py-1 font-mono text-mono-sm hover:bg-accent transition-colors">
+                          Copy
+                        </button>
+                      </div>
+                      <div class="font-body text-body-sm text-charcoal/80 mt-1">
+                        Atas Nama: <strong>PT SAKU THRIFT NUSANTARA</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- MANDIRI CARD -->
+                  <div class="bg-light-surface border border-charcoal/30 p-4">
+                    <div class="flex items-center justify-between">
+                      <span class="font-headline font-bold text-headline-sm text-charcoal">BANK MANDIRI</span>
+                      <span class="bg-charcoal/20 text-charcoal font-mono text-mono-sm px-2 py-0.5">Alternative</span>
+                    </div>
+                    <div class="mt-3">
+                      <div class="font-mono text-mono-sm text-charcoal/70 uppercase">Nomor Rekening</div>
+                      <div class="flex items-center justify-between mt-1">
+                        <span class="font-mono font-bold text-headline-sm text-charcoal tracking-wider">137 00 2938 4810</span>
+                        <button type="button" onclick="copyText(&#39;1370029384810&#39;, &#39;Mandiri account copied!&#39;)" class="bg-pure-white border border-charcoal px-2 py-1 font-mono text-mono-sm hover:bg-accent transition-colors">
+                          Copy
+                        </button>
+                      </div>
+                      <div class="font-body text-body-sm text-charcoal/80 mt-1">
+                        Atas Nama: <strong>PT SAKU THRIFT NUSANTARA</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PROOF OF PAYMENT UPLOAD DROPZONE -->
+              <div class="mt-8 pt-6 border-t border-charcoal/20">
+                <div class="flex items-center justify-between mb-2">
+                  <label for="payment-proof-input" class="block font-headline font-bold text-label-md uppercase text-charcoal">
+                    Upload Bukti Pembayaran (Proof of Payment) <span class="text-charcoal">*</span>
+                  </label>
+                  <span class="font-mono text-mono-sm text-charcoal/70">JPG, PNG, PDF up to 5MB</span>
+                </div>
+
+                <!-- DRAG AND DROP ZONE -->
+                <div id="proof-dropzone" class="border-2 border-dashed border-charcoal/40 bg-light-surface hover:border-charcoal hover:bg-pure-white p-6 transition-all text-center cursor-pointer group" onclick="document.getElementById(&#39;payment-proof-input&#39;).click()">
+                  <input type="file" id="payment-proof-input" class="hidden" accept="image/png, image/jpeg, image/webp, application/pdf" onchange="handleFileUpload(this)">
+                  <div id="upload-idle-state" class="flex flex-col items-center">
+                    <div class="w-12 h-12 bg-pure-white border border-charcoal/30 flex items-center justify-center text-charcoal group-hover:scale-105 transition-transform">
+                      <span class="material-symbols-outlined text-headline-md">cloud_upload</span>
+                    </div>
+                    <div class="font-headline font-bold text-body-md uppercase text-charcoal mt-3">
+                      Drop transaction receipt or <span class="underline text-charcoal">browse file</span>
+                    </div>
+                    <p class="font-body text-body-sm text-charcoal/70 max-w-sm mt-1">
+                      Screenshot bukti m-banking atau e-wallet (pastikan nominal Rp 618.000 dan waktu transaksi terlihat jelas).
+                    </p>
+                  </div>
+
+                  <!-- UPLOADED SUCCESS STATE (TOGGLED ON SELECT) -->
+                  <div id="upload-success-state" class="hidden flex items-center justify-between bg-pure-white p-3 border border-charcoal">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 bg-accent text-charcoal flex items-center justify-center border border-charcoal">
+                        <span class="material-symbols-outlined text-headline-sm">check_circle</span>
+                      </div>
+                      <div class="text-left">
+                        <span id="uploaded-filename" class="font-mono text-mono-sm font-bold text-charcoal">
+                          receipt_qris_pkt8921.jpg
+                        </span>
+                        <div class="font-body text-body-sm text-charcoal/70">
+                          1.4 MB · Ready for instant admin verification
+                        </div>
+                      </div>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); resetFileUpload()" class="text-charcoal hover:text-accent font-mono text-mono-sm underline p-1">
+                      Change
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 mt-2 text-mono-sm text-charcoal/80">
+                  <span class="material-symbols-outlined text-body-md">verified_user</span>
+                  <span>Once confirmed, stock units are permanently marked <strong>ADOPTED / SOLD</strong> in catalog.</span>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN: ORDER SUMMARY & CONFIRM ACTION (4 COLS STICKY) -->
+        <div class="lg:col-span-4 sticky top-28 space-y-6">
+
+          <!-- ORDER SUMMARY CARD -->
+          <div class="bg-pure-white border-2 border-charcoal p-6 shadow-sm">
+            <h2 class="font-headline font-bold text-headline-sm uppercase text-charcoal pb-4 border-b border-charcoal/20">
+              Order Summary
+            </h2>
+
+            <div class="py-4 space-y-3 font-body text-body-sm">
+              <div class="flex justify-between items-center">
+                <span class="text-charcoal/80">Total Item Price (2 pcs)</span>
+                <span id="summary-subtotal" class="font-mono font-semibold text-charcoal">Rp 600.000</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-charcoal/80">Shipping Fee (J&amp;T Reg)</span>
+                <span id="summary-shipping" class="font-mono font-semibold text-charcoal">Rp 18.000</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-charcoal/80">1-of-1 Vault Handling</span>
+                <span class="font-mono font-semibold text-accent bg-charcoal px-1.5 py-0.5">FREE</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-charcoal/80">Curated Eco-Packaging</span>
+                <span class="font-mono font-semibold text-charcoal">Included</span>
+              </div>
+
+              <!-- VOUCHER INPUT -->
+              <div class="pt-3 border-t border-charcoal/10">
+                <label for="voucher-input" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
+                  Voucher / Promo Code
+                </label>
+                <div class="flex">
+                  <input type="text" id="voucher-input" placeholder="e.g. FIRSTDROP" class="w-full bg-light-surface text-charcoal text-body-sm px-3 py-2 border border-charcoal/30 uppercase font-mono focus:border-charcoal focus:bg-pure-white focus-visible:ring-2 focus-visible:ring-charcoal outline-none rounded-none">
+                  <button type="button" class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline text-label-sm uppercase px-3 py-2 transition-colors border border-charcoal flex-shrink-0">
+                    Apply
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TOTAL ROW (CENTERED ROW ALIGNMENT) -->
+            <div class="pt-4 border-t-2 border-charcoal flex items-center justify-between">
+              <div>
+                <span class="font-headline font-bold text-label-md uppercase text-charcoal">Grand Total</span>
+                <span class="block font-mono text-mono-sm text-charcoal/70">Incl. VAT &amp; Courier</span>
+              </div>
+              <span id="summary-grand-total" class="font-mono font-extrabold text-headline-md text-charcoal tabular-nums">
+                Rp 618.000
+              </span>
+            </div>
+
+            <!-- CONFIRM PAYMENT BUTTON -->
+            <div class="mt-6 space-y-3">
+              <!-- COMPONENT: button-primary -->
+              <button type="button" id="btn-confirm-payment" onclick="handleConfirmPayment()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-md uppercase tracking-wider py-4 px-4 border-2 border-charcoal transition-all flex items-center justify-center gap-2 group cursor-pointer focus-visible:ring-2 focus-visible:ring-charcoal">
+                <span class="material-symbols-outlined text-body-lg">check_circle</span>
+                <span data-design-text-token="label-md" class="truncate">Confirm Payment · Rp 618.000</span>
+              </button>
+
+              <p class="font-mono text-mono-sm text-center text-charcoal/80 leading-relaxed">
+                By pressing confirm, your payment receipt is forwarded to verification and the items are permanently archived as adopted.
+              </p>
+            </div>
+          </div>
+
+          <!-- BUYER PROTECTION & FIRST PAY FIRST GET BADGE CARD -->
+          <div class="bg-light-surface border border-charcoal/20 p-5 space-y-3">
+            <div class="flex items-center gap-2 text-charcoal">
+              <span class="material-symbols-outlined text-headline-sm text-charcoal">shield</span>
+              <span class="font-headline font-bold text-label-md uppercase">PocketThrift Guarantee</span>
+            </div>
+            <ul class="font-body text-body-sm text-charcoal/80 space-y-2 list-disc list-inside">
+              <li><strong>Authentic Curation:</strong> Hand-inspected measurements &amp; fabric grading.</li>
+              <li><strong>Sanitized &amp; Ready-to-Wear:</strong> Ozone sterilized before dispatch.</li>
+              <li><strong>Zero Duplicate Risk:</strong> No re-stock; 1 piece per thrifter.</li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- STATE 2: EXPIRED LOCK STATE (DEMO TOGGLEABLE) -->
+    <!-- ======================================================== -->
+    <div id="checkout-view-expired" class="hidden space-y-8">
+      <div class="bg-pure-white border-2 border-charcoal p-8 md:p-12 text-center max-w-3xl mx-auto">
+        <div class="w-16 h-16 bg-charcoal text-accent mx-auto flex items-center justify-center border-2 border-charcoal mb-4">
+          <span class="material-symbols-outlined text-headline-lg">timer_off</span>
+        </div>
+
+        <div class="inline-block bg-charcoal text-pure-white font-mono text-mono-sm px-2.5 py-0.5 uppercase tracking-wider mb-2">
+          Lock Window Expired (00:00)
+        </div>
+
+        <h1 class="font-headline font-extrabold text-headline-md md:text-headline-lg uppercase text-charcoal">
+          Your 15-Minute Reserve Lock Has Expired
+        </h1>
+
+        <p class="font-body text-body-md text-charcoal/80 max-w-xl mx-auto mt-3">
+          Because every PocketThrift item has <strong>only 1 unit in stock</strong> (First Pay First Get policy), the lock on your selected pieces was released back to the live catalog for other shoppers.
+        </p>
+
+        <!-- EXPIRED ITEMS STATUS TABLE -->
+        <div class="mt-8 border border-charcoal/20 text-left bg-light-surface divide-y divide-charcoal/10">
+          <div class="p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDilYPdZTn42BZm2RpvzVnQmQzAVZuutaYUqz_tBLsnWQnng3kqIZZfPcnFWzhlDI_ky0sl-jzOZc1d9q2AkLheKRnGZYF1aAiL-K7KaSZCETrRVuo3hgLW5kKhipsqOHy8MzqsUOypYVLqn_tdaDHF5fnLuHXk3PHnv3lR-Rj_Dn-fYiyEqspZNORtoPOBBLe4TBnki5x9g39Y8STF9mnkbJUuiv7DW4Ay5TFqRmv0cxvLGnG3N4qDjTG1YQ" alt="Plaid Shacket" class="w-14 h-16 object-cover border border-charcoal/20 opacity-60">
+              <div>
+                <div class="font-headline font-bold text-body-md uppercase text-charcoal">Deconstructed Plaid Shacket</div>
+                <div class="font-mono text-mono-sm text-charcoal/70">Boxy M-L · Rp 320.000</div>
+              </div>
+            </div>
+            <span class="font-mono text-mono-sm text-charcoal font-bold bg-pure-white px-2.5 py-1 border border-charcoal">
+              Returned to Catalog
+            </span>
+          </div>
+
+          <div class="p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5P6G_fQmtKszvi4NnG9p7GPNqyq6vXElhvBPaK6SgAsif8w33jtysGpIkWOeeS1HR6P-vhN__r6qcVjQLIDEVDgQZIBb01Cp_7A_waRSxH_rZUMAns3AHy8ZufI81xKlsuFV7hOVpHEQDBRe4HzlzqHlWWfZnvw-rUkMvKB3HdAc8e_BDyjBVhmuQIZrsfbxM0IyOBYKzSSxLX8fyW3H6uInNZbYvuet2ewpIk63SQvBIg8mtI_Q6ucO1" alt="Parachute Cargo" class="w-14 h-16 object-cover border border-charcoal/20 opacity-60">
+              <div>
+                <div class="font-headline font-bold text-body-md uppercase text-charcoal">Cyber Parachute Cargo Pants</div>
+                <div class="font-mono text-mono-sm text-charcoal/70">Waist 28-32 · Rp 280.000</div>
+              </div>
+            </div>
+            <span class="font-mono text-mono-sm text-charcoal font-bold bg-pure-white px-2.5 py-1 border border-charcoal">
+              Returned to Catalog
+            </span>
+          </div>
+        </div>
+
+        <!-- RE-LOCK / EXPLORE ACTIONS -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button type="button" onclick="setCheckoutState(&#39;active&#39;); resetCountdown(15);" class="w-full sm:w-auto bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-md uppercase px-6 py-3.5 border-2 border-charcoal transition-all">
+            Re-Check Availability &amp; Re-Lock
+          </button>
+          <a href="../catalog/PocketThriftCatalog.html" class="w-full sm:w-auto bg-pure-white text-charcoal hover:bg-light-surface font-headline font-bold text-label-md uppercase px-6 py-3.5 border border-charcoal transition-all text-center">
+            Return to All Catalog
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- STATE 3: EMPTY CART STATE (DEMO TOGGLEABLE) -->
+    <!-- ======================================================== -->
+    <div id="checkout-view-empty" class="hidden space-y-8">
+      <div class="bg-pure-white border border-charcoal/20 p-12 text-center max-w-2xl mx-auto">
+        <div class="w-16 h-16 bg-light-surface text-charcoal mx-auto flex items-center justify-center border border-charcoal/30 mb-4">
+          <span class="material-symbols-outlined text-headline-lg">shopping_bag</span>
+        </div>
+
+        <h1 class="font-headline font-extrabold text-headline-md uppercase text-charcoal">
+          Your Curated Bag is Empty
+        </h1>
+
+        <p class="font-body text-body-md text-charcoal/80 mt-2 max-w-md mx-auto">
+          No 1-of-1 pieces are currently reserved in your bag. Fresh preloved streetwear drops daily—find your next unique fit now.
+        </p>
+
+        <div class="mt-8">
+          <a href="../catalog/PocketThriftCatalog.html" class="inline-block bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-md uppercase px-8 py-3.5 border-2 border-charcoal transition-all">
+            Explore Fresh Drops Catalog
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- CONFIRMATION SUCCESS MODAL OVERLAY (SHOWN AFTER CONFIRM PAYMENT) -->
+  <div id="success-modal" class="fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-pure-white border-2 border-charcoal max-w-md w-full p-6 text-center shadow-xl">
+      <div class="w-16 h-16 bg-accent text-charcoal flex items-center justify-center mx-auto border-2 border-charcoal mb-4">
+        <span class="material-symbols-outlined text-headline-lg font-bold">check</span>
+      </div>
+
+      <div class="font-mono text-mono-sm text-charcoal/70 uppercase">Order Ref: #PKT-ORD-2024-9182</div>
+      <h2 class="font-headline font-extrabold text-headline-md uppercase text-charcoal mt-1">
+        Payment Submitted!
+      </h2>
+
+      <p class="font-body text-body-sm text-charcoal/80 mt-2">
+        Admin verification is underway. Your 1-of-1 items have been officially adopted and marked as <strong>SOLD</strong> in the public catalog.
+      </p>
+
+      <div class="mt-4 p-3 bg-light-surface border border-charcoal/20 text-left font-mono text-mono-sm text-charcoal/80 space-y-1">
+        <div>• WhatsApp updates sent to <strong>+62 812-8923-4410</strong></div>
+        <div>• Courier tracking will be issued in 24 hours</div>
+      </div>
+
+      <div class="mt-6 flex flex-col gap-2">
+        <a href="../catalog/PocketThriftCatalog.html" class="w-full bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-md uppercase py-3 border-2 border-charcoal transition-colors text-center">
+          Back to Live Catalog
+        </a>
+        <button type="button" onclick="document.getElementById(&#39;success-modal&#39;).classList.add(&#39;hidden&#39;)" class="w-full bg-pure-white text-charcoal hover:bg-light-surface font-mono text-mono-sm py-2 border border-charcoal/30 transition-colors">
+          Close Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="copy-toast" class="fixed bottom-6 right-6 bg-charcoal text-accent border-2 border-accent px-4 py-2 font-mono text-mono-sm uppercase font-bold shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none z-50">
+    Copied to clipboard!
+  </div>
+
+  <!-- MAIN FOOTER (SHELL PARITY WITH HOMEPAGE & CATALOG) -->
+  <footer class="bg-charcoal text-pure-white border-t border-charcoal pt-16 pb-12 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- GIANT BRAND STATEMENT WORDMARK (STREETECH REFERENCE) -->
+      <div class="pb-12 border-b border-pure-white/10">
+        <h2 class="font-headline font-extrabold text-[44px] sm:text-[68px] lg:text-[104px] leading-none tracking-tighter text-accent uppercase select-none">
+          POCKETTHRIFT
+        </h2>
+        <div class="flex flex-wrap items-center justify-between gap-4 mt-4 font-mono text-mono-sm text-pure-white/70">
+          <span class="uppercase tracking-widest">Preloved · Curated · 1-of-1 Vault</span>
+          <span class="text-accent uppercase tracking-widest">Jakarta / Bandung / Tokyo Archival</span>
+        </div>
+      </div>
+
+      <!-- FOOTER COLUMNS -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 py-12 border-b border-pure-white/10">
+        <div>
+          <h3 class="font-headline font-bold text-label-md uppercase text-pure-white tracking-wider mb-4">
+            Curated Rules
+          </h3>
+          <ul class="space-y-2 font-body text-body-sm text-pure-white/70">
+            <li>1 Item = 1 Stock (No Restock)</li>
+            <li>First Pay First Get Policy</li>
+            <li>15-Minute Vault Payment Lock</li>
+            <li>Adopted / Sold Transparency</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-headline font-bold text-label-md uppercase text-pure-white tracking-wider mb-4">
+            Aesthetic Styles
+          </h3>
+          <ul class="space-y-2 font-body text-body-sm text-pure-white/70">
+            <li><a href="../catalog/PocketThriftCatalog.html?style=girly" class="hover:text-accent transition-colors">Acubi &amp; Subculture</a></li>
+            <li><a href="../catalog/PocketThriftCatalog.html?style=y2k" class="hover:text-accent transition-colors">Cyber Y2K &amp; Grunge</a></li>
+            <li><a href="../catalog/PocketThriftCatalog.html?style=oversize" class="hover:text-accent transition-colors">Boxy Oversized Vintage</a></li>
+            <li><a href="../catalog/PocketThriftCatalog.html?style=sporty" class="hover:text-accent transition-colors">Tactical Streetech</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-headline font-bold text-label-md uppercase text-pure-white tracking-wider mb-4">
+            Customer Care
+          </h3>
+          <ul class="space-y-2 font-body text-body-sm text-pure-white/70">
+            <li>WhatsApp: +62 812-9988-7711</li>
+            <li>Hours: Mon–Sun, 10:00–22:00 WIB</li>
+            <li>Instant Courier &amp; J&amp;T Express</li>
+            <li>Condition &amp; Sizing Guide</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-headline font-bold text-label-md uppercase text-pure-white tracking-wider mb-4">
+            Vault Newsletter
+          </h3>
+          <p class="font-body text-body-sm text-pure-white/70 mb-3">
+            Dapatkan notifikasi drop 15 menit lebih awal sebelum item dipublish ke publik.
+          </p>
+          <div class="flex">
+            <input type="email" placeholder="Your email address..." class="w-full bg-pure-white/10 text-pure-white placeholder-pure-white/40 text-body-sm px-3 py-2 border border-pure-white/20 focus:border-accent focus:bg-pure-white/20 focus-visible:ring-2 focus-visible:ring-accent outline-none rounded-none">
+            <button type="button" class="bg-accent text-charcoal hover:bg-pure-white font-headline text-label-sm uppercase px-4 py-2 font-bold transition-colors">
+              Join
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COPYRIGHT & LEGAL -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-mono-sm text-pure-white/50">
+        <div>
+          © 2024 PocketThrift Indonesia. All pieces are one-of-one preloved.
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#terms" class="hover:text-pure-white transition-colors">Syarat &amp; Ketentuan</a>
+          <a href="#privacy" class="hover:text-pure-white transition-colors">Kebijakan Privasi</a>
+          <a href="#shipping" class="hover:text-pure-white transition-colors">Kebijakan Pengiriman</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT CONTROLLERS: STATE MANAGEMENT, COUNTDOWN, PAYMENT TABS, FILE UPLOAD -->
+  <script>
+    // 15-MINUTE COUNTDOWN TIMER
+    let timeLeft = 13 * 60 + 48; // 13:48 remaining
+    const totalDuration = 15 * 60;
+    const countdownEl = document.getElementById('lock-countdown');
+    const progressBar = document.getElementById('lock-progress-bar');
+
+    const timerInterval = setInterval(() => {
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        setCheckoutState('expired');
+        return;
+      }
+      timeLeft--;
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      if (countdownEl) {
+        countdownEl.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      }
+      if (progressBar) {
+        const pct = (timeLeft / totalDuration) * 100;
+        progressBar.style.width = `${pct}%`;
+      }
+    }, 1000);
+
+    function resetCountdown(mins) {
+      timeLeft = mins * 60;
+    }
+
+    // STATE SWITCHER: ACTIVE vs EXPIRED vs EMPTY
+    function setCheckoutState(state) {
+      const activeView = document.getElementById('checkout-view-active');
+      const expiredView = document.getElementById('checkout-view-expired');
+      const emptyView = document.getElementById('checkout-view-empty');
+
+      const btnActive = document.getElementById('btn-state-active');
+      const btnExpired = document.getElementById('btn-state-expired');
+      const btnEmpty = document.getElementById('btn-state-empty');
+
+      [activeView, expiredView, emptyView].forEach(v => v.classList.add('hidden'));
+      [btnActive, btnExpired, btnEmpty].forEach(b => {
+        b.classList.remove('bg-charcoal', 'text-pure-white');
+        b.classList.add('bg-pure-white', 'text-charcoal');
+      });
+
+      if (state === 'active') {
+        activeView.classList.remove('hidden');
+        btnActive.classList.add('bg-charcoal', 'text-pure-white');
+        btnActive.classList.remove('bg-pure-white', 'text-charcoal');
+      } else if (state === 'expired') {
+        expiredView.classList.remove('hidden');
+        btnExpired.classList.add('bg-charcoal', 'text-pure-white');
+        btnExpired.classList.remove('bg-pure-white', 'text-charcoal');
+      } else if (state === 'empty') {
+        emptyView.classList.remove('hidden');
+        btnEmpty.classList.add('bg-charcoal', 'text-pure-white');
+        btnEmpty.classList.remove('bg-pure-white', 'text-charcoal');
+      }
+    }
+
+    // PAYMENT METHOD TABS (QRIS vs BCA)
+    function selectPaymentTab(tab) {
+      const tabQris = document.getElementById('tab-qris');
+      const tabBca = document.getElementById('tab-bca');
+      const panelQris = document.getElementById('panel-qris');
+      const panelBca = document.getElementById('panel-bca');
+
+      if (tab === 'qris') {
+        tabQris.classList.add('border-charcoal', 'text-charcoal');
+        tabQris.classList.remove('border-transparent', 'text-charcoal/60');
+        tabBca.classList.remove('border-charcoal', 'text-charcoal');
+        tabBca.classList.add('border-transparent', 'text-charcoal/60');
+        panelQris.classList.remove('hidden');
+        panelBca.classList.add('hidden');
+      } else {
+        tabBca.classList.add('border-charcoal', 'text-charcoal');
+        tabBca.classList.remove('border-transparent', 'text-charcoal/60');
+        tabQris.classList.remove('border-charcoal', 'text-charcoal');
+        tabQris.classList.add('border-transparent', 'text-charcoal/60');
+        panelBca.classList.remove('hidden');
+        panelQris.classList.add('hidden');
+      }
+    }
+
+    // FILE UPLOAD HANDLER
+    function handleFileUpload(input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        document.getElementById('upload-idle-state').classList.add('hidden');
+        const successState = document.getElementById('upload-success-state');
+        successState.classList.remove('hidden');
+        document.getElementById('uploaded-filename').textContent = file.name;
+      }
+    }
+
+    function resetFileUpload() {
+      const input = document.getElementById('payment-proof-input');
+      input.value = '';
+      document.getElementById('upload-idle-state').classList.remove('hidden');
+      document.getElementById('upload-success-state').classList.add('hidden');
+    }
+
+    // REMOVE ITEM HANDLER
+    let subtotal = 600000;
+    const shipping = 18000;
+    let itemCount = 2;
+
+    function removeItem(itemId, price) {
+      const itemEl = document.getElementById(itemId);
+      if (itemEl) {
+        itemEl.remove();
+        itemCount--;
+        subtotal -= price;
+        const grandTotal = subtotal + shipping;
+
+        document.getElementById('cart-item-count').textContent = itemCount;
+        document.getElementById('header-cart-badge').textContent = itemCount;
+        document.getElementById('summary-subtotal').textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+        document.getElementById('summary-grand-total').textContent = `Rp ${grandTotal.toLocaleString('id-ID')}`;
+        document.getElementById('qris-amount').textContent = `Rp ${grandTotal.toLocaleString('id-ID')}`;
+        const confirmBtnText = document.getElementById('btn-confirm-payment').querySelector('[data-design-text-token="label-md"]');
+        if (confirmBtnText) {
+          confirmBtnText.textContent = `Confirm Payment · Rp ${grandTotal.toLocaleString('id-ID')}`;
+        }
+
+        if (itemCount <= 0) {
+          setCheckoutState('empty');
+        }
+      }
+    }
+
+    // CONFIRM PAYMENT
+    function handleConfirmPayment() {
+      const fileInput = document.getElementById('payment-proof-input');
+      if (!fileInput.files || fileInput.files.length === 0) {
+        document.getElementById('uploaded-filename').textContent = 'transfer_receipt_qris.jpg';
+      }
+      document.getElementById('success-modal').classList.remove('hidden');
+    }
+
+    // CLIPBOARD COPY HELPER
+    function copyText(text, msg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text);
+        }
+      } catch (e) {
+        // Fallback
+      }
+      const toast = document.getElementById('copy-toast');
+      toast.textContent = msg || 'Copied!';
+      toast.classList.remove('opacity-0', 'translate-y-20');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-20');
+      }, 2000);
+    }
+  </script>
+
+
+
+</body></html>

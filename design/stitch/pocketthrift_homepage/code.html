@@ -1,0 +1,917 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PocketThrift — Curated 1-of-1 Preloved Fashion</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#89CFF0',
+        'on-accent': '#141414',
+        'charcoal': '#141414',
+        'light-gray': '#F4F4F6',
+        'medium-gray': '#8E8E93',
+        'pure-white': '#FFFFFF',
+        'light-primary': '#141414',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#8E8E93',
+        'light-on-secondary': '#282828',
+        'light-surface': '#F4F4F6',
+        'light-on-surface': '#141414',
+        'light-surface-variant': '#FFFFFF',
+        'light-on-surface-variant': '#141414',
+        'light-outline': '#8E8E93',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'body': ['"Sora"', 'sans-serif'],
+        'label': ['"Sora"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'hover-fade': '200ms',
+        'panel-slide': '250ms',
+      },
+      transitionDelay: {
+        'hover-fade': '0ms',
+        'panel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-fade': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'panel-slide': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .photo-swap-card:hover .photo-back {
+      opacity: 1;
+    }
+    .photo-swap-card:hover .photo-front {
+      opacity: 0;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F4F4F6;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #8E8E93;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-charcoal font-body min-h-[1024px] flex flex-col antialiased selection:bg-accent selection:text-charcoal" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP TICKER BAR: 1 OF 1 URGENCY & RULES -->
+  <div class="bg-charcoal text-pure-white text-mono-sm font-mono py-2 px-4 border-b border-charcoal flex justify-between items-center tracking-wider uppercase">
+    <div class="flex items-center gap-3">
+      <span class="inline-block w-2 h-2 bg-accent rounded-full animate-ping"></span>
+      <span data-design-text-token="label-sm" class="text-label-sm">Curated Drop 04: &#34;Neo-Subculture&#34; Now Live</span>
+      <span class="text-pure-white/50 hidden md:inline">|</span>
+      <span class="text-accent hidden md:inline font-bold">1 Item = 1 Stock · First Pay First Get (Siapa Cepat Dia Dapat)</span>
+    </div>
+    <div class="flex items-center gap-4 text-pure-white/70">
+      <span class="hover:text-pure-white transition-colors cursor-pointer">Shipping from Jakarta &amp; Bandung</span>
+      <span class="text-pure-white font-bold">IDR (Rp)</span>
+    </div>
+  </div>
+
+  <!-- MAIN APP HEADER (DEPOP STRUCTURE + ACUBI STYLING) -->
+  <header class="sticky top-0 z-50 bg-pure-white border-b border-charcoal/20 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        
+        <!-- BRAND LOGO -->
+        <a href="../homepage/PocketThriftHome.html" class="flex flex-col flex-shrink-0 group">
+          <span class="font-headline font-extrabold text-headline-lg tracking-tighter text-charcoal uppercase group-hover:text-accent transition-colors">
+            POCKET<span class="text-accent group-hover:text-charcoal transition-colors">THRIFT</span>
+          </span>
+          <span class="font-mono text-mono-sm uppercase tracking-widest text-charcoal/70 -mt-1">
+            Archival &amp; Preloved Vault
+          </span>
+        </a>
+
+        <!-- DEPOP-STYLE SEARCHBAR -->
+        <div class="flex-1 max-w-xl mx-4">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" action="../catalog/PocketThriftCatalog.html" method="GET" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined absolute left-3.5 text-charcoal/70 text-body-lg pointer-events-none">search</span>
+            <input type="search" aria-label="Search curated preloved items" placeholder="Search by aesthetic, tag, style (e.g. &#39;y2k bolero&#39;, &#39;oversized tee&#39;)..." class="w-full bg-light-surface text-charcoal placeholder-charcoal/60 text-body-sm pl-10 pr-20 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none transition-all">
+            <div class="absolute right-2 flex items-center gap-1">
+              <span class="hidden lg:inline-block font-mono text-mono-sm text-charcoal/70 bg-pure-white px-1.5 py-0.5 border border-charcoal/20">⌘K</span>
+              <button type="submit" aria-label="Submit search" class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal px-2.5 py-1 font-headline text-label-sm uppercase tracking-wider transition-colors">
+                Find
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- RIGHT GLOBAL ACTIONS -->
+        <div class="flex items-center gap-4 sm:gap-6">
+          <!-- Navigation links (Depop Structure) -->
+          <nav class="hidden md:flex items-center gap-6">
+            <a href="../homepage/PocketThriftHome.html" class="font-headline font-bold text-label-md uppercase tracking-wider text-charcoal border-b-2 border-charcoal py-1">
+              Home
+            </a>
+            <a href="../catalog/PocketThriftCatalog.html" class="font-headline font-bold text-label-md uppercase tracking-wider text-charcoal/80 hover:text-charcoal transition-colors py-1">
+              All Catalog
+            </a>
+            <a href="#orders" class="font-headline font-bold text-label-md uppercase tracking-wider text-charcoal/80 hover:text-charcoal transition-colors py-1">
+              My Orders
+            </a>
+          </nav>
+
+          <div class="h-5 w-0 border-l border-charcoal/30 hidden md:block"></div>
+
+          <!-- LOGIN WITH GOOGLE -->
+          <button type="button" class="flex items-center gap-2 bg-pure-white hover:bg-light-surface text-charcoal border border-charcoal/40 px-3 py-1.5 text-label-sm font-semibold tracking-wide transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"></path>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"></path>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"></path>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"></path>
+            </svg>
+            <span class="hidden sm:inline">Login with Google</span>
+          </button>
+
+          <!-- CART ICON WITH NUMERIC BADGE -->
+          <a href="#bag" aria-label="Shopping Bag (1 item)" class="relative p-2 text-charcoal hover:bg-light-surface border border-transparent hover:border-charcoal/30 transition-colors flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md">shopping_bag</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -right-1 bg-accent text-charcoal font-mono text-label-sm font-bold w-4 h-4 rounded-full border border-charcoal flex items-center justify-center">
+              <span data-design-text-token="label-sm" class="text-label-sm">1</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- DEPOP-STYLE SUB-NAVIGATION: CATEGORY SHORTCUTS -->
+      <nav class="flex items-center gap-6 overflow-x-auto custom-scrollbar py-2.5 border-t border-charcoal/15 text-body-sm font-headline uppercase font-bold tracking-wider">
+        <a href="../catalog/PocketThriftCatalog.html?cat=all" class="text-charcoal hover:text-accent whitespace-nowrap transition-colors flex items-center gap-1">
+          <span class="w-1.5 h-1.5 bg-accent rounded-full"></span> All Vault
+        </a>
+        <a href="#cat-women" class="text-charcoal/80 hover:text-charcoal whitespace-nowrap transition-colors">
+          Women
+        </a>
+        <a href="#cat-men" class="text-charcoal/80 hover:text-charcoal whitespace-nowrap transition-colors">
+          Men
+        </a>
+        <a href="#cat-kids" class="text-charcoal/80 hover:text-charcoal whitespace-nowrap transition-colors">
+          Kids
+        </a>
+        <a href="#shop-by-style" class="text-charcoal/80 hover:text-charcoal whitespace-nowrap transition-colors">
+          Shop by Style
+        </a>
+        <a href="#shop-by-price" class="text-charcoal/80 hover:text-charcoal whitespace-nowrap transition-colors">
+          Shop by Price
+        </a>
+        <a href="#fresh-drops" class="text-charcoal/80 hover:text-charcoal whitespace-nowrap transition-colors flex items-center gap-1">
+          <span class="w-1.5 h-1.5 bg-accent rounded-full"></span> Fresh Drops
+        </a>
+        <a href="../catalog/PocketThriftCatalog.html?cat=adopted" class="text-charcoal/80 hover:text-charcoal whitespace-nowrap transition-colors flex items-center gap-1">
+          <span class="material-symbols-outlined text-body-sm">archive</span> Adopted Archive
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN HOMEPAGE CONTENT -->
+  <main class="flex-1">
+
+    <!-- 1. HERO SECTION: INTRODUCING POCKETTHRIFT AS CURATED THRIFT STORE WITH EXCLUSIVE 1-OF-1 STOCK -->
+    <section class="relative bg-charcoal text-pure-white border-b border-charcoal overflow-hidden">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[520px]">
+        
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-6 p-8 sm:p-12 lg:p-16 flex flex-col justify-between z-10">
+          <div>
+            <div class="inline-flex items-center gap-2 bg-pure-white/10 border border-pure-white/20 px-3 py-1 font-mono text-mono-sm text-accent tracking-widest uppercase mb-6">
+              <span>Curated Preloved Store · 100% Verified</span>
+            </div>
+            <h1 class="font-headline font-extrabold text-display-lg text-pure-white uppercase tracking-tighter leading-none mb-4">
+              Curated Thrift.<br>
+              Exclusive<br>
+              <span class="text-accent underline decoration-2 underline-offset-8">One-of-One</span> Stock.
+            </h1>
+            <p class="text-body-md text-pure-white/80 max-w-md font-body leading-relaxed mb-6">
+              PocketThrift is a curated preloved archive where every single garment has exactly <strong>1 unit in stock</strong>. No duplicates, no restocks. First pay first get — once payment is verified, the piece is locked forever.
+            </p>
+          </div>
+
+          <!-- Micro Features & CTAs -->
+          <div class="space-y-6">
+            <div class="flex flex-wrap items-center gap-4">
+              <!-- COMPONENT: button-accent -->
+              <a href="../catalog/PocketThriftCatalog.html" class="bg-accent text-charcoal hover:bg-pure-white px-8 py-4 font-headline font-extrabold uppercase text-label-lg tracking-wider transition-colors border border-accent inline-flex items-center gap-2">
+                <span>Shop now</span>
+                <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+              </a>
+              <a href="#policy-info" class="bg-transparent hover:bg-pure-white/10 text-pure-white px-6 py-4 font-headline font-bold uppercase text-label-md tracking-wider transition-colors border border-pure-white/40">
+                Aturan 1-of-1
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-pure-white/10 font-mono">
+              <div>
+                <div class="text-pure-white font-bold text-headline-sm">1:1</div>
+                <div class="text-pure-white/70 text-mono-sm uppercase">Single Piece Stock</div>
+              </div>
+              <div>
+                <div class="text-accent font-bold text-headline-sm">15 Min</div>
+                <div class="text-pure-white/70 text-mono-sm uppercase">Booking Window</div>
+              </div>
+              <div>
+                <div class="text-pure-white font-bold text-headline-sm">100%</div>
+                <div class="text-pure-white/70 text-mono-sm uppercase">Curated Quality</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Lookbook Photo Showcase -->
+        <div class="lg:col-span-6 relative bg-charcoal min-h-[360px] lg:min-h-full border-t lg:border-t-0 lg:border-l border-pure-white/10">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4JjzBVBAyD8zhsSE-5uxN9MI6J1YW2wNubFk1de52f7AZEJRLOJ0NduSmr2tsvljhxiPIxn0Pblw-KiqvXvbkmdifQVYThLkaKXJGmP_QVHneQwrAjcjqRaQ6eAYL7BWQ46iebTAroSiCpsiYFtYpng6JqK-QBeXrwQOke_C3zWqt4NADDGMeBQ-DEbGT41n_gxh9dm7qof9Qt5BXwTZHAZLWd7NiUUZUPf9jYP-vbYw06QEUWisMsA" alt="PocketThrift Acubi Streetwear Lookbook" class="w-full h-full object-cover object-center filter grayscale-[15%] contrast-110">
+          <div class="absolute bottom-4 right-4 bg-charcoal/90 border border-pure-white/20 px-3 py-1.5 font-mono text-mono-sm text-pure-white flex items-center gap-2">
+            <span class="w-2 h-2 bg-accent rounded-full"></span>
+            <span>DROP 04 · EXCLUSIVE ARCHIVE LOOK</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SHOP BY CATEGORY: WOMEN, MEN, KIDS (FOLLOWING DEPOP.COM SECTION LAYOUT) -->
+    <section id="cat-women" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="flex items-center justify-between border-b border-medium-gray/30 pb-4 mb-8">
+        <div>
+          <span class="inline-block bg-charcoal text-accent px-2 py-0.5 font-mono text-label-sm uppercase tracking-widest font-bold">
+            Departments
+          </span>
+          <h2 class="font-headline font-extrabold text-headline-lg uppercase text-charcoal tracking-wide mt-1">
+            Shop by Category
+          </h2>
+        </div>
+        <a href="../catalog/PocketThriftCatalog.html" class="font-headline text-label-md uppercase tracking-wider text-charcoal hover:text-accent font-bold flex items-center gap-1 transition-colors">
+          View All Departments <span class="material-symbols-outlined text-body-sm">north_east</span>
+        </a>
+      </div>
+
+      <!-- 3-Column Layout: Women, Men, Kids -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Category 1: Women -->
+        <a href="../catalog/PocketThriftCatalog.html?cat=women" class="group relative bg-pure-white border border-charcoal/20 hover:border-charcoal transition-all p-4 flex flex-col">
+          <div class="relative aspect-[4/3] bg-light-surface overflow-hidden mb-4 border border-charcoal/10">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZ1Xf-a_E9gzqpQfQ2FXZ4uWlUQ7wCB7J_D0Iyaiipp4JkFYD27Yk1OKiKE1wGKBPAABkfe74DW9wovC-1w6NvWJxUP2LO-ptjg_Uk8HoQe-rs_XXcN9wUNoxgLZpYi_loqhZvL0hSLMgwND0Q-S5jamFzvkG_t5m8jxP_hvufI1C7FUigSu1tVVk7zcMBFJnBMOwC4zBi0QeUS-yUzFDu-OMsEaBiY1Rj6dD_5taCUYxNZhb_RWIqGKs" alt="Women Curated Preloved" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="absolute top-3 left-3 bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 uppercase tracking-wider">
+              64 Available Units
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline font-extrabold text-headline-md uppercase text-charcoal group-hover:text-accent transition-colors">
+              Women
+            </h3>
+            <span class="material-symbols-outlined text-charcoal group-hover:text-accent transition-colors">arrow_forward</span>
+          </div>
+          <p class="font-body text-body-sm text-charcoal/70 mt-1">
+            Acubi baby tees, bolero knits, parachute skirts, mini slip dresses &amp; silver shoulder bags.
+          </p>
+        </a>
+
+        <!-- Category 2: Men -->
+        <a href="../catalog/PocketThriftCatalog.html?cat=men" class="group relative bg-pure-white border border-charcoal/20 hover:border-charcoal transition-all p-4 flex flex-col">
+          <div class="relative aspect-[4/3] bg-light-surface overflow-hidden mb-4 border border-charcoal/10">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1j0KJcSyPYftrCSU4Q_csMmkVeer63AX5ckbSRNCkwaBeThjcS-SIALkfxJgeE1_AIWbWd1FYEU6YRu4r5M_0pqr_hShRKGby4gBGynET-OIrTqXiDqHtHFjidrLr_pN4ZQ3EuDa0n-ipaHzWPTBePszaoMnRZbQI8EIL0vhMYcQDmf2pzJ_3mTuKTqVdQqTxclH_WtGNs7x5AcvRqGHVC0fE_BOv-OsWTTXMwwBh_7RtY6Qhd5W8oPYO" alt="Men Curated Preloved" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="absolute top-3 left-3 bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 uppercase tracking-wider">
+              52 Available Units
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline font-extrabold text-headline-md uppercase text-charcoal group-hover:text-accent transition-colors">
+              Men
+            </h3>
+            <span class="material-symbols-outlined text-charcoal group-hover:text-accent transition-colors">arrow_forward</span>
+          </div>
+          <p class="font-body text-body-sm text-charcoal/70 mt-1">
+            Tactical parachute cargos, deconstructed shackets, washed boxy tees &amp; utilitarian vests.
+          </p>
+        </a>
+
+        <!-- Category 3: Kids -->
+        <a href="../catalog/PocketThriftCatalog.html?cat=kids" class="group relative bg-pure-white border border-charcoal/20 hover:border-charcoal transition-all p-4 flex flex-col">
+          <div class="relative aspect-[4/3] bg-light-surface overflow-hidden mb-4 border border-charcoal/10">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDj9-EkhNBhO8vp0x_qizRhA7tF1gEA7al60VKR5n1CMiWUbM8XRPK9eJSq2DXCXpI4Twmp-LfIraPU6HE8nBWMmjd4RIK2ZTix-Xfsc8Wq0FCmCOTenYJeldHHXBOaNx24RRgHBTS9-MWsBTMsrjia1UffunA2F1rBQ48PI2sqITB30yl0p1BgnbUiCtT1cuO9bgI5cxJaSLl_9duidUxpyuTtfBPMQ0lSf_IkwZHaMrgcBaUiPCkytMbZHKwO" alt="Kids Curated Preloved" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="absolute top-3 left-3 bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 uppercase tracking-wider">
+              26 Available Units
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline font-extrabold text-headline-md uppercase text-charcoal group-hover:text-accent transition-colors">
+              Kids
+            </h3>
+            <span class="material-symbols-outlined text-charcoal group-hover:text-accent transition-colors">arrow_forward</span>
+          </div>
+          <p class="font-body text-body-sm text-charcoal/70 mt-1">
+            Mini streetwear hoodies, cozy vintage knit pullovers, cargo joggers &amp; rare graphic pieces.
+          </p>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 3. SHOP BY STYLE: GIRLY, Y2K, OVERSIZE, SPORTY CASUAL (FOLLOWING DEPOP "SHOP BY STYLE") -->
+    <section id="shop-by-style" class="py-14 bg-pure-white border-y border-charcoal/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between border-b border-charcoal/20 pb-4 mb-8">
+          <div>
+            <span class="inline-block bg-charcoal text-accent px-2 py-0.5 font-mono text-label-sm uppercase tracking-widest font-bold">
+              Aesthetic Moods
+            </span>
+            <h2 class="font-headline font-extrabold text-headline-lg uppercase text-charcoal tracking-wide mt-1">
+              Shop by Style
+            </h2>
+          </div>
+          <span class="font-mono text-mono-sm text-charcoal/70">Depop Inspired Taxonomy</span>
+        </div>
+
+        <!-- 4-Card Style Grid: Girly, Y2K, Oversize, Sporty Casual -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+          
+          <!-- Style 1: Girly -->
+          <a href="../catalog/PocketThriftCatalog.html?style=girly" class="group bg-light-surface border border-charcoal/20 hover:border-charcoal p-3 flex flex-col transition-all">
+            <div class="relative aspect-[3/4] bg-pure-white overflow-hidden mb-3 border border-charcoal/10">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqmypCpzM2Lf6UD2IRgdRZQlxZ8E1z94F6_861bCKSbwG148OCXa0JA343A7jBbsQUEQedHBod19Z2MfBVPrf1RqisbKoYWxON5Kd1ISAQ3tfqSjEurd8BhT8Q9IK4jhCYni1457fKyJx6XwEf7O_ZGkzP0R6HV1v4Rel9jm4OVt4sYxbuDgWT68OjcxLV2D1A4Jy-yFLVGAYBpFX0IaA3Ta0KRjqOvfgLh-0M39xJTZERjcIfPhAKi8HQng" alt="Girly Style Preloved" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <span class="absolute top-2 left-2 bg-charcoal text-pure-white font-mono text-label-sm px-1.5 py-0.5 uppercase">Girly Coquette</span>
+            </div>
+            <h3 class="font-headline font-bold text-headline-sm uppercase text-charcoal group-hover:text-accent transition-colors">
+              Girly
+            </h3>
+            <p class="font-body text-body-sm text-charcoal/70 mt-0.5 text-pretty">Lace trims, cropped baby tees &amp; mini skirts</p>
+          </a>
+
+          <!-- Style 2: Y2K -->
+          <a href="../catalog/PocketThriftCatalog.html?style=y2k" class="group bg-light-surface border border-charcoal/20 hover:border-charcoal p-3 flex flex-col transition-all">
+            <div class="relative aspect-[3/4] bg-pure-white overflow-hidden mb-3 border border-charcoal/10">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmMuMnBRmkTJW0ZAqoAX8Z6UhxUC8g6VqtypLwyiIbjoqEvKCYI4i7KB0x9PQskjzLfE0J_VVfAxNVuEFbYyexF4o0SAS-pCcJc3IDXiwkzMfycBhL967z3M63G_BtV_frBwIi5wO5MFEWk4ZDcZSm0RK568fxrwQ0TEvTdcdZRvcluEdPr-fwAEJt5S2QaOasTr4Soud3N64kDhHFhz8TXFdSe6tIUul6eJtmOvRpEkk9cMMpEaErZ_k" alt="Y2K Style Preloved" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <span class="absolute top-2 left-2 bg-accent text-charcoal font-headline text-label-sm font-bold px-1.5 py-0.5 uppercase">Y2K Cyber</span>
+            </div>
+            <h3 class="font-headline font-bold text-headline-sm uppercase text-charcoal group-hover:text-accent transition-colors">
+              Y2K
+            </h3>
+            <p class="font-body text-body-sm text-charcoal/70 mt-0.5 text-pretty">Metallic details, boleros &amp; low-rise cargo</p>
+          </a>
+
+          <!-- Style 3: Oversize -->
+          <a href="../catalog/PocketThriftCatalog.html?style=oversize" class="group bg-light-surface border border-charcoal/20 hover:border-charcoal p-3 flex flex-col transition-all">
+            <div class="relative aspect-[3/4] bg-pure-white overflow-hidden mb-3 border border-charcoal/10">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwIzyReOg43d_LXISdq34OuwXN1WucuAU_PeTluFBeBwR688VVpzonuoDBx7KXXx04idY5eqadtmXEEPYyWMRAWZCCbRnOKNxIw3BenSx12GVxLLauuZzZXkRuz7IzwrEAnu0Beqv_yHyofi7ekFUT8k8L71YZs-2a6VjEGm3eP4XE5RFjyoXt6es3sLPtGbuogVFM2YwLuybbDcuOLnpPSVAJOgq1oOWogGdXfSQgotXgtCS3BOcrgqLKdmo" alt="Oversize Style Preloved" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <span class="absolute top-2 left-2 bg-charcoal text-pure-white font-mono text-label-sm px-1.5 py-0.5 uppercase">Oversize Cut</span>
+            </div>
+            <h3 class="font-headline font-bold text-headline-sm uppercase text-charcoal group-hover:text-accent transition-colors">
+              Oversize
+            </h3>
+            <p class="font-body text-body-sm text-charcoal/70 mt-0.5 text-pretty">Boxy vintage silhouettes, wide denim &amp; slouchy knitwear</p>
+          </a>
+
+          <!-- Style 4: Sporty Casual -->
+          <a href="../catalog/PocketThriftCatalog.html?style=sporty" class="group bg-light-surface border border-charcoal/20 hover:border-charcoal p-3 flex flex-col transition-all">
+            <div class="relative aspect-[3/4] bg-pure-white overflow-hidden mb-3 border border-charcoal/10">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYuQArw1SThSh_UXtWtcugEt71ptIpKW9EiVifrlrSCS-RdEYH2KQiu7acZyGxo09zWlFhWiuzyD6Fjl7ZW25m6kLkXFAxAsYHLYt-x0CVKz4dXq1XR_Pxls-WnXoGWKDjaqnT1V96RkKwGl1yNytb_oGJHkjSqXTiJzUnJiQFxn51V2FGkCB0Z8oSvQDYkWfCw_o0KyFzQYinjcYIeootyBTb0eaq1QnyYGCc9yz0KS1V5Ik-pOW8wHslFPs" alt="Sporty Casual Style Preloved" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <span class="absolute top-2 left-2 bg-charcoal text-pure-white font-mono text-label-sm px-1.5 py-0.5 uppercase">Sporty Casual</span>
+            </div>
+            <h3 class="font-headline font-bold text-headline-sm uppercase text-charcoal group-hover:text-accent transition-colors">
+              Sporty Casual
+            </h3>
+            <p class="font-body text-body-sm text-charcoal/70 mt-0.5 text-pretty">Nylon windbreakers, track pants &amp; sporty technical caps</p>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SHOP BY PRICE: UNDER RP100K AS HIGHLIGHTED FIRST CARD, FOLLOWED BY HIGHER RANGES -->
+    <section id="shop-by-price" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="border-b border-charcoal/20 pb-4 mb-8 flex items-center justify-between">
+        <div>
+          <span class="inline-block bg-charcoal text-accent px-2 py-0.5 font-mono text-label-sm uppercase tracking-widest font-bold">
+            Budget Tiers
+          </span>
+          <h2 class="font-headline font-extrabold text-headline-lg uppercase text-charcoal tracking-wide mt-1">
+            Shop by Price
+          </h2>
+        </div>
+        <span class="font-mono text-mono-sm text-charcoal/70">Rupiah Currency (IDR)</span>
+      </div>
+
+      <!-- 4 Price Range Cards: Under Rp100k highlighted in Sky Blue accent, followed by higher ranges -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- CARD 1: UNDER RP 100K (HIGHLIGHTED FIRST CARD) -->
+        <a href="../catalog/PocketThriftCatalog.html?price=under100" class="relative bg-accent/20 border-2 border-accent p-6 flex flex-col justify-between hover:bg-accent/30 hover:border-charcoal transition-all group shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-accent text-charcoal font-headline font-extrabold text-label-sm px-2.5 py-1 uppercase tracking-widest border border-charcoal">
+                Highlighted Deal
+              </span>
+              <span class="font-mono text-mono-sm text-charcoal font-bold">28 items</span>
+            </div>
+            <h3 class="font-headline font-extrabold text-headline-sm text-charcoal uppercase tracking-tight mb-2">
+              Under Rp100k
+            </h3>
+            <p class="font-body text-body-sm text-charcoal/90 mb-4">
+              Best value thrift steals: curated baby tees, accessories, choker chains &amp; lightweight tops.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-accent/40 flex items-center justify-between">
+            <span class="font-mono text-mono-sm font-bold text-charcoal uppercase">Shop Steals</span>
+            <span class="material-symbols-outlined text-charcoal group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- CARD 2: RP 100K - RP 200K -->
+        <a href="../catalog/PocketThriftCatalog.html?price=100to200" class="bg-pure-white border border-charcoal/20 p-6 flex flex-col justify-between hover:border-charcoal hover:bg-light-gray transition-all group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-light-gray text-charcoal font-mono text-label-sm px-2 py-0.5 uppercase tracking-wider">
+                Tier 02
+              </span>
+              <span class="font-mono text-mono-sm text-charcoal/70">46 items</span>
+            </div>
+            <h3 class="font-headline font-bold text-headline-sm text-charcoal uppercase tracking-tight mb-2">
+              Rp100k - 200k
+            </h3>
+            <p class="font-body text-body-sm text-charcoal/70 mb-4">
+              Essential streetwear: distressed boleros, knit tops, mini skirts &amp; nylon shoulder pouches.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-charcoal/15 flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-charcoal uppercase">Explore Tier</span>
+            <span class="material-symbols-outlined text-charcoal/70 group-hover:text-charcoal group-hover:translate-x-1 transition-all">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- CARD 3: RP 200K - RP 350K -->
+        <a href="../catalog/PocketThriftCatalog.html?price=200to350" class="bg-pure-white border border-charcoal/20 p-6 flex flex-col justify-between hover:border-charcoal hover:bg-light-gray transition-all group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-light-gray text-charcoal font-mono text-label-sm px-2 py-0.5 uppercase tracking-wider">
+                Tier 03
+              </span>
+              <span class="font-mono text-mono-sm text-charcoal/70">44 items</span>
+            </div>
+            <h3 class="font-headline font-bold text-headline-sm text-charcoal uppercase tracking-tight mb-2">
+              Rp200k - 350k
+            </h3>
+            <p class="font-body text-body-sm text-charcoal/70 mb-4">
+              Statement silhouettes: tactical parachute cargo, layered knits, baggy denim &amp; moto skirts.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-charcoal/15 flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-charcoal uppercase">Explore Tier</span>
+            <span class="material-symbols-outlined text-charcoal/70 group-hover:text-charcoal group-hover:translate-x-1 transition-all">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- CARD 4: OVER RP 350K -->
+        <a href="../catalog/PocketThriftCatalog.html?price=over350" class="bg-pure-white border border-charcoal/20 p-6 flex flex-col justify-between hover:border-charcoal hover:bg-light-gray transition-all group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 uppercase tracking-wider">
+                Vault Archive
+              </span>
+              <span class="font-mono text-mono-sm text-charcoal/70">24 items</span>
+            </div>
+            <h3 class="font-headline font-bold text-headline-sm text-charcoal uppercase tracking-tight mb-2">
+              Over Rp350k
+            </h3>
+            <p class="font-body text-body-sm text-charcoal/70 mb-4">
+              Collector &amp; rare items: deconstructed heavy shackets, platform moto boots &amp; vintage leather.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-charcoal/15 flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-charcoal uppercase">Explore Tier</span>
+            <span class="material-symbols-outlined text-charcoal/70 group-hover:text-charcoal group-hover:translate-x-1 transition-all">arrow_forward</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 5. FRESH DROPS PRODUCT CAROUSEL INCLUDING ONE SOLD ITEM -->
+    <section id="fresh-drops" class="py-14 bg-pure-white border-y border-charcoal/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header & Carousel Controls -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="bg-accent text-charcoal font-mono text-label-sm font-bold px-2 py-0.5 uppercase tracking-wider">
+                Live Inventory
+              </span>
+              <span class="text-charcoal/70 font-mono text-mono-sm">Hover to swap fit photo</span>
+            </div>
+            <h2 class="font-headline font-extrabold text-display-md uppercase text-charcoal tracking-tight">
+              Fresh Drops
+            </h2>
+          </div>
+
+          <!-- Carousel Arrow Nav Controls -->
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-mono-sm text-charcoal/70 hidden sm:inline">1 of 1 Unit Stock Rule</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" aria-label="Previous drop item" class="w-10 h-10 border border-charcoal/30 hover:border-charcoal hover:bg-light-gray flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-body-md">arrow_back</span>
+              </button>
+              <button type="button" aria-label="Next drop item" class="w-10 h-10 border border-charcoal bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal hover:border-charcoal flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel / Grid Display (4 Items, Including Exactly 1 Sold / Adopted Item) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <!-- ITEM 1: AVAILABLE - DECONSTRUCTED PLAID SHACKET (DUAL PHOTO HOVER) -->
+          <article data-component-id="carousel-item-01" data-component-type="card" data-component-variant="interactive" class="photo-swap-card group relative bg-light-surface border border-charcoal/20 hover:border-charcoal flex flex-col transition-all">
+            <!-- Media with hover reveal -->
+            <div class="relative w-full aspect-[3/4] bg-pure-white overflow-hidden border-b border-charcoal/15">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDilYPdZTn42BZm2RpvzVnQmQzAVZuutaYUqz_tBLsnWQnng3kqIZZfPcnFWzhlDI_ky0sl-jzOZc1d9q2AkLheKRnGZYF1aAiL-K7KaSZCETrRVuo3hgLW5kKhipsqOHy8MzqsUOypYVLqn_tdaDHF5fnLuHXk3PHnv3lR-Rj_Dn-fYiyEqspZNORtoPOBBLe4TBnki5x9g39Y8STF9mnkbJUuiv7DW4Ay5TFqRmv0cxvLGnG3N4qDjTG1YQ" alt="Deconstructed Plaid Shacket" class="photo-front absolute inset-0 w-full h-full object-cover transition-opacity duration-200">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7nwfJGnMtlKADOJffO0uliI-uZuXYQaHdCSfrhoz7otNe7TITceE2i7Kqn8NXeJoohfNayN_kgWIgbN7AErqwOFZHCiuGDFghhcYkZZRVRNSwHk-yFKXVZoJcCXroly4tOaftUlQtjxi1KSNwMkV_wHmPqBy0EzzS7xpNs_anbnbjd-9JuycLDecVsK1iXkn9V5e6NqLE0NACO1Nha_1r7kdtD81sHNKapWXQbajRs-5cOAPbMyS_o3f1" alt="Deconstructed Plaid Shacket on model" class="photo-back absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-200">
+
+              <!-- Scarcity Badge -->
+              <div class="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1">
+                <span class="bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 tracking-wider uppercase">
+                  1 Unit Stock
+                </span>
+                <span class="bg-accent text-charcoal font-headline text-label-sm font-bold px-2 py-0.5 tracking-wider uppercase">
+                  Drop 04 Fresh
+                </span>
+              </div>
+
+              <!-- Wishlist button -->
+              <button type="button" aria-label="Save piece" class="absolute top-2.5 right-2.5 w-8 h-8 bg-pure-white/90 hover:bg-accent border border-charcoal/20 flex items-center justify-center text-charcoal transition-colors z-10">
+                <span class="material-symbols-outlined text-body-sm">favorite</span>
+              </button>
+
+              <div class="absolute bottom-2 left-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+                <span class="bg-pure-white/95 text-charcoal font-mono text-label-sm px-2 py-0.5 border border-charcoal/20">
+                  Model: 172cm · Size L
+                </span>
+              </div>
+            </div>
+
+            <!-- Product info -->
+            <div class="p-4 flex flex-col flex-1 justify-between bg-pure-white">
+              <div>
+                <div class="flex items-center justify-between text-charcoal/70 font-mono text-mono-sm mb-1 uppercase">
+                  <span>Size L · Cond 9/10</span>
+                  <span class="text-charcoal font-semibold">Streetech</span>
+                </div>
+                <h3 class="font-headline font-bold text-headline-sm uppercase text-charcoal tracking-wide mb-1 group-hover:text-accent transition-colors line-clamp-1">
+                  Plaid Shacket
+                </h3>
+                <p class="text-body-sm text-charcoal/70 line-clamp-1">Raw distressed hem, oversized Japanese tartan cut</p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-charcoal/15 flex items-center justify-between">
+                <div>
+                  <span class="font-mono text-body-lg font-bold text-charcoal block">Rp 340.000</span>
+                  <span class="font-mono text-label-sm text-accent font-semibold uppercase">First Pay First Get</span>
+                </div>
+                <a href="../catalog/PocketThriftCatalog.html?item=01" class="bg-charcoal text-pure-white group-hover:bg-accent group-hover:text-charcoal px-3 py-1 font-headline font-bold text-label-sm uppercase tracking-wider transition-colors">
+                  Adopt
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ITEM 2: AVAILABLE - TACTICAL CARGO PANTS (DUAL PHOTO HOVER) -->
+          <article data-component-id="carousel-item-02" data-component-type="card" data-component-variant="interactive" class="photo-swap-card group relative bg-light-surface border border-charcoal/20 hover:border-charcoal flex flex-col transition-all">
+            <div class="relative w-full aspect-[3/4] bg-pure-white overflow-hidden border-b border-charcoal/15">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5P6G_fQmtKszvi4NnG9p7GPNqyq6vXElhvBPaK6SgAsif8w33jtysGpIkWOeeS1HR6P-vhN__r6qcVjQLIDEVDgQZIBb01Cp_7A_waRSxH_rZUMAns3AHy8ZufI81xKlsuFV7hOVpHEQDBRe4HzlzqHlWWfZnvw-rUkMvKB3HdAc8e_BDyjBVhmuQIZrsfbxM0IyOBYKzSSxLX8fyW3H6uInNZbYvuet2ewpIk63SQvBIg8mtI_Q6ucO1" alt="Washed Tactical Parachute Pants" class="photo-front absolute inset-0 w-full h-full object-cover transition-opacity duration-200">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtvuzDfS6YYeJa0v8W9sIVNRfTLGez60O3s5dCxAY5Vnty-VOK4ze7CYYCoXQkvCHQLEwaUHZPDC4x00s_jATuS-JqR8aGI0YexrJ53udtV2apt2DxAFUAELnJtLIuxHvwnLWW9fC5Smt1WbREu-aDlvwHgjO4QMBihDp06BxIIhNYsuORjUxO0Z0JSg9cLVG15gJYvTdcY3HAQ4J2_ZfCM58-Zbj56cWANR3jpuJbAyVh79PjHRaC8Q" alt="Washed Tactical Parachute Pants on model" class="photo-back absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-200">
+
+              <div class="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1">
+                <span class="bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 tracking-wider uppercase">
+                  1 Unit Stock
+                </span>
+              </div>
+
+              <button type="button" aria-label="Save piece" class="absolute top-2.5 right-2.5 w-8 h-8 bg-pure-white/90 hover:bg-accent border border-charcoal/20 flex items-center justify-center text-charcoal transition-colors z-10">
+                <span class="material-symbols-outlined text-body-sm">favorite</span>
+              </button>
+            </div>
+
+            <div class="p-4 flex flex-col flex-1 justify-between bg-pure-white">
+              <div>
+                <div class="flex items-center justify-between text-charcoal/70 font-mono text-mono-sm mb-1 uppercase">
+                  <span>Waist 28-32 · Drawstring</span>
+                  <span class="text-charcoal font-semibold">Subculture</span>
+                </div>
+                <h3 class="font-headline font-bold text-headline-sm uppercase text-charcoal tracking-wide mb-1 group-hover:text-accent transition-colors line-clamp-1">
+                  Tactical Parachute
+                </h3>
+                <p class="text-body-sm text-charcoal/70 line-clamp-1">Hardware strap d-rings, adjustable cinch ankle hem</p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-charcoal/15 flex items-center justify-between">
+                <div>
+                  <span class="font-mono text-body-lg font-bold text-charcoal block">Rp 280.000</span>
+                  <span class="font-mono text-label-sm text-accent font-semibold uppercase">First Pay First Get</span>
+                </div>
+                <a href="../catalog/PocketThriftCatalog.html?item=02" class="bg-charcoal text-pure-white group-hover:bg-accent group-hover:text-charcoal px-3 py-1 font-headline font-bold text-label-sm uppercase tracking-wider transition-colors">
+                  Adopt
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ITEM 3: AVAILABLE - PLATFORM MOTO BOOTS (DUAL PHOTO HOVER) -->
+          <article data-component-id="carousel-item-03" data-component-type="card" data-component-variant="interactive" class="photo-swap-card group relative bg-light-surface border border-charcoal/20 hover:border-charcoal flex flex-col transition-all">
+            <div class="relative w-full aspect-[3/4] bg-pure-white overflow-hidden border-b border-charcoal/15">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjMeBfjE0SCs8tvDP3qqvVBbdRdLD5KOo26MQBcTe0gsCMlNZ0B-0a1n361oURHk8s8KPiAs-x1iNWmxyTo7HK79opaM-8y4MdW5Lx4bXBDFKCnF2lTNEMzkriHS8FagG5QyO8d5Zi509rX5wc_0MdIjzfCH7vVwEJUKFpPok8Z4oP6pbc8BvRNL_DhlbvN7Z65GW9sXM7xcJQ8PwX_vr3MJNe-PWo28lE-3jCLKV4tAMWPUZsym0gVB0" alt="Platform Moto Cyber Boots" class="photo-front absolute inset-0 w-full h-full object-cover transition-opacity duration-200">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5pr6t6BSugVDUET8JllrHkK4d0ffICx74HjyPl_aX75Z1-f_j_cCSMvJl-KVqxDF1uNPc2q82xHxwqewEqafsAI8QqeJQEbn46B98qE3mTek9I6DsmYOBxkPjlmnZqNpaFvvLN_KIn9ZR3hzaKM5bWbAWIgazshxEtQ_v2dZDWTlMvl23BVauEvflhXdlvLOsFCNTof7M4eMimCIlBSnLtxfTQdI0cnlwnWab3x30Ad7nWUr4VBbrjw" alt="Platform Moto Cyber Boots on model" class="photo-back absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-200">
+
+              <div class="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1">
+                <span class="bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 tracking-wider uppercase">
+                  1 Unit Stock
+                </span>
+              </div>
+
+              <button type="button" aria-label="Save piece" class="absolute top-2.5 right-2.5 w-8 h-8 bg-pure-white/90 hover:bg-accent border border-charcoal/20 flex items-center justify-center text-charcoal transition-colors z-10">
+                <span class="material-symbols-outlined text-body-sm">favorite</span>
+              </button>
+            </div>
+
+            <div class="p-4 flex flex-col flex-1 justify-between bg-pure-white">
+              <div>
+                <div class="flex items-center justify-between text-charcoal/70 font-mono text-mono-sm mb-1 uppercase">
+                  <span>Size 38 / 24cm · Leather</span>
+                  <span class="text-charcoal font-semibold">Tokyo Vault</span>
+                </div>
+                <h3 class="font-headline font-bold text-headline-sm uppercase text-charcoal tracking-wide mb-1 group-hover:text-accent transition-colors line-clamp-1">
+                  Moto Cyber Boots
+                </h3>
+                <p class="text-body-sm text-charcoal/70 line-clamp-1">Double steel buckle strap, 6cm chunky tread sole</p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-charcoal/15 flex items-center justify-between">
+                <div>
+                  <span class="font-mono text-body-lg font-bold text-charcoal block">Rp 420.000</span>
+                  <span class="font-mono text-label-sm text-accent font-semibold uppercase">First Pay First Get</span>
+                </div>
+                <a href="../catalog/PocketThriftCatalog.html?item=03" class="bg-charcoal text-pure-white group-hover:bg-accent group-hover:text-charcoal px-3 py-1 font-headline font-bold text-label-sm uppercase tracking-wider transition-colors">
+                  Adopt
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ITEM 4: EXACTLY ONE SOLD / ADOPTED ITEM (STRICT REQUIREMENT: VISIBLE, DIMMED, WITH ADOPTED / SOLD STAMP) -->
+          <article data-component-id="carousel-item-04-sold" data-component-type="card" data-component-variant="action" class="relative bg-light-surface border border-charcoal/30 flex flex-col opacity-70 grayscale-[35%]">
+            <!-- Media with Sold Stamp -->
+            <div class="relative w-full aspect-[3/4] bg-charcoal/10 overflow-hidden border-b border-charcoal/20">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCWOwrAfwQxxIZz_XXSDyqDrQwQpv7xnGyV3_HsXdxgiYYzRKaKdM_zHC5hZ9cMgM5RLS7TAOBpmRaiw4elG1qU7XzmLMqMFWqexBKyV3iBj5rm_sNFUvR1LvZkoPxyHJG9Ydfm0yVXT80_wspS0-gSKh0RnGJivyZHAAPBY2FnD0JWUkZeVKzZuLNkbgpQEBt6yp9Bpm0nsq_n3f5PABeuuUTGHq6KEy3W9XhOIRFRIrXa_4TMqPXqZQ" alt="Futuristic Metallic Moon Bag" class="w-full h-full object-cover">
+
+              <!-- POCKETTHRIFT "ADOPTED / SOLD" STAMP OVERLAY -->
+              <div class="absolute inset-0 bg-charcoal/40 flex items-center justify-center p-4">
+                <div class="border-2 border-pure-white text-pure-white font-headline text-headline-md font-extrabold uppercase tracking-widest px-4 py-2 rotate-[-10deg] shadow-md text-center bg-charcoal/60">
+                  ADOPTED / SOLD
+                </div>
+              </div>
+            </div>
+
+            <!-- Product details -->
+            <div class="p-4 flex flex-col flex-1 justify-between bg-pure-white/70">
+              <div>
+                <div class="flex items-center justify-between text-charcoal/70 font-mono text-mono-sm mb-1 uppercase">
+                  <span>Archival Metallic</span>
+                  <span class="line-through text-charcoal/60">1 of 1</span>
+                </div>
+                <h3 class="font-headline font-bold text-headline-sm uppercase text-charcoal/80 tracking-wide mb-1 line-clamp-1">
+                  Metallic Moon Bag
+                </h3>
+                <p class="text-body-sm text-charcoal/70 line-clamp-1">Adopted by @dian_subculture (Surabaya)</p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-charcoal/15 flex items-center justify-between">
+                <div>
+                  <span class="font-mono text-body-lg text-charcoal/60 line-through block">Rp 235.000</span>
+                  <span class="font-mono text-label-sm text-charcoal/70 uppercase">Adopted by First Payer</span>
+                </div>
+                <span class="font-mono text-mono-sm text-charcoal/70 uppercase font-semibold border border-charcoal/30 px-2 py-0.5 bg-light-surface">
+                  Sold Out
+                </span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="mt-10 text-center">
+          <a href="../catalog/PocketThriftCatalog.html" class="inline-flex items-center gap-2 bg-charcoal hover:bg-accent text-pure-white hover:text-charcoal px-8 py-3.5 font-headline font-extrabold uppercase text-label-md tracking-wider border border-charcoal transition-colors">
+            <span>Explore All 142 Fresh Vault Items</span>
+            <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- POLICY & STORE INFO HIGHLIGHT (FIRST PAY FIRST GET BANNER) -->
+    <section id="policy-info" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="bg-charcoal text-pure-white p-8 border border-charcoal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <div class="lg:col-span-8 space-y-3">
+          <div class="inline-flex items-center gap-2 bg-accent/20 border border-accent/40 px-2.5 py-1 text-accent font-mono text-mono-sm uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 bg-accent rounded-full animate-pulse"></span>
+            <span>Policy: First Pay First Get (Siapa Cepat Dia Dapat)</span>
+          </div>
+          <h3 class="font-headline font-extrabold text-headline-lg uppercase text-pure-white tracking-wide">
+            How One-of-One Stock Works at PocketThrift
+          </h3>
+          <p class="font-body text-body-md text-pure-white/80 max-w-2xl">
+            Adding an item to your cart does <strong>not</strong> reserve it. Because every curated piece is strictly 1-of-1, the item remains available to all shoppers until payment is officially initiated. Once checkout starts, you receive a 15-minute booking hold. If uncompleted, it returns to the vault automatically.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
+          <a href="../catalog/PocketThriftCatalog.html" class="bg-accent text-charcoal hover:bg-pure-white px-6 py-3 font-headline font-bold uppercase text-label-md text-center tracking-wider border border-accent transition-colors">
+            Browse Ready Stock
+          </a>
+          <a href="../catalog/PocketThriftCatalog.html?cat=adopted" class="bg-transparent hover:bg-pure-white/10 text-pure-white px-6 py-3 font-headline font-bold uppercase text-label-md text-center tracking-wider border border-pure-white/30 transition-colors">
+            View Adopted Archive
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- STATEMENT FOOTER (CHARCOAL #141414 WITH GIANT SKY BLUE #89CFF0 WORDMARK IN STREETECH STYLE) -->
+  <footer class="bg-charcoal text-pure-white border-t border-charcoal mt-16 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- GIANT STREETECH-STYLE WORDMARK IN SKY BLUE (#89CFF0) -->
+      <div class="border-b border-pure-white/10 pb-8 mb-10 overflow-hidden">
+        <div class="font-headline font-extrabold text-display-lg sm:text-display-lg uppercase tracking-tighter text-accent select-none transition-all">
+          POCKETTHRIFT®
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between text-pure-white/70 font-mono text-mono-sm mt-3 uppercase tracking-wider gap-2">
+          <span>Curated Archival Fashion · 1-of-1 Vault Mechanics</span>
+          <span>Depop Structure · Acubi Streetech Form</span>
+        </div>
+      </div>
+
+      <!-- FOOTER LINKS & STORE INFO GRID -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+        
+        <!-- Column 1: Store Information -->
+        <div>
+          <h4 class="font-headline font-bold text-headline-sm uppercase tracking-wider text-pure-white mb-4">
+            Store Info
+          </h4>
+          <p class="text-body-sm text-pure-white/80 mb-3 font-body">
+            PocketThrift is a curated online preloved vault based in Jakarta &amp; Bandung, specializing in Acubi, Streetech, Y2K, and rare archival streetwear.
+          </p>
+          <ul class="space-y-1.5 text-mono-sm font-mono text-pure-white/80">
+            <li><span class="text-pure-white font-semibold">Vault Hours:</span> 24/7 Online</li>
+            <li><span class="text-pure-white font-semibold">Drop Schedule:</span> Every Friday 19:00 WIB</li>
+            <li><span class="text-pure-white font-semibold">Authenticity:</span> 100% Inspected</li>
+          </ul>
+        </div>
+
+        <!-- Column 2: First Pay First Get Policy -->
+        <div>
+          <h4 class="font-headline font-bold text-headline-sm uppercase tracking-wider text-pure-white mb-4">
+            Policy &amp; Rules
+          </h4>
+          <ul class="space-y-2 text-body-sm text-pure-white/80 font-body">
+            <li><strong class="text-pure-white">1-of-1 Only:</strong> Exactly 1 item per stock.</li>
+            <li><strong class="text-pure-white">First Pay First Get:</strong> Cart checkout does not lock item until payment starts.</li>
+            <li><strong class="text-pure-white">15 Min Booking:</strong> Auto-release timer on unpaid checkout.</li>
+            <li><strong class="text-pure-white">Adopted Items:</strong> Remain in catalog dimmed for archive transparency.</li>
+            <li><strong class="text-pure-white">Delivery:</strong> JNE, SiCepat, Paxel with tracking.</li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Navigation -->
+        <div>
+          <h4 class="font-headline font-bold text-headline-sm uppercase tracking-wider text-pure-white mb-4">
+            Navigation
+          </h4>
+          <ul class="space-y-2 text-body-sm text-pure-white/80 font-body">
+            <li><a href="../homepage/PocketThriftHome.html" class="hover:text-accent transition-colors">Home Page</a></li>
+            <li><a href="../catalog/PocketThriftCatalog.html" class="hover:text-accent transition-colors">All Catalog (Vault)</a></li>
+            <li><a href="#cat-women" class="hover:text-accent transition-colors">Women&#39;s Collection</a></li>
+            <li><a href="#cat-men" class="hover:text-accent transition-colors">Men&#39;s Collection</a></li>
+            <li><a href="#cat-kids" class="hover:text-accent transition-colors">Kids&#39; Collection</a></li>
+            <li><a href="../catalog/PocketThriftCatalog.html?cat=adopted" class="hover:text-accent transition-colors">Adopted Archive</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Social Links & Drop Alerts -->
+        <div>
+          <h4 class="font-headline font-bold text-headline-sm uppercase tracking-wider text-pure-white mb-4">
+            Social &amp; Alerts
+          </h4>
+          <p class="text-body-sm text-pure-white/80 mb-3 font-body">
+            Follow our drops &amp; lookbooks on social media:
+          </p>
+          <div class="flex flex-col gap-2 mb-4 font-mono text-mono-sm">
+            <a href="https://instagram.com" target="_blank" rel="noreferrer" class="text-pure-white/80 hover:text-accent transition-colors flex items-center gap-2">
+              <span class="w-1.5 h-1.5 bg-accent rounded-full"></span>
+              <span>Instagram: @pocketthrift</span>
+            </a>
+            <a href="https://tiktok.com" target="_blank" rel="noreferrer" class="text-pure-white/80 hover:text-accent transition-colors flex items-center gap-2">
+              <span class="w-1.5 h-1.5 bg-accent rounded-full"></span>
+              <span>TikTok: @pocketthrift.id</span>
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noreferrer" class="text-pure-white/80 hover:text-accent transition-colors flex items-center gap-2">
+              <span class="w-1.5 h-1.5 bg-accent rounded-full"></span>
+              <span>Twitter / X: @pocketthrift</span>
+            </a>
+          </div>
+
+          <form class="flex flex-col gap-2">
+            <input type="email" placeholder="Drop alerts via email..." class="bg-pure-white/10 text-pure-white placeholder-pure-white/60 border border-pure-white/20 px-3 py-2 text-body-sm outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent">
+            <button type="submit" class="bg-accent text-charcoal font-headline font-bold uppercase text-label-sm py-2 px-4 hover:bg-pure-white transition-colors">
+              Get Notified
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM ROW -->
+      <div class="border-t border-pure-white/10 pt-6 flex flex-col sm:flex-row sm:items-center justify-between text-pure-white/70 font-mono text-mono-sm gap-4">
+        <div>
+          © 2026 PocketThrift Indonesia. All Rights Reserved. Curated 1-of-1 Preloved Vault.
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#terms" class="hover:text-pure-white transition-colors">Syarat &amp; Ketentuan</a>
+          <a href="#privacy" class="hover:text-pure-white transition-colors">Kebijakan Privasi</a>
+          <a href="#shipping" class="hover:text-pure-white transition-colors">Kebijakan Pengiriman</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+
+</body></html>
