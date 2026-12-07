@@ -25,6 +25,38 @@ class OrderModel extends Model
     public const PAYMENT_BCA  = 'bca';
     public const PAYMENT_QRIS = 'qris';
 
+    public const PAYMENT_LABELS = [
+        'bca'               => 'Bank BCA Transfer (Manual)',
+        'qris'              => 'QRIS',
+        'bank_transfer'     => 'Virtual Account / Bank Transfer',
+        'echannel'          => 'Mandiri Bill Payment',
+        'permata'           => 'Permata Virtual Account',
+        'gopay'             => 'GoPay',
+        'shopeepay'         => 'ShopeePay',
+        'credit_card'       => 'Credit / Debit Card',
+        'cstore'            => 'Convenience Store',
+        'akulaku'           => 'Akulaku PayLater',
+        'kredivo'           => 'Kredivo',
+        'bca_klikpay'       => 'BCA KlikPay',
+        'bri_epay'          => 'BRI e-Pay',
+        'cimb_clicks'       => 'Octo Clicks',
+        'danamon_online'    => 'Danamon Online',
+        'uob_ezpay'         => 'UOB EZ Pay',
+    ];
+
+    public const TRANSACTION_STATUS_LABELS = [
+        'settlement'     => 'Settled',
+        'capture'        => 'Captured',
+        'pending'        => 'Pending Payment',
+        'deny'           => 'Denied',
+        'cancel'         => 'Cancelled',
+        'expire'         => 'Expired',
+        'failure'        => 'Failed',
+        'refund'         => 'Refunded',
+        'partial_refund' => 'Partially Refunded',
+        'chargeback'     => 'Chargeback',
+    ];
+
     protected $table            = 'orders';
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;
@@ -33,6 +65,7 @@ class OrderModel extends Model
     protected $protectFields    = true;
     protected $allowedFields    = [
         'order_number',
+        'midtrans_order_id',
         'user_id',
         'status',
         'recipient_name',
@@ -47,6 +80,11 @@ class OrderModel extends Model
         'total',
         'payment_method',
         'payment_proof_path',
+        'snap_token',
+        'payment_type',
+        'transaction_id',
+        'transaction_status',
+        'needs_refund',
         'paid_at',
         'confirmed_at',
         'courier',
@@ -63,26 +101,57 @@ class OrderModel extends Model
     protected $updatedField  = 'updated_at';
 
     protected $validationRules = [
-        'order_number'    => 'required|max_length[30]',
-        'user_id'         => 'required|is_natural_no_zero',
-        'status'          => 'in_list[awaiting_payment,order_created,shipped,completed,cancelled,expired]',
-        'recipient_name'  => 'required|max_length[120]',
-        'recipient_phone' => 'required|max_length[30]',
-        'address'         => 'required',
-        'province'        => 'required|max_length[80]',
-        'city'            => 'required|max_length[80]',
-        'postal_code'     => 'required|max_length[15]',
-        'subtotal'        => 'required|integer',
-        'shipping_fee'    => 'required|integer',
-        'discount'        => 'permit_empty|integer',
-        'total'           => 'required|integer',
-        'payment_method'  => 'permit_empty|in_list[bca,qris]',
-        'expires_at'      => 'required',
+        'order_number'       => 'required|max_length[30]',
+        'user_id'            => 'required|is_natural_no_zero',
+        'status'             => 'in_list[awaiting_payment,order_created,shipped,completed,cancelled,expired]',
+        'recipient_name'     => 'required|max_length[120]',
+        'recipient_phone'    => 'required|max_length[30]',
+        'address'            => 'required',
+        'province'           => 'required|max_length[80]',
+        'city'               => 'required|max_length[80]',
+        'postal_code'        => 'required|max_length[15]',
+        'subtotal'           => 'required|integer',
+        'shipping_fee'       => 'required|integer',
+        'discount'           => 'permit_empty|integer',
+        'total'              => 'required|integer',
+        'payment_method'     => 'permit_empty|max_length[40]',
+        'payment_type'       => 'permit_empty|max_length[40]',
+        'transaction_status' => 'permit_empty|max_length[30]',
+        'needs_refund'       => 'permit_empty|in_list[0,1]',
+        'expires_at'         => 'required',
     ];
 
     public static function statusLabel(string $status): string
     {
         return self::STATUS_LABELS[$status] ?? ucfirst($status);
+    }
+
+    /**
+     * Human-readable label for a payment gateway payment_type or legacy payment_method.
+     */
+    public static function paymentLabel(?string $paymentType, ?string $paymentMethod = null): string
+    {
+        $raw = trim((string) ($paymentType ?: $paymentMethod ?: ''));
+        if ($raw === '') {
+            return 'Midtrans Snap';
+        }
+
+        $key = strtolower($raw);
+        if (isset(self::PAYMENT_LABELS[$key])) {
+            return self::PAYMENT_LABELS[$key];
+        }
+
+        return ucwords(str_replace('_', ' ', $key));
+    }
+
+    public static function transactionStatusLabel(?string $transactionStatus): string
+    {
+        $raw = strtolower(trim((string) ($transactionStatus ?? '')));
+        if ($raw === '') {
+            return '—';
+        }
+
+        return self::TRANSACTION_STATUS_LABELS[$raw] ?? ucwords(str_replace('_', ' ', $raw));
     }
 
     /**

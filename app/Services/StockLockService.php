@@ -13,13 +13,20 @@ class StockLockService
     private ItemModel $itemModel;
     private OrderModel $orderModel;
     private OrderItemModel $orderItemModel;
+    private MidtransService $midtransService;
+    private PaymentService $paymentService;
 
-    public function __construct(?BaseConnection $db = null)
-    {
-        $this->db             = $db ?? \Config\Database::connect();
-        $this->itemModel      = model(ItemModel::class);
-        $this->orderModel     = model(OrderModel::class);
-        $this->orderItemModel = model(OrderItemModel::class);
+    public function __construct(
+        ?BaseConnection $db = null,
+        ?MidtransService $midtransService = null,
+        ?PaymentService $paymentService = null
+    ) {
+        $this->db              = $db ?? \Config\Database::connect();
+        $this->itemModel       = model(ItemModel::class);
+        $this->orderModel      = model(OrderModel::class);
+        $this->orderItemModel  = model(OrderItemModel::class);
+        $this->midtransService = $midtransService ?? new MidtransService();
+        $this->paymentService  = $paymentService ?? new PaymentService($this->db, new OrderService($this->db), $this->midtransService);
     }
 
     public function lockMinutes(): int
@@ -89,13 +96,34 @@ class StockLockService
 
         try {
             foreach ($cleanIds as $itemId) {
-                // Atomic conditional update: never read-then-write
+                // Atomic conditional update: never read-then-write, and never steal items
+                // attached to an awaiting_payment order with a paid, settled, or still-valid gateway transaction.
                 $this->db->query(
                     "UPDATE items
                      SET status = 'booked', booked_by = ?, booked_until = ?, updated_at = ?
                      WHERE id = ?
-                       AND (status = 'available' OR (status = 'booked' AND booked_until IS NOT NULL AND booked_until < ?))",
-                    [$userId, $expiresAt, $now, $itemId, $now]
+                       AND (
+                         status = 'available'
+                         OR (
+                           status = 'booked'
+                           AND booked_until IS NOT NULL
+                           AND booked_until < ?
+                           AND NOT EXISTS (
+                             SELECT 1
+                             FROM order_items oi
+                             INNER JOIN orders o ON o.id = oi.order_id
+                             WHERE oi.item_id = items.id
+                               AND o.status = 'awaiting_payment'
+                               AND (
+                                 o.paid_at IS NOT NULL
+                                 OR o.expires_at >= ?
+                                 OR o.transaction_status IN ('settlement', 'capture')
+                                 OR o.midtrans_order_id IS NOT NULL
+                               )
+                           )
+                         )
+                       )",
+                    [$userId, $expiresAt, $now, $itemId, $now, $now]
                 );
 
                 if ($this->db->affectedRows() !== 1) {
@@ -198,20 +226,48 @@ class StockLockService
     /**
      * Release expired unpaid locks: marks awaiting_payment (paid_at IS NULL, expires_at < now)
      * as expired and returns their booked items back to available.
+     *
+     * Lock alignment: before expiring an order that has a midtrans_order_id, checks
+     * MidtransService::getStatus() once and settles via PaymentService if already settled.
      */
     public function releaseExpired(): int
     {
         $now = date('Y-m-d H:i:s');
 
         $expiredOrders = $this->db->table('orders')
-            ->select('id')
+            ->select('id, order_number, midtrans_order_id')
             ->where('status', OrderModel::STATUS_AWAITING_PAYMENT)
             ->where('paid_at IS NULL', null, false)
             ->where('expires_at <', $now)
             ->get()
             ->getResultArray();
 
-        $expiredOrderIds = array_map(static fn (array $r): int => (int) $r['id'], $expiredOrders);
+        $expiredOrderIds = [];
+
+        foreach ($expiredOrders as $orderRow) {
+            $orderId         = (int) $orderRow['id'];
+            $orderNumber     = (string) $orderRow['order_number'];
+            $midtransOrderId = trim((string) ($orderRow['midtrans_order_id'] ?? ''));
+
+            if ($midtransOrderId !== '') {
+                try {
+                    $gatewayStatus = $this->midtransService->getStatus($orderNumber);
+
+                    if (PaymentService::isSettledPayload($gatewayStatus)) {
+                        $this->paymentService->applyGatewayStatus($orderNumber, $gatewayStatus, 'status_api', true);
+                        continue;
+                    }
+                } catch (\Throwable $e) {
+                    log_message('warning', sprintf(
+                        'StockLockService::releaseExpired gateway status check failed for %s: %s; proceeding to expire.',
+                        $orderNumber,
+                        $e->getMessage()
+                    ));
+                }
+            }
+
+            $expiredOrderIds[] = $orderId;
+        }
 
         $orphanItems = $this->db->table('items')
             ->select('id')
@@ -266,17 +322,22 @@ class StockLockService
                 }
             }
 
-            // Release any orphaned expired booked items that are NOT attached to an awaiting_payment order with paid_at set
+            // Release any orphaned expired booked items that are NOT attached to a paid,
+            // unexpired, or still-active gateway awaiting_payment order.
             if ($orphanItems !== []) {
-                $paidBookedRows = $this->db->table('order_items')
+                $protectedRows = $this->db->table('order_items')
                     ->select('order_items.item_id')
                     ->join('orders', 'orders.id = order_items.order_id')
                     ->where('orders.status', OrderModel::STATUS_AWAITING_PAYMENT)
+                    ->groupStart()
                     ->where('orders.paid_at IS NOT NULL', null, false)
+                    ->orWhere('orders.expires_at >=', $now)
+                    ->orWhere('orders.midtrans_order_id IS NOT NULL', null, false)
+                    ->groupEnd()
                     ->get()
                     ->getResultArray();
 
-                $protectedIds = array_map(static fn (array $r): int => (int) $r['item_id'], $paidBookedRows);
+                $protectedIds = array_map(static fn (array $r): int => (int) $r['item_id'], $protectedRows);
 
                 $orphanBuilder = $this->db->table('items')
                     ->where('status', ItemModel::STATUS_BOOKED)

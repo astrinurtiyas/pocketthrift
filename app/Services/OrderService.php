@@ -48,14 +48,21 @@ class OrderService
      * Central state machine for all order status transitions.
      *
      * @param array<string, mixed> $payload
+     * @param bool                 $useExistingTransaction Set true when called inside an outer DB transaction (e.g. PaymentService).
      *
-     * @return array{ok: bool, message: string, order?: array}
+     * @return array{ok: bool, message: string, idempotent?: bool, order?: array}
      */
-    public function transition(int $orderId, string $targetStatus, array $payload = []): array
-    {
+    public function transition(
+        int $orderId,
+        string $targetStatus,
+        array $payload = [],
+        bool $useExistingTransaction = false
+    ): array {
         $now = date('Y-m-d H:i:s');
 
-        $this->db->transBegin();
+        if (! $useExistingTransaction) {
+            $this->db->transBegin();
+        }
 
         try {
             if ($this->db->DBDriver === 'MySQLi') {
@@ -65,7 +72,9 @@ class OrderService
             }
 
             if (! $order) {
-                $this->db->transRollback();
+                if (! $useExistingTransaction) {
+                    $this->db->transRollback();
+                }
 
                 return ['ok' => false, 'message' => 'Order not found.'];
             }
@@ -74,7 +83,9 @@ class OrderService
 
             // Idempotent guard: clicking confirm/reject/ship/complete twice returns OK without duplicating side effects
             if ($currentStatus === $targetStatus) {
-                $this->db->transRollback();
+                if (! $useExistingTransaction) {
+                    $this->db->transRollback();
+                }
 
                 return [
                     'ok'         => true,
@@ -85,7 +96,9 @@ class OrderService
             }
 
             if (! $this->canTransition($currentStatus, $targetStatus)) {
-                $this->db->transRollback();
+                if (! $useExistingTransaction) {
+                    $this->db->transRollback();
+                }
 
                 return [
                     'ok'      => false,
@@ -109,8 +122,16 @@ class OrderService
             ];
 
             if ($targetStatus === OrderModel::STATUS_ORDER_CREATED) {
-                if (empty($order['paid_at'])) {
-                    $this->db->transRollback();
+                $paidAt = $order['paid_at'] ?? null;
+                if (empty($paidAt) && ! empty($payload['paid_at'])) {
+                    $paidAt                 = (string) $payload['paid_at'];
+                    $orderUpdate['paid_at'] = $paidAt;
+                }
+
+                if (empty($paidAt)) {
+                    if (! $useExistingTransaction) {
+                        $this->db->transRollback();
+                    }
 
                     return [
                         'ok'      => false,
@@ -155,13 +176,17 @@ class OrderService
                 $trackingNumber = trim((string) ($payload['tracking_number'] ?? ''));
 
                 if ($courier === '' || ! in_array($courier, self::COURIERS, true)) {
-                    $this->db->transRollback();
+                    if (! $useExistingTransaction) {
+                        $this->db->transRollback();
+                    }
 
                     return ['ok' => false, 'message' => 'Please select a valid courier.'];
                 }
 
                 if ($trackingNumber === '') {
-                    $this->db->transRollback();
+                    if (! $useExistingTransaction) {
+                        $this->db->transRollback();
+                    }
 
                     return ['ok' => false, 'message' => 'Tracking number (nomor resi) is required.'];
                 }
@@ -175,13 +200,15 @@ class OrderService
 
             $this->db->table('orders')->where('id', $orderId)->update($orderUpdate);
 
-            if ($this->db->transStatus() === false) {
-                $this->db->transRollback();
+            if (! $useExistingTransaction) {
+                if ($this->db->transStatus() === false) {
+                    $this->db->transRollback();
 
-                return ['ok' => false, 'message' => 'Failed to update order status.'];
+                    return ['ok' => false, 'message' => 'Failed to update order status.'];
+                }
+
+                $this->db->transCommit();
             }
-
-            $this->db->transCommit();
 
             $updatedOrder = $this->db->table('orders')->where('id', $orderId)->get()->getRowArray();
 
@@ -191,6 +218,10 @@ class OrderService
                 'order'   => $updatedOrder ?: $order,
             ];
         } catch (\Throwable $e) {
+            if ($useExistingTransaction) {
+                throw $e;
+            }
+
             $this->db->transRollback();
             log_message('error', 'OrderService::transition failed: ' . $e->getMessage());
 
