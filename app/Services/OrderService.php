@@ -1,0 +1,187 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\ItemModel;
+use App\Models\OrderModel;
+use CodeIgniter\Database\BaseConnection;
+
+class OrderService
+{
+    public const COURIERS = [
+        'J&T Express',
+        'JNE',
+        'SiCepat',
+        'AnterAja',
+    ];
+
+    public const ALLOWED_TRANSITIONS = [
+        OrderModel::STATUS_AWAITING_PAYMENT => [
+            OrderModel::STATUS_ORDER_CREATED,
+            OrderModel::STATUS_CANCELLED,
+            OrderModel::STATUS_EXPIRED,
+        ],
+        OrderModel::STATUS_ORDER_CREATED => [
+            OrderModel::STATUS_SHIPPED,
+        ],
+        OrderModel::STATUS_SHIPPED => [
+            OrderModel::STATUS_COMPLETED,
+        ],
+        OrderModel::STATUS_COMPLETED => [],
+        OrderModel::STATUS_CANCELLED => [],
+        OrderModel::STATUS_EXPIRED   => [],
+    ];
+
+    private BaseConnection $db;
+
+    public function __construct(?BaseConnection $db = null)
+    {
+        $this->db = $db ?? \Config\Database::connect();
+    }
+
+    public function canTransition(string $from, string $to): bool
+    {
+        return in_array($to, self::ALLOWED_TRANSITIONS[$from] ?? [], true);
+    }
+
+    /**
+     * Central state machine for all order status transitions.
+     *
+     * @param array<string, mixed> $payload
+     *
+     * @return array{ok: bool, message: string, order?: array}
+     */
+    public function transition(int $orderId, string $targetStatus, array $payload = []): array
+    {
+        $now = date('Y-m-d H:i:s');
+
+        $this->db->transBegin();
+
+        try {
+            if ($this->db->DBDriver === 'MySQLi') {
+                $order = $this->db->query('SELECT * FROM orders WHERE id = ? LIMIT 1 FOR UPDATE', [$orderId])->getRowArray();
+            } else {
+                $order = $this->db->table('orders')->where('id', $orderId)->get()->getRowArray();
+            }
+
+            if (! $order) {
+                $this->db->transRollback();
+
+                return ['ok' => false, 'message' => 'Order not found.'];
+            }
+
+            $currentStatus = (string) $order['status'];
+            if (! $this->canTransition($currentStatus, $targetStatus)) {
+                $this->db->transRollback();
+
+                return [
+                    'ok'      => false,
+                    'message' => sprintf('Invalid status transition from "%s" to "%s".', $currentStatus, $targetStatus),
+                ];
+            }
+
+            $orderItemRows = $this->db->table('order_items')
+                ->select('item_id')
+                ->where('order_id', $orderId)
+                ->get()
+                ->getResultArray();
+            $itemIds = array_values(array_unique(array_map(
+                static fn (array $r): int => (int) $r['item_id'],
+                $orderItemRows
+            )));
+
+            $orderUpdate = [
+                'status'     => $targetStatus,
+                'updated_at' => $now,
+            ];
+
+            if ($targetStatus === OrderModel::STATUS_ORDER_CREATED) {
+                if (empty($order['paid_at'])) {
+                    $this->db->transRollback();
+
+                    return [
+                        'ok'      => false,
+                        'message' => 'Cannot confirm payment before buyer submits payment proof.',
+                    ];
+                }
+
+                $orderUpdate['confirmed_at'] = $now;
+
+                if ($itemIds !== []) {
+                    $this->db->table('items')
+                        ->whereIn('id', $itemIds)
+                        ->update([
+                            'status'       => ItemModel::STATUS_SOLD,
+                            'sold_at'      => $now,
+                            'booked_by'    => null,
+                            'booked_until' => null,
+                            'updated_at'   => $now,
+                        ]);
+                }
+            } elseif ($targetStatus === OrderModel::STATUS_CANCELLED || $targetStatus === OrderModel::STATUS_EXPIRED) {
+                if ($targetStatus === OrderModel::STATUS_CANCELLED && isset($payload['cancel_reason'])) {
+                    $reason = trim((string) $payload['cancel_reason']);
+                    if ($reason !== '') {
+                        $orderUpdate['cancel_reason'] = mb_substr($reason, 0, 255);
+                    }
+                }
+
+                if ($itemIds !== []) {
+                    $this->db->table('items')
+                        ->whereIn('id', $itemIds)
+                        ->where('status', ItemModel::STATUS_BOOKED)
+                        ->update([
+                            'status'       => ItemModel::STATUS_AVAILABLE,
+                            'booked_by'    => null,
+                            'booked_until' => null,
+                            'updated_at'   => $now,
+                        ]);
+                }
+            } elseif ($targetStatus === OrderModel::STATUS_SHIPPED) {
+                $courier        = trim((string) ($payload['courier'] ?? ''));
+                $trackingNumber = trim((string) ($payload['tracking_number'] ?? ''));
+
+                if ($courier === '' || ! in_array($courier, self::COURIERS, true)) {
+                    $this->db->transRollback();
+
+                    return ['ok' => false, 'message' => 'Please select a valid courier.'];
+                }
+
+                if ($trackingNumber === '') {
+                    $this->db->transRollback();
+
+                    return ['ok' => false, 'message' => 'Tracking number (nomor resi) is required.'];
+                }
+
+                $orderUpdate['courier']         = $courier;
+                $orderUpdate['tracking_number'] = mb_substr($trackingNumber, 0, 60);
+                $orderUpdate['shipped_at']      = $now;
+            } elseif ($targetStatus === OrderModel::STATUS_COMPLETED) {
+                $orderUpdate['completed_at'] = $now;
+            }
+
+            $this->db->table('orders')->where('id', $orderId)->update($orderUpdate);
+
+            if ($this->db->transStatus() === false) {
+                $this->db->transRollback();
+
+                return ['ok' => false, 'message' => 'Failed to update order status.'];
+            }
+
+            $this->db->transCommit();
+
+            $updatedOrder = $this->db->table('orders')->where('id', $orderId)->get()->getRowArray();
+
+            return [
+                'ok'      => true,
+                'message' => 'Order status updated to ' . OrderModel::statusLabel($targetStatus) . '.',
+                'order'   => $updatedOrder ?: $order,
+            ];
+        } catch (\Throwable $e) {
+            $this->db->transRollback();
+            log_message('error', 'OrderService::transition failed: ' . $e->getMessage());
+
+            return ['ok' => false, 'message' => 'Database error while updating order.'];
+        }
+    }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-label="PocketThrift Item Placeholder">
+  <rect width="600" height="800" fill="#F4F4F6"/>
+  <rect x="24" y="24" width="552" height="752" fill="none" stroke="#8E8E93" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <rect x="210" y="320" width="180" height="120" fill="#FFFFFF" stroke="#141414" stroke-width="2"/>
+  <path d="M235 415 L280 365 L315 398 L340 375 L365 415 Z" fill="#141414"/>
+  <circle cx="262" cy="352" r="10" fill="#89CFF0" stroke="#141414" stroke-width="2"/>
+  <text x="300" y="485" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#141414" letter-spacing="2">POCKETTHRIFT</text>
+  <text x="300" y="512" text-anchor="middle" font-family="monospace" font-size="13" fill="#8E8E93" letter-spacing="1">1-OF-1 CURATED ARCHIVE</text>
+</svg>

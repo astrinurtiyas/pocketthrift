@@ -59,6 +59,14 @@ Vagrantfile
 
 /writable/uploads/*
 !/writable/uploads/index.html
+!/writable/uploads/proofs/
+/writable/uploads/proofs/*
+!/writable/uploads/proofs/.gitkeep
+!/writable/uploads/proofs/.htaccess
+!/writable/uploads/proofs/index.html
+
+/public/uploads/items/*
+!/public/uploads/items/.gitkeep
 
 /writable/debugbar/*
 !/writable/debugbar/index.html
@@ -124,3 +132,10 @@ _modules/*
 
 /results/
 /phpunit.xml
+
+.env
+/vendor/
+public/uploads/items/*
+!public/uploads/items/.gitkeep
+writable/uploads/proofs/*
+!writable/uploads/proofs/.gitkeep

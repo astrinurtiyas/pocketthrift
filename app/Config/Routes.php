@@ -4,3 +4,52 @@ use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
 $routes->get('/', 'Home::index');
+$routes->get('catalog', 'CatalogController::index');
+$routes->get('catalog/grid', 'CatalogController::grid');
+$routes->get('item/(:segment)', 'ItemController::show/$1');
+
+// Auth routes
+$routes->get('auth/google', 'AuthController::google');
+$routes->get('auth/google/callback', 'AuthController::callback');
+$routes->post('logout', 'AuthController::logout');
+
+// Cart (session-based, accessible to guests & authenticated users)
+$routes->get('cart', 'CartController::index');
+$routes->post('cart/add', 'CartController::add');
+$routes->post('cart/remove', 'CartController::remove');
+
+// Checkout & Orders (authenticated only via 'auth' filter)
+$routes->group('', ['filter' => 'auth'], static function (RouteCollection $routes): void {
+    $routes->post('checkout/start', 'CheckoutController::start');
+    $routes->get('checkout/(:segment)', 'CheckoutController::show/$1');
+    $routes->post('checkout/(:segment)/submit', 'CheckoutController::submit/$1');
+
+    $routes->get('orders', 'OrderController::index');
+    $routes->get('orders/(:segment)', 'OrderController::show/$1');
+    $routes->post('orders/(:segment)/complete', 'OrderController::complete/$1');
+    $routes->get('orders/(:segment)/proof', 'OrderController::proof/$1');
+});
+
+// Admin area (authenticated + role=admin via 'admin' filter)
+$routes->group('admin', ['filter' => 'admin', 'namespace' => 'App\Controllers\Admin'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'DashboardController::index');
+
+    $routes->get('products', 'ProductController::index');
+    $routes->get('products/(:num)/json', 'ProductController::showJson/$1');
+    $routes->post('products', 'ProductController::create');
+    $routes->post('products/(:num)/update', 'ProductController::update/$1');
+    $routes->post('products/(:num)/delete', 'ProductController::delete/$1');
+
+    $routes->get('orders', 'OrderController::index');
+    $routes->post('orders/(:num)/confirm', 'OrderController::confirm/$1');
+    $routes->post('orders/(:num)/reject', 'OrderController::reject/$1');
+    $routes->post('orders/(:num)/ship', 'OrderController::ship/$1');
+    $routes->post('orders/(:num)/complete', 'OrderController::complete/$1');
+
+    $routes->get('categories', 'CategoryController::index');
+    $routes->post('categories', 'CategoryController::create');
+    $routes->post('categories/(:num)/update', 'CategoryController::update/$1');
+    $routes->post('categories/(:num)/delete', 'CategoryController::delete/$1');
+});
+
+$routes->set404Override(\App\Controllers\NotFoundController::class . '::index');

@@ -1,0 +1,170 @@
+<?php
+
+namespace App\Models;
+
+use CodeIgniter\Model;
+
+class OrderModel extends Model
+{
+    public const STATUS_AWAITING_PAYMENT = 'awaiting_payment';
+    public const STATUS_ORDER_CREATED    = 'order_created';
+    public const STATUS_SHIPPED          = 'shipped';
+    public const STATUS_COMPLETED        = 'completed';
+    public const STATUS_CANCELLED        = 'cancelled';
+    public const STATUS_EXPIRED          = 'expired';
+
+    public const STATUS_LABELS = [
+        self::STATUS_AWAITING_PAYMENT => 'Menunggu Pembayaran',
+        self::STATUS_ORDER_CREATED    => 'Pesanan Dibuat',
+        self::STATUS_SHIPPED          => 'Dikirim',
+        self::STATUS_COMPLETED        => 'Selesai',
+        self::STATUS_CANCELLED        => 'Dibatalkan',
+        self::STATUS_EXPIRED          => 'Kedaluwarsa',
+    ];
+
+    public const PAYMENT_BCA  = 'bca';
+    public const PAYMENT_QRIS = 'qris';
+
+    protected $table            = 'orders';
+    protected $primaryKey       = 'id';
+    protected $useAutoIncrement = true;
+    protected $returnType       = 'array';
+    protected $useSoftDeletes   = false;
+    protected $protectFields    = true;
+    protected $allowedFields    = [
+        'order_number',
+        'user_id',
+        'status',
+        'recipient_name',
+        'recipient_phone',
+        'address',
+        'province',
+        'city',
+        'postal_code',
+        'subtotal',
+        'shipping_fee',
+        'discount',
+        'total',
+        'payment_method',
+        'payment_proof_path',
+        'paid_at',
+        'confirmed_at',
+        'courier',
+        'tracking_number',
+        'shipped_at',
+        'completed_at',
+        'cancel_reason',
+        'expires_at',
+    ];
+
+    protected $useTimestamps = true;
+    protected $dateFormat    = 'datetime';
+    protected $createdField  = 'created_at';
+    protected $updatedField  = 'updated_at';
+
+    protected $validationRules = [
+        'order_number'    => 'required|max_length[30]',
+        'user_id'         => 'required|is_natural_no_zero',
+        'status'          => 'in_list[awaiting_payment,order_created,shipped,completed,cancelled,expired]',
+        'recipient_name'  => 'required|max_length[120]',
+        'recipient_phone' => 'required|max_length[30]',
+        'address'         => 'required',
+        'province'        => 'required|max_length[80]',
+        'city'            => 'required|max_length[80]',
+        'postal_code'     => 'required|max_length[15]',
+        'subtotal'        => 'required|integer',
+        'shipping_fee'    => 'required|integer',
+        'discount'        => 'permit_empty|integer',
+        'total'           => 'required|integer',
+        'payment_method'  => 'permit_empty|in_list[bca,qris]',
+        'expires_at'      => 'required',
+    ];
+
+    public static function statusLabel(string $status): string
+    {
+        return self::STATUS_LABELS[$status] ?? ucfirst($status);
+    }
+
+    /**
+     * Fetch a single order along with its line items and current item metadata.
+     */
+    public function getWithItems(int $orderId): ?array
+    {
+        $order = $this->select('orders.*, users.name AS user_name, users.email AS user_email')
+            ->join('users', 'users.id = orders.user_id', 'left')
+            ->where('orders.id', $orderId)
+            ->first();
+
+        if (! $order) {
+            return null;
+        }
+
+        $order['items'] = model(OrderItemModel::class)->getByOrder($orderId);
+
+        return $order;
+    }
+
+    /**
+     * Fetch all orders belonging to a user, optionally filtered by status.
+     */
+    public function getByUser(int $userId, ?string $status = null): array
+    {
+        $builder = $this->where('user_id', $userId);
+
+        if ($status !== null && $status !== '' && $status !== 'all') {
+            $builder->where('status', $status);
+        }
+
+        $orders = $builder->orderBy('created_at', 'DESC')->orderBy('id', 'DESC')->findAll();
+
+        $orderItemModel = model(OrderItemModel::class);
+        foreach ($orders as &$order) {
+            $order['items'] = $orderItemModel->getByOrder((int) $order['id']);
+        }
+
+        return $orders;
+    }
+
+    /**
+     * Fetch orders by status (or all when null) for admin fulfillment.
+     */
+    public function getByStatus(?string $status = null): array
+    {
+        $builder = $this->select('orders.*, users.name AS user_name, users.email AS user_email')
+            ->join('users', 'users.id = orders.user_id', 'left');
+
+        if ($status !== null && $status !== '' && $status !== 'all') {
+            $builder->where('orders.status', $status);
+        }
+
+        $orders = $builder->orderBy('orders.created_at', 'DESC')->orderBy('orders.id', 'DESC')->findAll();
+
+        $orderItemModel = model(OrderItemModel::class);
+        foreach ($orders as &$order) {
+            $order['items'] = $orderItemModel->getByOrder((int) $order['id']);
+        }
+
+        return $orders;
+    }
+
+    /**
+     * Generate the next sequential order number for the current year: PKT-ORD-YYYY-0001.
+     */
+    public function generateOrderNumber(?int $year = null): string
+    {
+        $year   = $year ?? (int) date('Y');
+        $prefix = sprintf('PKT-ORD-%04d-', $year);
+
+        $latest = $this->select('order_number')
+            ->like('order_number', $prefix, 'after')
+            ->orderBy('id', 'DESC')
+            ->first();
+
+        $nextSeq = 1;
+        if ($latest && preg_match('/-(\d+)$/', $latest['order_number'], $matches)) {
+            $nextSeq = ((int) $matches[1]) + 1;
+        }
+
+        return $prefix . str_pad((string) $nextSeq, 4, '0', STR_PAD_LEFT);
+    }
+}

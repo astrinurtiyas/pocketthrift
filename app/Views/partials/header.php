@@ -1,0 +1,140 @@
+<?php
+$authUser   = session()->get('user');
+$cartItems  = session()->get('cart') ?? [];
+$cartCount  = is_array($cartItems) ? count($cartItems) : 0;
+$activeNav  = $activeNav ?? '';
+$searchTerm = $searchTerm ?? '';
+?>
+<!-- TOP TICKER BAR: 1 OF 1 URGENCY & RULES -->
+<div class="bg-charcoal text-pure-white text-mono-sm font-mono py-2 px-4 border-b border-charcoal flex justify-between items-center tracking-wider uppercase">
+  <div class="flex items-center gap-3">
+    <span class="inline-block w-2 h-2 bg-accent rounded-full animate-ping"></span>
+    <span data-design-text-token="label-sm" class="text-label-sm">Curated Drop 04: &quot;Neo-Subculture&quot; Now Live</span>
+    <span class="text-pure-white/50 hidden md:inline">|</span>
+    <span class="text-accent hidden md:inline font-bold">1 Item = 1 Stock · First Pay First Get (Siapa Cepat Dia Dapat)</span>
+  </div>
+  <div class="flex items-center gap-4 text-pure-white/70">
+    <span class="hover:text-pure-white transition-colors">Shipping from Jakarta &amp; Bandung</span>
+    <span class="text-pure-white font-bold">IDR (Rp)</span>
+  </div>
+</div>
+
+<!-- MAIN APP HEADER (DEPOP STRUCTURE + ACUBI STYLING) -->
+<header class="sticky top-0 z-50 bg-pure-white border-b border-charcoal/20 transition-all">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20 gap-4">
+
+      <!-- BRAND LOGO -->
+      <a href="<?= site_url('/') ?>" class="flex flex-col flex-shrink-0 group">
+        <span class="font-headline font-extrabold text-headline-lg tracking-tighter text-charcoal uppercase group-hover:text-accent transition-colors">
+          POCKET<span class="text-accent group-hover:text-charcoal transition-colors">THRIFT</span>
+        </span>
+        <span class="font-mono text-mono-sm uppercase tracking-widest text-charcoal/70 -mt-1">
+          Archival &amp; Preloved Vault
+        </span>
+      </a>
+
+      <!-- DEPOP-STYLE SEARCHBAR -->
+      <div class="flex-1 max-w-xl mx-4">
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" action="<?= site_url('catalog') ?>" method="GET" class="relative flex items-center w-full">
+          <span class="material-symbols-outlined absolute left-3.5 text-charcoal/70 text-body-lg pointer-events-none">search</span>
+          <input id="global-search-input" type="search" name="q" value="<?= esc($searchTerm) ?>" aria-label="Search curated preloved items" placeholder="Search by aesthetic, tag, style (e.g. 'y2k bolero', 'oversized tee')..." class="w-full bg-light-surface text-charcoal placeholder-charcoal/60 text-body-sm pl-10 pr-20 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none transition-all">
+          <div class="absolute right-2 flex items-center gap-1">
+            <span class="hidden lg:inline-block font-mono text-mono-sm text-charcoal/70 bg-pure-white px-1.5 py-0.5 border border-charcoal/20">⌘K</span>
+            <button type="submit" aria-label="Submit search" class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal px-2.5 py-1 font-headline text-label-sm uppercase tracking-wider transition-colors">
+              Find
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- RIGHT GLOBAL ACTIONS -->
+      <div class="flex items-center gap-4 sm:gap-6">
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="<?= site_url('/') ?>" class="font-headline font-bold text-label-md uppercase tracking-wider py-1 <?= $activeNav === 'home' ? 'text-charcoal border-b-2 border-charcoal' : 'text-charcoal/80 hover:text-charcoal transition-colors' ?>">
+            Home
+          </a>
+          <a href="<?= site_url('catalog') ?>" class="font-headline font-bold text-label-md uppercase tracking-wider py-1 <?= $activeNav === 'catalog' ? 'text-charcoal border-b-2 border-charcoal' : 'text-charcoal/80 hover:text-charcoal transition-colors' ?>">
+            All Catalog
+          </a>
+          <?php if ($authUser): ?>
+            <a href="<?= site_url('orders') ?>" class="font-headline font-bold text-label-md uppercase tracking-wider py-1 <?= $activeNav === 'orders' ? 'text-charcoal border-b-2 border-charcoal' : 'text-charcoal/80 hover:text-charcoal transition-colors' ?>">
+              My Orders
+            </a>
+          <?php endif; ?>
+        </nav>
+
+        <div class="h-5 w-0 border-l border-charcoal/30 hidden md:block"></div>
+
+        <?php if ($authUser): ?>
+          <!-- LOGGED-IN USER CHIP + LOGOUT -->
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 bg-light-surface border border-charcoal/30 px-2.5 py-1">
+              <?php if (! empty($authUser['avatar_url'])): ?>
+                <img src="<?= esc($authUser['avatar_url']) ?>" alt="<?= esc($authUser['name'] ?? 'User') ?>" class="w-5 h-5 rounded-full object-cover border border-charcoal/30">
+              <?php else: ?>
+                <span class="w-2 h-2 rounded-full bg-accent"></span>
+              <?php endif; ?>
+              <span class="font-mono text-mono-sm text-charcoal font-semibold hidden sm:inline max-w-[140px] truncate">
+                <?= esc($authUser['name'] ?? $authUser['email'] ?? 'Member') ?>
+              </span>
+            </div>
+            <form action="<?= site_url('logout') ?>" method="POST" class="inline">
+              <?= csrf_field() ?>
+              <button type="submit" class="font-mono text-label-sm uppercase tracking-wider text-charcoal/70 hover:text-charcoal border border-charcoal/30 hover:border-charcoal px-2.5 py-1.5 transition-colors">
+                Logout
+              </button>
+            </form>
+          </div>
+        <?php else: ?>
+          <!-- LOGIN WITH GOOGLE -->
+          <a href="<?= site_url('auth/google') ?>" class="flex items-center gap-2 bg-pure-white hover:bg-light-surface text-charcoal border border-charcoal/40 px-3 py-1.5 text-label-sm font-semibold tracking-wide transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"></path>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"></path>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"></path>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"></path>
+            </svg>
+            <span class="hidden sm:inline">Login with Google</span>
+          </a>
+        <?php endif; ?>
+
+        <!-- CART ICON WITH NUMERIC BADGE -->
+        <a href="<?= site_url('cart') ?>" aria-label="Shopping Bag (<?= $cartCount ?> items)" class="relative p-2 text-charcoal hover:bg-light-surface border border-transparent hover:border-charcoal/30 transition-colors flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md">shopping_bag</span>
+          <span id="header-cart-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -right-1 bg-accent text-charcoal font-mono text-label-sm font-bold w-4 h-4 rounded-full border border-charcoal flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="text-label-sm"><?= $cartCount ?></span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- DEPOP-STYLE SUB-NAVIGATION: CATEGORY SHORTCUTS -->
+    <nav class="flex items-center gap-6 overflow-x-auto custom-scrollbar py-2.5 border-t border-charcoal/15 text-body-sm font-headline uppercase font-bold tracking-wider">
+      <a href="<?= site_url('catalog') ?>" class="text-charcoal hover:text-accent whitespace-nowrap transition-colors flex items-center gap-1">
+        <span class="w-1.5 h-1.5 bg-accent rounded-full"></span> All Vault
+      </a>
+      <a href="<?= site_url('catalog?category=women') ?>" class="text-charcoal/80 hover:text-charcoal whitespace-nowrap transition-colors">
+        Women
+      </a>
+      <a href="<?= site_url('catalog?category=men') ?>" class="text-charcoal/80 hover:text-charcoal whitespace-nowrap transition-colors">
+        Men
+      </a>
+      <a href="<?= site_url('catalog?category=kids') ?>" class="text-charcoal/80 hover:text-charcoal whitespace-nowrap transition-colors">
+        Kids
+      </a>
+      <a href="<?= site_url('/#shop-by-style') ?>" class="text-charcoal/80 hover:text-charcoal whitespace-nowrap transition-colors">
+        Shop by Style
+      </a>
+      <a href="<?= site_url('/#shop-by-price') ?>" class="text-charcoal/80 hover:text-charcoal whitespace-nowrap transition-colors">
+        Shop by Price
+      </a>
+      <a href="<?= site_url('/#fresh-drops') ?>" class="text-charcoal/80 hover:text-charcoal whitespace-nowrap transition-colors flex items-center gap-1">
+        <span class="w-1.5 h-1.5 bg-accent rounded-full"></span> Fresh Drops
+      </a>
+      <a href="<?= site_url('catalog?category=adopted') ?>" class="text-charcoal/80 hover:text-charcoal whitespace-nowrap transition-colors flex items-center gap-1">
+        <span class="material-symbols-outlined text-body-sm">archive</span> Adopted Archive
+      </a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,286 @@
+<?php
+use App\Models\OrderModel;
+
+$status     = $order['status'] ?? OrderModel::STATUS_AWAITING_PAYMENT;
+$statusText = OrderModel::statusLabel($status);
+$orderItems = $order['items'] ?? [];
+$proofUrl   = ! empty($order['payment_proof_path']) ? site_url('orders/' . urlencode($order['order_number']) . '/proof') : null;
+$isPdfProof = $proofUrl !== null && str_ends_with(strtolower((string) $order['payment_proof_path']), '.pdf');
+
+$stepIndex = match ($status) {
+    OrderModel::STATUS_AWAITING_PAYMENT => 1,
+    OrderModel::STATUS_ORDER_CREATED    => 2,
+    OrderModel::STATUS_SHIPPED          => 3,
+    OrderModel::STATUS_COMPLETED        => 4,
+    default                             => 0,
+};
+
+$progressPct = match ($stepIndex) {
+    1       => '12%',
+    2       => '42%',
+    3       => '72%',
+    4       => '100%',
+    default => '0%',
+};
+
+$badgeClass = match ($status) {
+    OrderModel::STATUS_SHIPPED          => 'bg-charcoal text-accent border-charcoal',
+    OrderModel::STATUS_COMPLETED        => 'bg-charcoal text-pure-white border-charcoal',
+    OrderModel::STATUS_ORDER_CREATED    => 'bg-accent text-charcoal border-charcoal',
+    default                             => 'bg-light-surface text-charcoal border-charcoal/40',
+};
+?>
+<div class="bg-pure-white border-2 border-charcoal p-6 md:p-8 shadow-sm">
+
+  <!-- HEADER BAR -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-charcoal/20">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="font-mono font-bold text-headline-sm text-charcoal">
+          #<?= esc($order['order_number']) ?>
+        </span>
+        <button type="button"
+                data-copy-text="<?= esc($order['order_number']) ?>"
+                data-copy-msg="Order ID copied!"
+                class="text-charcoal/60 hover:text-charcoal transition-colors p-1"
+                title="Copy Order ID">
+          <span class="material-symbols-outlined text-body-lg">content_copy</span>
+        </button>
+      </div>
+      <div class="font-mono text-mono-sm text-charcoal/70 mt-0.5">
+        Ordered on <?= esc(date('d M Y, H:i', strtotime((string) $order['created_at']))) ?> WIB
+        <?php if (! empty($order['payment_method'])): ?>
+          · Via <?= esc(strtoupper((string) $order['payment_method'])) ?>
+        <?php endif; ?>
+      </div>
+    </div>
+
+    <div>
+      <span class="<?= $badgeClass ?> font-headline text-label-sm font-extrabold uppercase px-3 py-1 tracking-wider border inline-block">
+        <?= esc($statusText) ?>
+      </span>
+    </div>
+  </div>
+
+  <!-- 4-STEP STATUS STEPPER -->
+  <section class="py-8 border-b border-charcoal/20" aria-label="Order progress">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+      <span class="font-mono text-mono-sm uppercase text-charcoal/80 font-semibold">
+        Fulfillment Milestones (Status Progres)
+      </span>
+      <?php if ($status === OrderModel::STATUS_AWAITING_PAYMENT && ! empty($order['paid_at'])): ?>
+        <span class="bg-accent/30 border border-charcoal px-2.5 py-0.5 font-mono text-label-sm font-bold text-charcoal">
+          Bukti diterima, menunggu verifikasi
+        </span>
+      <?php elseif ($status === OrderModel::STATUS_EXPIRED): ?>
+        <span class="bg-light-surface border border-charcoal/40 px-2.5 py-0.5 font-mono text-label-sm font-bold text-charcoal">
+          Lock Expired (Items Released)
+        </span>
+      <?php endif; ?>
+    </div>
+
+    <div class="relative">
+      <div class="absolute top-4 left-6 right-6 h-0.5 bg-charcoal/20 z-0"></div>
+      <div class="absolute top-4 left-6 h-0.5 bg-charcoal z-0 transition-all duration-500" style="width: <?= esc($progressPct) ?>;"></div>
+
+      <div class="grid grid-cols-4 gap-2 relative z-10 text-center">
+        <?php
+        $steps = [
+            1 => ['top' => 'Menunggu', 'sub' => 'Pembayaran', 'ts' => $order['created_at'] ?? null, 'icon' => 'payments'],
+            2 => ['top' => 'Pesanan', 'sub' => 'Dibuat', 'ts' => $order['confirmed_at'] ?? null, 'icon' => 'inventory'],
+            3 => ['top' => 'Dikirim', 'sub' => 'In Transit', 'ts' => $order['shipped_at'] ?? null, 'icon' => 'local_shipping'],
+            4 => ['top' => 'Selesai', 'sub' => 'Delivered', 'ts' => $order['completed_at'] ?? null, 'icon' => 'verified'],
+        ];
+        foreach ($steps as $idx => $s):
+            $isDone    = $stepIndex > $idx || ($stepIndex === 4 && $idx === 4);
+            $isCurrent = $stepIndex === $idx && $stepIndex < 4;
+        ?>
+          <div class="flex flex-col items-center">
+            <?php if ($isDone): ?>
+              <div class="w-8 h-8 rounded-full bg-charcoal text-pure-white flex items-center justify-center font-mono text-mono-sm font-bold border-2 border-charcoal">
+                <span class="material-symbols-outlined text-body-md font-bold">check</span>
+              </div>
+            <?php elseif ($isCurrent): ?>
+              <div class="w-8 h-8 rounded-full bg-accent text-charcoal flex items-center justify-center font-mono text-mono-sm font-bold border-2 border-charcoal animate-pulse">
+                <span class="material-symbols-outlined text-body-md font-bold"><?= esc($s['icon']) ?></span>
+              </div>
+            <?php else: ?>
+              <div class="w-8 h-8 rounded-full bg-pure-white text-charcoal flex items-center justify-center font-mono text-mono-sm font-bold border-2 border-charcoal">
+                <?= esc((string) $idx) ?>
+              </div>
+            <?php endif; ?>
+
+            <div class="mt-2 font-headline font-bold text-label-sm uppercase text-charcoal">
+              <?= esc($s['top']) ?>
+            </div>
+            <span class="font-mono text-mono-sm text-charcoal/80 hidden sm:block"><?= esc($s['sub']) ?></span>
+            <span class="font-mono text-mono-sm text-charcoal/70 mt-0.5">
+              <?= ! empty($s['ts']) ? esc(date('d M, H:i', strtotime((string) $s['ts']))) : '—' ?>
+            </span>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+
+    <?php if (in_array($status, [OrderModel::STATUS_SHIPPED, OrderModel::STATUS_COMPLETED], true) && ! empty($order['tracking_number'])): ?>
+      <div class="mt-8 bg-light-surface border-2 border-charcoal p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="font-mono text-mono-sm uppercase text-charcoal/70">Nomor Resi Pengiriman (Tracking Number)</div>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="material-symbols-outlined text-headline-sm text-charcoal">inventory_2</span>
+              <span class="font-mono font-bold text-headline-sm text-charcoal tracking-wider">
+                <?= esc($order['tracking_number']) ?>
+              </span>
+              <button type="button"
+                      data-copy-text="<?= esc($order['tracking_number']) ?>"
+                      data-copy-msg="Tracking number copied!"
+                      class="bg-pure-white border border-charcoal/40 px-2 py-0.5 font-mono text-mono-sm hover:bg-accent transition-colors">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="text-left sm:text-right">
+            <span class="font-mono text-mono-sm uppercase text-charcoal/70">Courier Partner</span>
+            <div class="font-headline font-bold text-label-md text-charcoal"><?= esc($order['courier'] ?: 'Courier Express') ?></div>
+          </div>
+        </div>
+      </div>
+    <?php elseif ($status === OrderModel::STATUS_AWAITING_PAYMENT && empty($order['paid_at'])): ?>
+      <div class="mt-6 bg-light-surface border border-charcoal p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <span class="font-body text-body-sm text-charcoal/80">
+          Your 15-minute checkout lock is active until <strong><?= esc(date('H:i', strtotime((string) $order['expires_at']))) ?> WIB</strong>.
+        </span>
+        <a href="<?= site_url('checkout/' . urlencode($order['order_number'])) ?>" class="bg-accent text-charcoal hover:bg-charcoal hover:text-pure-white font-headline font-bold text-label-sm uppercase px-4 py-2 border border-charcoal transition-colors text-center">
+          Complete Payment
+        </a>
+      </div>
+    <?php endif; ?>
+  </section>
+
+  <!-- ORDERED ITEMS -->
+  <section class="py-6 border-b border-charcoal/20">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="font-headline font-bold text-headline-sm uppercase text-charcoal">
+        Adopted Pieces (<?= esc((string) count($orderItems)) ?>)
+      </h2>
+      <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Curated 1-of-1 Inventory</span>
+    </div>
+
+    <div class="space-y-4">
+      <?php foreach ($orderItems as $oItem): ?>
+        <div class="flex items-start justify-between gap-4 p-3 bg-light-surface border border-charcoal/20">
+          <div class="flex items-start gap-3">
+            <img src="<?= esc(item_image_url($oItem['image_front'] ?? null)) ?>" alt="<?= esc($oItem['item_name']) ?>" class="w-16 h-20 object-cover border border-charcoal/20">
+            <div>
+              <div class="inline-block bg-charcoal text-accent font-mono text-mono-sm px-1.5 py-0.2 leading-none uppercase">
+                <?= $stepIndex >= 2 ? 'ADOPTED' : 'LOCKED' ?>
+              </div>
+              <h3 class="font-headline font-bold text-label-md uppercase text-charcoal mt-1">
+                <?= esc($oItem['item_name']) ?>
+              </h3>
+              <div class="font-mono text-mono-sm text-charcoal/70 mt-0.5">
+                SKU: <?= esc($oItem['sku'] ?? '-') ?> · Size: <?= esc($oItem['size'] ?? '-') ?>
+              </div>
+            </div>
+          </div>
+          <span class="font-mono font-bold text-body-lg text-charcoal"><?= esc(rupiah((int) $oItem['price'])) ?></span>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  </section>
+
+  <!-- PAYMENT PROOF & DESTINATION -->
+  <section class="py-6 border-b border-charcoal/20">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="font-headline font-bold text-headline-sm uppercase text-charcoal">
+        Payment Verification &amp; Shipping
+      </h2>
+      <?php if (! empty($order['confirmed_at'])): ?>
+        <span class="bg-charcoal text-pure-white font-mono text-mono-sm px-2 py-0.5 uppercase">Verified by Admin</span>
+      <?php elseif (! empty($order['paid_at'])): ?>
+        <span class="bg-accent text-charcoal font-mono text-mono-sm px-2 py-0.5 uppercase font-bold">Pending Verification</span>
+      <?php endif; ?>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="bg-light-surface border border-charcoal/30 p-3 flex items-center gap-3">
+        <div class="w-14 h-16 bg-pure-white border border-charcoal/30 flex items-center justify-center flex-shrink-0 overflow-hidden">
+          <?php if ($proofUrl && ! $isPdfProof): ?>
+            <img src="<?= esc($proofUrl) ?>" alt="Payment proof thumbnail" class="w-full h-full object-cover">
+          <?php else: ?>
+            <span class="material-symbols-outlined text-headline-md text-charcoal">receipt_long</span>
+          <?php endif; ?>
+        </div>
+        <div>
+          <?php if ($proofUrl): ?>
+            <div class="font-mono text-mono-sm font-bold text-charcoal">
+              <?= esc(strtoupper((string) ($order['payment_method'] ?? 'Transfer'))) ?> Receipt
+            </div>
+            <div class="font-mono text-mono-sm text-charcoal/70">
+              Uploaded: <?= esc(date('d M, H:i', strtotime((string) $order['paid_at']))) ?> WIB
+            </div>
+            <button type="button"
+                    data-open-receipt="<?= esc($proofUrl) ?>"
+                    data-receipt-pdf="<?= $isPdfProof ? '1' : '0' ?>"
+                    data-receipt-order="<?= esc($order['order_number']) ?>"
+                    data-receipt-total="<?= esc(rupiah((int) $order['total'])) ?>"
+                    class="font-mono text-mono-sm text-charcoal underline hover:text-accent transition-colors mt-1 block">
+              View Receipt Fullscreen
+            </button>
+          <?php else: ?>
+            <div class="font-mono text-mono-sm text-charcoal/70">No payment proof uploaded yet.</div>
+          <?php endif; ?>
+        </div>
+      </div>
+
+      <div class="bg-light-surface border border-charcoal/30 p-3">
+        <div class="font-mono text-mono-sm uppercase text-charcoal/70">Shipping To</div>
+        <?php if (! empty($order['recipient_name'])): ?>
+          <div class="font-headline font-bold text-label-md text-charcoal mt-1">
+            <?= esc($order['recipient_name']) ?> (<?= esc($order['recipient_phone']) ?>)
+          </div>
+          <p class="font-body text-body-sm text-charcoal/80 mt-0.5">
+            <?= esc($order['address']) ?>, <?= esc($order['city']) ?>, <?= esc($order['province']) ?> <?= esc($order['postal_code']) ?>
+          </p>
+        <?php else: ?>
+          <p class="font-mono text-mono-sm text-charcoal/70 mt-1">Shipping details pending checkout submission.</p>
+        <?php endif; ?>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE BREAKDOWN -->
+  <div class="pt-6 space-y-2 font-body text-body-sm">
+    <div class="flex justify-between items-center text-charcoal/80">
+      <span>Subtotal Items (<?= esc((string) count($orderItems)) ?> pcs)</span>
+      <span class="font-mono font-semibold text-charcoal"><?= esc(rupiah((int) $order['subtotal'])) ?></span>
+    </div>
+    <div class="flex justify-between items-center text-charcoal/80">
+      <span>Shipping Fee (<?= esc($order['courier'] ?: 'Flat Rate') ?>)</span>
+      <span class="font-mono font-semibold text-charcoal"><?= esc(rupiah((int) $order['shipping_fee'])) ?></span>
+    </div>
+    <div class="pt-4 border-t-2 border-charcoal flex justify-between items-center">
+      <div>
+        <span class="font-headline font-extrabold text-label-md uppercase text-charcoal">Total</span>
+      </div>
+      <span class="font-mono font-extrabold text-headline-md text-charcoal tabular-nums">
+        <?= esc(rupiah((int) $order['total'])) ?>
+      </span>
+    </div>
+  </div>
+
+  <!-- BUYER ACTION FOOTER -->
+  <?php if ($status === OrderModel::STATUS_SHIPPED): ?>
+    <div class="mt-8 pt-6 border-t border-charcoal/20 flex flex-col sm:flex-row gap-3">
+      <form action="<?= site_url('orders/' . urlencode($order['order_number']) . '/complete') ?>" method="POST" class="flex-1">
+        <?= csrf_field() ?>
+        <button type="submit" class="w-full bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-md uppercase py-3.5 px-4 border-2 border-charcoal transition-all text-center focus-visible:ring-2 focus-visible:ring-charcoal">
+          Pesanan Diterima (Selesai)
+        </button>
+      </form>
+    </div>
+  <?php endif; ?>
+
+</div>
