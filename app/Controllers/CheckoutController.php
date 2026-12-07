@@ -5,9 +5,13 @@ namespace App\Controllers;
 use App\Models\OrderItemModel;
 use App\Models\OrderModel;
 use App\Services\CartService;
+use App\Services\MidtransService;
+use App\Services\OrderService;
+use App\Services\PaymentService;
 use App\Services\StockLockService;
 use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\HTTP\ResponseInterface;
+use Throwable;
 
 class CheckoutController extends BaseController
 {
@@ -16,7 +20,7 @@ class CheckoutController extends BaseController
         $user   = session()->get('user');
         $userId = (int) ($user['id'] ?? 0);
 
-        $lockService = new StockLockService();
+        $lockService = $this->makeStockLockService();
         $cartService = new CartService();
 
         // Optional direct item_id from "Checkout Now" on Product Detail
@@ -28,9 +32,9 @@ class CheckoutController extends BaseController
             }
         }
 
-        $summary  = $cartService->getBagSummary();
-        $itemIds  = array_map(static fn (array $item): int => (int) $item['id'], $summary['availableItems']);
-        $lockRes  = $lockService->startCheckout($userId, $itemIds);
+        $summary = $cartService->getBagSummary();
+        $itemIds = array_map(static fn (array $item): int => (int) $item['id'], $summary['availableItems']);
+        $lockRes = $lockService->startCheckout($userId, $itemIds);
 
         if (! $lockRes['ok']) {
             if (! empty($lockRes['failedItemId'])) {
@@ -52,7 +56,9 @@ class CheckoutController extends BaseController
         $user   = session()->get('user');
         $userId = (int) ($user['id'] ?? 0);
 
-        $lockService = new StockLockService();
+        /** @var MidtransService $midtrans */
+        $midtrans    = service('midtrans');
+        $lockService = $this->makeStockLockService($midtrans);
         $lockService->releaseExpired();
 
         $orderModel = model(OrderModel::class);
@@ -79,31 +85,44 @@ class CheckoutController extends BaseController
 
         $orderItems = model(OrderItemModel::class)->getByOrder((int) $order['id']);
         $isExpired  = $order['status'] === OrderModel::STATUS_EXPIRED
+            || $order['status'] === OrderModel::STATUS_CANCELLED
             || ($order['status'] === OrderModel::STATUS_AWAITING_PAYMENT && empty($order['paid_at']) && $order['expires_at'] < date('Y-m-d H:i:s'));
 
-        $paymentSubmitted = ! empty($order['paid_at']) || (bool) session()->getFlashdata('payment_submitted');
-
         return view('pages/cart_checkout', [
-            'title'            => 'Checkout ' . $orderNumber . ' — PocketThrift',
-            'metaDescription'  => 'Complete your 15-minute 1-of-1 booking checkout at PocketThrift.',
-            'activeNav'        => 'cart',
-            'viewState'        => $isExpired ? 'expired' : 'active',
-            'order'            => $order,
-            'orderItems'       => $orderItems,
-            'paymentSubmitted' => $paymentSubmitted,
-            'lockMinutes'      => $lockService->lockMinutes(),
-            'serverNowMs'      => (int) round(microtime(true) * 1000),
-            'expiresAtMs'      => strtotime((string) $order['expires_at']) * 1000,
-            'bankBcaNumber'    => (string) env('BANK_BCA_NUMBER', '8040192833'),
-            'bankBcaName'      => (string) env('BANK_BCA_NAME', 'PT SAKU THRIFT NUSANTARA'),
-            'qrisImagePath'    => (string) env('QRIS_IMAGE_PATH', '/assets/images/qris-placeholder.svg'),
+            'title'              => 'Checkout ' . $orderNumber . ' — PocketThrift',
+            'metaDescription'    => 'Complete your 15-minute 1-of-1 booking checkout at PocketThrift.',
+            'activeNav'          => 'cart',
+            'viewState'          => $isExpired ? 'expired' : 'active',
+            'order'              => $order,
+            'orderItems'         => $orderItems,
+            'lockMinutes'        => $lockService->lockMinutes(),
+            'serverNowMs'        => (int) round(microtime(true) * 1000),
+            'expiresAtMs'        => strtotime((string) $order['expires_at']) * 1000,
+            'midtransClientKey'  => $midtrans->getClientKey(),
+            'midtransSnapJsUrl'  => $midtrans->snapJsUrl(),
+            'midtransConfigured' => $midtrans->isConfigured(),
         ]);
     }
 
-    public function submit(string $orderNumber): RedirectResponse
+    /**
+     * Validate shipping form, persist shipping fields under FOR UPDATE,
+     * and create or reuse the Midtrans Snap token. Never confirms payment.
+     */
+    public function pay(string $orderNumber): ResponseInterface
     {
-        $user   = session()->get('user');
+        $user   = session()->get('user') ?? [];
         $userId = (int) ($user['id'] ?? 0);
+
+        $contentType = strtolower($this->request->getHeaderLine('Content-Type'));
+        if (str_contains($contentType, 'application/json')) {
+            $rawInput = $this->request->getJSON(true);
+            $input    = is_array($rawInput) ? $rawInput : [];
+        } else {
+            $input = $this->request->getPost();
+            if (! is_array($input)) {
+                $input = [];
+            }
+        }
 
         $rules = [
             'recipient_name'  => 'required|min_length[2]|max_length[120]',
@@ -112,7 +131,6 @@ class CheckoutController extends BaseController
             'province'        => 'required|max_length[80]',
             'city'            => 'required|max_length[80]',
             'postal_code'     => 'required|regex_match[/^\d{5}$/]',
-            'payment_method'  => 'required|in_list[bca,qris]',
         ];
 
         $messages = [
@@ -124,60 +142,269 @@ class CheckoutController extends BaseController
             ],
         ];
 
-        if (! $this->validate($rules, $messages)) {
-            return redirect()->back()->withInput()->with('error', implode(' ', $this->validator->getErrors()));
+        $validation = service('validation');
+        $validation->reset();
+        $validation->setRules($rules, $messages);
+
+        if (! $validation->run($input)) {
+            return $this->response->setStatusCode(422)->setJSON([
+                'ok'      => false,
+                'message' => implode(' ', $validation->getErrors()),
+                'errors'  => $validation->getErrors(),
+                'csrf'    => csrf_hash(),
+            ]);
         }
 
-        $proofFile = $this->request->getFile('payment_proof');
-        if (! $proofFile || ! $proofFile->isValid() || $proofFile->hasMoved()) {
-            return redirect()->back()->withInput()->with('error', 'Please upload a valid payment proof file (JPG, PNG, WEBP, or PDF up to 3 MB).');
-        }
+        $shippingData = [
+            'recipient_name'  => trim((string) ($input['recipient_name'] ?? '')),
+            'recipient_phone' => trim((string) ($input['recipient_phone'] ?? '')),
+            'address'         => trim((string) ($input['address'] ?? '')),
+            'province'        => trim((string) ($input['province'] ?? '')),
+            'city'            => trim((string) ($input['city'] ?? '')),
+            'postal_code'     => trim((string) ($input['postal_code'] ?? '')),
+        ];
 
-        if ($proofFile->getSize() > 3 * 1024 * 1024) {
-            return redirect()->back()->withInput()->with('error', 'Payment proof exceeds the maximum size of 3 MB.');
-        }
+        /** @var MidtransService $midtrans */
+        $midtrans = service('midtrans');
+        $db       = \Config\Database::connect();
+        $now      = date('Y-m-d H:i:s');
 
-        $allowedMimes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
-        $realMime     = $proofFile->getMimeType();
-        if (! in_array($realMime, $allowedMimes, true)) {
-            return redirect()->back()->withInput()->with('error', 'Invalid file type. Only JPG, PNG, WEBP, and PDF files are accepted.');
-        }
+        $db->transBegin();
 
-        $proofDir = WRITEPATH . 'uploads' . DIRECTORY_SEPARATOR . 'proofs';
-        if (! is_dir($proofDir)) {
-            mkdir($proofDir, 0755, true);
-        }
-
-        $randomName = $proofFile->getRandomName();
-        $proofFile->move($proofDir, $randomName);
-        $storedRelativePath = 'proofs/' . $randomName;
-
-        $lockService = new StockLockService();
-        $result      = $lockService->submitPayment($orderNumber, $userId, [
-            'recipient_name'  => trim((string) $this->request->getPost('recipient_name')),
-            'recipient_phone' => trim((string) $this->request->getPost('recipient_phone')),
-            'address'         => trim((string) $this->request->getPost('address')),
-            'province'        => trim((string) $this->request->getPost('province')),
-            'city'            => trim((string) $this->request->getPost('city')),
-            'postal_code'     => trim((string) $this->request->getPost('postal_code')),
-            'payment_method'  => (string) $this->request->getPost('payment_method'),
-        ], $storedRelativePath);
-
-        if (! $result['ok']) {
-            $fullPath = $proofDir . DIRECTORY_SEPARATOR . $randomName;
-            if (is_file($fullPath)) {
-                @unlink($fullPath);
+        try {
+            if ($db->DBDriver === 'MySQLi') {
+                $order = $db->query(
+                    'SELECT * FROM orders WHERE order_number = ? AND user_id = ? LIMIT 1 FOR UPDATE',
+                    [$orderNumber, $userId]
+                )->getRowArray();
+            } else {
+                $order = $db->table('orders')
+                    ->where('order_number', $orderNumber)
+                    ->where('user_id', $userId)
+                    ->get()
+                    ->getRowArray();
             }
 
-            if (! empty($result['expired'])) {
-                return redirect()->to('/checkout/' . urlencode($orderNumber))->with('error', $result['message']);
+            if (! $order) {
+                $db->transRollback();
+
+                return $this->response->setStatusCode(404)->setJSON([
+                    'ok'      => false,
+                    'message' => 'Order not found.',
+                    'csrf'    => csrf_hash(),
+                ]);
             }
 
-            return redirect()->back()->withInput()->with('error', $result['message']);
+            if (in_array($order['status'], [
+                OrderModel::STATUS_ORDER_CREATED,
+                OrderModel::STATUS_SHIPPED,
+                OrderModel::STATUS_COMPLETED,
+            ], true)) {
+                $db->transRollback();
+
+                return $this->response->setStatusCode(409)->setJSON([
+                    'ok'           => false,
+                    'paid'         => true,
+                    'status'       => $order['status'],
+                    'redirect_url' => site_url('orders?order=' . urlencode($orderNumber)),
+                    'message'      => 'This order has already been paid.',
+                    'csrf'         => csrf_hash(),
+                ]);
+            }
+
+            if ($order['status'] !== OrderModel::STATUS_AWAITING_PAYMENT) {
+                $db->transRollback();
+
+                return $this->response->setStatusCode(410)->setJSON([
+                    'ok'      => false,
+                    'expired' => true,
+                    'status'  => $order['status'],
+                    'message' => 'Your 15-minute checkout lock has expired. Items were released back to the catalog.',
+                    'csrf'    => csrf_hash(),
+                ]);
+            }
+
+            if (empty($order['paid_at']) && $order['expires_at'] < $now) {
+                $db->transRollback();
+
+                // Let StockLockService::releaseExpired check Midtrans status once before expiring
+                $this->makeStockLockService($midtrans)->releaseExpired();
+                $refreshed = model(OrderModel::class)->where('id', (int) $order['id'])->first();
+
+                if ($refreshed && $refreshed['status'] === OrderModel::STATUS_ORDER_CREATED) {
+                    return $this->response->setStatusCode(409)->setJSON([
+                        'ok'           => false,
+                        'paid'         => true,
+                        'status'       => $refreshed['status'],
+                        'redirect_url' => site_url('orders?order=' . urlencode($orderNumber)),
+                        'message'      => 'Payment was already confirmed for this order.',
+                        'csrf'         => csrf_hash(),
+                    ]);
+                }
+
+                return $this->response->setStatusCode(410)->setJSON([
+                    'ok'      => false,
+                    'expired' => true,
+                    'status'  => $refreshed['status'] ?? OrderModel::STATUS_EXPIRED,
+                    'message' => 'Your 15-minute checkout lock has expired. Items were released back to the catalog.',
+                    'csrf'    => csrf_hash(),
+                ]);
+            }
+
+            // Persist shipping details inside the FOR UPDATE transaction
+            $db->table('orders')
+                ->where('id', (int) $order['id'])
+                ->update(array_merge($shippingData, ['updated_at' => $now]));
+
+            $snapToken = trim((string) ($order['snap_token'] ?? ''));
+
+            if ($snapToken === '') {
+                if (! $midtrans->isConfigured()) {
+                    $db->transRollback();
+
+                    return $this->response->setStatusCode(503)->setJSON([
+                        'ok'      => false,
+                        'message' => 'Midtrans payment gateway is not configured. Please add MIDTRANS_SERVER_KEY and MIDTRANS_CLIENT_KEY in .env.',
+                        'csrf'    => csrf_hash(),
+                    ]);
+                }
+
+                $orderItems   = model(OrderItemModel::class)->getByOrder((int) $order['id']);
+                $orderForSnap = array_merge($order, $shippingData);
+                $snapResult   = $midtrans->createSnapTransaction($orderForSnap, $orderItems, $user);
+                $snapToken    = (string) ($snapResult['token'] ?? '');
+
+                if ($snapToken === '') {
+                    $db->transRollback();
+
+                    return $this->response->setStatusCode(502)->setJSON([
+                        'ok'      => false,
+                        'message' => 'Unable to initialize Midtrans Snap session. Please try again.',
+                        'csrf'    => csrf_hash(),
+                    ]);
+                }
+
+                $db->table('orders')
+                    ->where('id', (int) $order['id'])
+                    ->update([
+                        'snap_token'        => $snapToken,
+                        'midtrans_order_id' => $order['order_number'],
+                        'updated_at'        => $now,
+                    ]);
+            }
+
+            if ($db->transStatus() === false) {
+                $db->transRollback();
+
+                return $this->response->setStatusCode(500)->setJSON([
+                    'ok'      => false,
+                    'message' => 'Failed to save checkout details.',
+                    'csrf'    => csrf_hash(),
+                ]);
+            }
+
+            $db->transCommit();
+
+            return $this->response->setStatusCode(200)->setJSON([
+                'ok'         => true,
+                'snap_token' => $snapToken,
+                'message'    => 'Payment session ready.',
+                'csrf'       => csrf_hash(),
+            ]);
+        } catch (Throwable $e) {
+            $db->transRollback();
+            log_message('error', 'CheckoutController::pay failed for ' . $orderNumber . ': ' . $e->getMessage());
+
+            return $this->response->setStatusCode(502)->setJSON([
+                'ok'      => false,
+                'message' => 'Unable to connect to the payment gateway right now. Please try again.',
+                'csrf'    => csrf_hash(),
+            ]);
+        }
+    }
+
+    /**
+     * Poll order payment status. Queries Midtrans Status API and applies
+     * the result via PaymentService so localhost development works without webhooks.
+     */
+    public function status(string $orderNumber): ResponseInterface
+    {
+        $user   = session()->get('user') ?? [];
+        $userId = (int) ($user['id'] ?? 0);
+
+        $orderModel = model(OrderModel::class);
+        $order      = $orderModel
+            ->where('order_number', $orderNumber)
+            ->where('user_id', $userId)
+            ->first();
+
+        if (! $order) {
+            return $this->response->setStatusCode(404)->setJSON([
+                'ok'      => false,
+                'message' => 'Order not found.',
+            ]);
         }
 
-        return redirect()->to('/checkout/' . urlencode($orderNumber))
-            ->with('payment_submitted', $orderNumber)
-            ->with('success', 'Payment proof uploaded! Awaiting admin verification.');
+        /** @var MidtransService $midtrans */
+        $midtrans       = service('midtrans');
+        $db             = \Config\Database::connect();
+        $paymentService = new PaymentService($db, new OrderService($db), $midtrans);
+        $lockService    = new StockLockService($db, $midtrans, $paymentService);
+
+        if ($order['status'] === OrderModel::STATUS_AWAITING_PAYMENT && ! empty($order['midtrans_order_id'])) {
+            try {
+                $gatewayPayload = $midtrans->getStatus($orderNumber);
+
+                // Midtrans returns status_code 404 before buyer chooses a payment channel in Snap
+                if (! empty($gatewayPayload['transaction_status'])) {
+                    $paymentService->applyGatewayStatus($orderNumber, $gatewayPayload, 'status_api', true);
+                }
+            } catch (Throwable $e) {
+                log_message('debug', sprintf(
+                    'CheckoutController::status gateway poll for %s returned error: %s',
+                    $orderNumber,
+                    $e->getMessage()
+                ));
+            }
+        }
+
+        $order = $orderModel->find((int) $order['id']) ?: $order;
+
+        if (
+            $order['status'] === OrderModel::STATUS_AWAITING_PAYMENT
+            && empty($order['paid_at'])
+            && $order['expires_at'] < date('Y-m-d H:i:s')
+        ) {
+            $lockService->releaseExpired();
+            $order = $orderModel->find((int) $order['id']) ?: $order;
+        }
+
+        $paid = in_array($order['status'], [
+            OrderModel::STATUS_ORDER_CREATED,
+            OrderModel::STATUS_SHIPPED,
+            OrderModel::STATUS_COMPLETED,
+        ], true);
+
+        return $this->response->setStatusCode(200)->setJSON([
+            'ok'                 => true,
+            'order_number'       => $order['order_number'],
+            'status'             => $order['status'],
+            'status_label'       => OrderModel::statusLabel((string) $order['status']),
+            'transaction_status' => $order['transaction_status'] ?? null,
+            'payment_type'       => $order['payment_type'] ?? null,
+            'paid'               => $paid,
+            'expired'            => $order['status'] === OrderModel::STATUS_EXPIRED,
+            'cancelled'          => $order['status'] === OrderModel::STATUS_CANCELLED,
+            'redirect_url'       => site_url('orders?order=' . urlencode($orderNumber)),
+        ]);
+    }
+
+    private function makeStockLockService(?MidtransService $midtrans = null): StockLockService
+    {
+        $db             = \Config\Database::connect();
+        $midtrans       = $midtrans ?? service('midtrans');
+        $paymentService = new PaymentService($db, new OrderService($db), $midtrans);
+
+        return new StockLockService($db, $midtrans, $paymentService);
     }
 }

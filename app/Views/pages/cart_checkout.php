@@ -31,16 +31,123 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
+<?php if ($viewState === 'active' && ! empty($midtransSnapJsUrl)): ?>
+<script src="<?= esc($midtransSnapJsUrl) ?>" data-client-key="<?= esc($midtransClientKey ?? '') ?>"></script>
+<?php endif; ?>
 <script>
   (function () {
-    // 1. Server-synchronized 15-minute countdown (reload into expired state at zero)
+    const payForm = document.getElementById('checkout-pay-form');
+    const payBtn = document.getElementById('btn-pay-now');
+    const payBtnLabel = document.getElementById('btn-pay-now-label');
+    const errorAlert = document.getElementById('checkout-error-alert');
+    const errorText = document.getElementById('checkout-error-text');
+    const pollingModal = document.getElementById('payment-polling-modal');
+    const pollingTitle = document.getElementById('polling-modal-title');
+    const pollingDesc = document.getElementById('polling-modal-desc');
+    const defaultBtnLabel = payBtnLabel ? payBtnLabel.textContent : 'Bayar Sekarang';
+
+    function showCheckoutError(msg) {
+      if (errorText) errorText.textContent = msg;
+      if (errorAlert) errorAlert.classList.remove('hidden');
+      if (window.showPocketToast) window.showPocketToast(msg);
+    }
+
+    function clearCheckoutError() {
+      if (errorAlert) errorAlert.classList.add('hidden');
+    }
+
+    function setPayButtonBusy(busy, label) {
+      if (!payBtn) return;
+      payBtn.disabled = busy;
+      if (payBtnLabel) {
+        payBtnLabel.textContent = label || defaultBtnLabel;
+      }
+    }
+
+    // Poll GET /checkout/{no}/status every 2s up to ~30s, then redirect to /orders?order=<no>
+    async function pollPaymentStatus(statusUrl, ordersUrl, mode) {
+      if (pollingModal) pollingModal.classList.remove('hidden');
+      if (pollingTitle) {
+        pollingTitle.textContent = mode === 'pending'
+          ? 'Menunggu Konfirmasi Pembayaran...'
+          : 'Memverifikasi Pembayaran...';
+      }
+      if (pollingDesc) {
+        pollingDesc.textContent = mode === 'pending'
+          ? 'Instruksi pembayaran telah dibuat. Kami mengecek status transaksi secara berkala sebelum mengarahkan ke Pesanan Saya.'
+          : 'Kami sedang memeriksa status pembayaran ke server Midtrans. Mohon tunggu sebentar.';
+      }
+
+      const maxAttempts = 15; // 15 * 2s = 30s
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        try {
+          const res = await fetch(statusUrl, {
+            method: 'GET',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            credentials: 'same-origin'
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.paid) {
+              window.location.href = data.redirect_url || ordersUrl;
+              return;
+            }
+            if (data && (data.expired || data.cancelled)) {
+              window.location.reload();
+              return;
+            }
+          }
+        } catch (e) {
+          // Ignore transient network errors and continue polling
+        }
+
+        if (attempt < maxAttempts - 1) {
+          await new Promise(function (resolve) { setTimeout(resolve, 2000); });
+        }
+      }
+
+      window.location.href = ordersUrl;
+    }
+
+    // 1. Server-synchronized 15-minute countdown: at zero, disable pay button,
+    //    check status once, then reload into expired state (or redirect if paid).
     const countdownEl = document.getElementById('lock-countdown');
     const progressEl = document.getElementById('lock-progress-bar');
     if (countdownEl) {
       const expiresMs = Number(countdownEl.getAttribute('data-expires-ms'));
       const serverNowMs = Number(countdownEl.getAttribute('data-server-now-ms'));
       const totalSec = Number(countdownEl.getAttribute('data-total-sec')) || 900;
+      const statusUrl = countdownEl.getAttribute('data-status-url') || '';
+      const ordersUrl = countdownEl.getAttribute('data-orders-url') || '';
       const clockOffsetMs = serverNowMs - Date.now();
+      let expiryHandled = false;
+
+      async function handleCountdownZero() {
+        if (expiryHandled) return;
+        expiryHandled = true;
+        setPayButtonBusy(true, 'Waktu Habis — Mengecek Status...');
+
+        if (statusUrl) {
+          try {
+            const res = await fetch(statusUrl, {
+              method: 'GET',
+              headers: { 'X-Requested-With': 'XMLHttpRequest' },
+              credentials: 'same-origin'
+            });
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.paid) {
+                window.location.href = data.redirect_url || ordersUrl;
+                return;
+              }
+            }
+          } catch (e) {
+            // Fall through to reload into expired state
+          }
+        }
+
+        window.location.reload();
+      }
 
       function tickCountdown() {
         const currentServerMs = Date.now() + clockOffsetMs;
@@ -56,7 +163,7 @@
 
         if (remainingSec <= 0) {
           clearInterval(timer);
-          window.location.reload();
+          handleCountdownZero();
         }
       }
 
@@ -64,99 +171,99 @@
       tickCountdown();
     }
 
-    // 2. Payment Method Tabs (QRIS vs BCA)
-    const payMethodInput = document.getElementById('payment-method-input');
-    document.querySelectorAll('[data-pay-tab]').forEach(function (tabBtn) {
-      tabBtn.addEventListener('click', function () {
-        const method = tabBtn.getAttribute('data-pay-tab');
-        if (payMethodInput) payMethodInput.value = method;
-
-        const tabQris = document.getElementById('tab-qris');
-        const tabBca = document.getElementById('tab-bca');
-        const panelQris = document.getElementById('panel-qris');
-        const panelBca = document.getElementById('panel-bca');
-
-        if (method === 'qris') {
-          tabQris.classList.add('border-charcoal', 'text-charcoal');
-          tabQris.classList.remove('border-transparent', 'text-charcoal/60');
-          tabBca.classList.remove('border-charcoal', 'text-charcoal');
-          tabBca.classList.add('border-transparent', 'text-charcoal/60');
-          panelQris.classList.remove('hidden');
-          panelBca.classList.add('hidden');
-        } else {
-          tabBca.classList.add('border-charcoal', 'text-charcoal');
-          tabBca.classList.remove('border-transparent', 'text-charcoal/60');
-          tabQris.classList.remove('border-charcoal', 'text-charcoal');
-          tabQris.classList.add('border-transparent', 'text-charcoal/60');
-          panelBca.classList.remove('hidden');
-          panelQris.classList.add('hidden');
-        }
-      });
-    });
-
-    // 3. Proof Dropzone (click, drag-drop, idle <-> success)
-    const dropzone = document.getElementById('proof-dropzone');
-    const proofInput = document.getElementById('payment-proof-input');
-    const idleState = document.getElementById('upload-idle-state');
-    const successState = document.getElementById('upload-success-state');
-    const filenameEl = document.getElementById('uploaded-filename');
-    const resetProofBtn = document.getElementById('btn-reset-proof');
-
-    function showSelectedFile(file) {
-      if (!file) return;
-      if (idleState) idleState.classList.add('hidden');
-      if (successState) successState.classList.remove('hidden');
-      if (filenameEl) filenameEl.textContent = file.name;
-    }
-
-    if (dropzone && proofInput) {
-      dropzone.addEventListener('click', function () {
-        proofInput.click();
-      });
-      proofInput.addEventListener('change', function () {
-        if (proofInput.files && proofInput.files[0]) {
-          showSelectedFile(proofInput.files[0]);
-        }
-      });
-      dropzone.addEventListener('dragover', function (e) {
+    // 2. Midtrans Snap checkout flow: validate form -> POST /pay -> snap.pay(token)
+    if (payForm && payBtn) {
+      payForm.addEventListener('submit', async function (e) {
         e.preventDefault();
-        dropzone.classList.add('border-charcoal', 'bg-pure-white');
-      });
-      dropzone.addEventListener('dragleave', function () {
-        dropzone.classList.remove('border-charcoal', 'bg-pure-white');
-      });
-      dropzone.addEventListener('drop', function (e) {
-        e.preventDefault();
-        dropzone.classList.remove('border-charcoal', 'bg-pure-white');
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-          proofInput.files = e.dataTransfer.files;
-          showSelectedFile(e.dataTransfer.files[0]);
+        clearCheckoutError();
+
+        if (!payForm.reportValidity()) {
+          return;
+        }
+
+        const payUrl = payForm.getAttribute('data-pay-url') || '';
+        const statusUrl = payForm.getAttribute('data-status-url') || '';
+        const ordersUrl = payForm.getAttribute('data-orders-url') || '';
+
+        const payload = {
+          recipient_name: (document.getElementById('recipient-name')?.value || '').trim(),
+          recipient_phone: (document.getElementById('recipient-phone')?.value || '').trim(),
+          address: (document.getElementById('recipient-address')?.value || '').trim(),
+          province: (document.getElementById('province')?.value || '').trim(),
+          city: (document.getElementById('city')?.value || '').trim(),
+          postal_code: (document.getElementById('postal-code')?.value || '').trim()
+        };
+
+        setPayButtonBusy(true, 'Menyiapkan Midtrans Snap...');
+
+        try {
+          const headers = {
+            'Content-Type': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+          };
+          headers[window.getCsrfHeaderName()] = window.getCsrfToken();
+
+          const res = await fetch(payUrl, {
+            method: 'POST',
+            headers: headers,
+            credentials: 'same-origin',
+            body: JSON.stringify(payload)
+          });
+
+          const data = await res.json().catch(function () { return null; });
+          if (data && data.csrf && window.syncCsrfToken) {
+            window.syncCsrfToken(data.csrf);
+          }
+
+          if (!res.ok || !data || !data.ok || !data.snap_token) {
+            if (data && data.paid && data.redirect_url) {
+              window.location.href = data.redirect_url;
+              return;
+            }
+            if (data && data.expired) {
+              window.location.reload();
+              return;
+            }
+            showCheckoutError((data && data.message) ? data.message : 'Gagal memulai sesi pembayaran. Silakan coba lagi.');
+            setPayButtonBusy(false);
+            return;
+          }
+
+          if (typeof window.snap === 'undefined' || typeof window.snap.pay !== 'function') {
+            showCheckoutError('Midtrans Snap script gagal dimuat. Periksa koneksi internet atau konfigurasi MIDTRANS_CLIENT_KEY.');
+            setPayButtonBusy(false);
+            return;
+          }
+
+          window.snap.pay(data.snap_token, {
+            onSuccess: function () {
+              pollPaymentStatus(statusUrl, ordersUrl, 'success');
+            },
+            onPending: function () {
+              pollPaymentStatus(statusUrl, ordersUrl, 'pending');
+            },
+            onError: function (result) {
+              const errMsg = (result && result.status_message)
+                ? result.status_message
+                : 'Pembayaran gagal diproses oleh Midtrans. Silakan coba lagi.';
+              showCheckoutError(errMsg);
+              setPayButtonBusy(false);
+            },
+            onClose: function () {
+              if (window.showPocketToast) {
+                window.showPocketToast('Pembayaran belum selesai, selesaikan sebelum timer habis');
+              }
+              setPayButtonBusy(false);
+            }
+          });
+        } catch (err) {
+          showCheckoutError('Terjadi gangguan jaringan saat menghubungi server pembayaran. Silakan coba lagi.');
+          setPayButtonBusy(false);
         }
       });
     }
 
-    if (resetProofBtn && proofInput) {
-      resetProofBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        proofInput.value = '';
-        if (idleState) idleState.classList.remove('hidden');
-        if (successState) successState.classList.add('hidden');
-      });
-    }
-
-    // 4. Copy buttons
-    document.querySelectorAll('[data-copy-text]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const text = btn.getAttribute('data-copy-text') || '';
-        const msg = btn.getAttribute('data-copy-msg') || 'Copied!';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).catch(function () {});
-        }
-        window.showPocketToast && window.showPocketToast(msg);
-      });
-    });
-
-    // 5. Guest Bag Checkout -> Open Google Login Modal with first bag item preview
+    // 3. Guest Bag Checkout -> Open Google Login Modal with first bag item preview
     const guestCheckoutBtn = document.getElementById('btn-guest-bag-checkout');
     if (guestCheckoutBtn && window.openLoginModal) {
       guestCheckoutBtn.addEventListener('click', function () {
@@ -165,7 +272,7 @@
       });
     }
 
-    // 6. Remove item from bag via Fetch POST /cart/remove
+    // 4. Remove item from bag via Fetch POST /cart/remove
     document.querySelectorAll('[data-remove-cart-item]').forEach(function (btn) {
       btn.addEventListener('click', async function () {
         const itemId = Number(btn.getAttribute('data-remove-cart-item'));

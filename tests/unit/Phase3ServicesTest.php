@@ -133,17 +133,20 @@ final class Phase3ServicesTest extends CIUnitTestCase
                 'size'        => 'L',
                 'image_front' => 'assets/images/placeholder-item.svg',
             ]],
-            'paymentSubmitted' => false,
-            'lockMinutes'      => 15,
-            'serverNowMs'      => time() * 1000,
-            'expiresAtMs'      => (time() + 900) * 1000,
-            'bankBcaNumber'    => '8040192833',
-            'bankBcaName'      => 'PT SAKU THRIFT NUSANTARA',
-            'qrisImagePath'    => '/assets/images/qris-placeholder.svg',
+            'lockMinutes'        => 15,
+            'serverNowMs'        => time() * 1000,
+            'expiresAtMs'        => (time() + 900) * 1000,
+            'midtransClientKey'  => 'SB-Mid-client-TEST',
+            'midtransSnapJsUrl'  => 'https://app.sandbox.midtrans.com/snap/snap.js',
+            'midtransConfigured' => true,
         ]);
         $this->assertStringContainsString('PKT-ORD-2026-0001', $activeHtml);
         $this->assertStringContainsString('lock-countdown', $activeHtml);
-        $this->assertStringContainsString('8040192833', $activeHtml);
+        $this->assertStringContainsString('Bayar Sekarang', $activeHtml);
+        $this->assertStringContainsString('https://app.sandbox.midtrans.com/snap/snap.js', $activeHtml);
+        $this->assertStringContainsString('data-client-key="SB-Mid-client-TEST"', $activeHtml);
+        $this->assertStringNotContainsString('payment_proof', $activeHtml);
+        $this->assertStringNotContainsString('8040192833', $activeHtml);
 
         $expiredHtml = view('pages/cart_checkout', [
             'title'      => 'Expired',

@@ -18,11 +18,15 @@ $routes->get('cart', 'CartController::index');
 $routes->post('cart/add', 'CartController::add');
 $routes->post('cart/remove', 'CartController::remove');
 
+// Public payment gateway webhook (CSRF-exempt in Config\Filters)
+$routes->post('payment/midtrans/notification', 'PaymentNotificationController::midtrans');
+
 // Checkout & Orders (authenticated only via 'auth' filter)
 $routes->group('', ['filter' => 'auth'], static function (RouteCollection $routes): void {
     $routes->post('checkout/start', 'CheckoutController::start');
     $routes->get('checkout/(:segment)', 'CheckoutController::show/$1');
-    $routes->post('checkout/(:segment)/submit', 'CheckoutController::submit/$1');
+    $routes->post('checkout/(:segment)/pay', 'CheckoutController::pay/$1');
+    $routes->get('checkout/(:segment)/status', 'CheckoutController::status/$1');
 
     $routes->get('orders', 'OrderController::index');
     $routes->get('orders/(:segment)', 'OrderController::show/$1');

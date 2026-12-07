@@ -59,14 +59,32 @@ class ContentSecurityPolicy extends BaseConfig
      *
      * @var list<string>|string
      */
-    public $scriptSrc = 'self';
+    public $scriptSrc = [
+        'self',
+        'https://cdn.tailwindcss.com',
+        'https://app.sandbox.midtrans.com',
+        'https://app.midtrans.com',
+        'https://snap-assets.al-pc-id-b.cdn.gtflabs.io',
+        'https://pay.google.com',
+        'https://js-agent.newrelic.com',
+        'https://bam.nr-data.net',
+    ];
 
     /**
      * Specifies valid sources for JavaScript <script> elements.
      *
      * @var list<string>|string
      */
-    public array|string $scriptSrcElem = 'self';
+    public array|string $scriptSrcElem = [
+        'self',
+        'https://cdn.tailwindcss.com',
+        'https://app.sandbox.midtrans.com',
+        'https://app.midtrans.com',
+        'https://snap-assets.al-pc-id-b.cdn.gtflabs.io',
+        'https://pay.google.com',
+        'https://js-agent.newrelic.com',
+        'https://bam.nr-data.net',
+    ];
 
     /**
      * Specifies valid sources for JavaScript inline event
@@ -119,7 +137,11 @@ class ContentSecurityPolicy extends BaseConfig
      *
      * @var list<string>|string
      */
-    public $childSrc = 'self';
+    public $childSrc = [
+        'self',
+        'https://app.sandbox.midtrans.com',
+        'https://app.midtrans.com',
+    ];
 
     /**
      * Limits the origins that you can connect to (via XHR,
@@ -127,7 +149,14 @@ class ContentSecurityPolicy extends BaseConfig
      *
      * @var list<string>|string
      */
-    public $connectSrc = 'self';
+    public $connectSrc = [
+        'self',
+        'https://app.sandbox.midtrans.com',
+        'https://app.midtrans.com',
+        'https://api.sandbox.midtrans.com',
+        'https://api.midtrans.com',
+        'https://bam.nr-data.net',
+    ];
 
     /**
      * Specifies the origins that can serve web fonts.
@@ -159,7 +188,12 @@ class ContentSecurityPolicy extends BaseConfig
      *
      * @var list<string>|string|null
      */
-    public $frameSrc;
+    public $frameSrc = [
+        'self',
+        'https://app.sandbox.midtrans.com',
+        'https://app.midtrans.com',
+        'https://pay.google.com',
+    ];
 
     /**
      * Restricts the origins allowed to deliver video and audio.
