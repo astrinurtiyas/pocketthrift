@@ -41,9 +41,9 @@ class CatalogController extends BaseController
         $filters   = ItemModel::sanitizeFilters($rawQuery);
         $result    = $itemModel->getCatalogPage($filters, $filters['page'], self::PER_PAGE);
 
-        $html = view('partials/catalog_grid', [
-            'items' => $result['items'],
-        ]);
+        $html = $result['items'] === []
+            ? ''
+            : view('partials/catalog_grid', ['items' => $result['items']], ['debug' => false]);
 
         return $this->response->setJSON([
             'html'    => $html,

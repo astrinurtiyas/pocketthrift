@@ -28,7 +28,7 @@ if ($isBooked && ! empty($item['booked_until'])) {
 <?php if ($isSold): ?>
   <article class="product-card relative bg-pure-white border border-charcoal/30 flex flex-col opacity-70 grayscale-[35%]" data-item-id="<?= $itemId ?>" data-status="sold">
     <a href="<?= esc($itemUrl) ?>" class="relative w-full aspect-[3/4] bg-charcoal/10 overflow-hidden border-b border-charcoal/20 block">
-      <img src="<?= esc($frontImage) ?>" alt="<?= esc($item['name']) ?> — Sold 1-of-1 piece" loading="lazy" class="w-full h-full object-cover">
+      <img src="<?= esc($frontImage) ?>" alt="<?= esc($item['name']) ?> — Sold 1-of-1 piece" width="600" height="800" loading="lazy" class="w-full h-full object-cover">
 
       <!-- POCKETTHRIFT "ADOPTED / SOLD" STAMP OVERLAY -->
       <div class="absolute inset-0 bg-charcoal/40 flex items-center justify-center p-4">
@@ -66,8 +66,8 @@ if ($isBooked && ! empty($item['booked_until'])) {
   <article class="product-card photo-swap-card group relative bg-pure-white border border-charcoal/30 flex flex-col" data-item-id="<?= $itemId ?>" data-status="booked">
     <div class="relative w-full aspect-[3/4] bg-light-surface overflow-hidden border-b border-charcoal/15">
       <a href="<?= esc($itemUrl) ?>" class="block w-full h-full">
-        <img src="<?= esc($frontImage) ?>" alt="<?= esc($item['name']) ?> front view" loading="lazy" class="photo-front absolute inset-0 w-full h-full object-cover transition-opacity duration-200">
-        <img src="<?= esc($hoverImage) ?>" alt="<?= esc($item['name']) ?> alternate fit view" loading="lazy" class="photo-back absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-200">
+        <img src="<?= esc($frontImage) ?>" alt="<?= esc($item['name']) ?> front view" width="600" height="800" loading="lazy" class="photo-front absolute inset-0 w-full h-full object-cover transition-opacity duration-200">
+        <img src="<?= esc($hoverImage) ?>" alt="<?= esc($item['name']) ?> alternate fit view" width="600" height="800" loading="lazy" class="photo-back absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-200">
       </a>
 
       <!-- GRAY BOOKED BADGE -->
@@ -113,8 +113,8 @@ if ($isBooked && ! empty($item['booked_until'])) {
   <article class="product-card photo-swap-card group relative bg-light-surface border border-charcoal/20 hover:border-charcoal flex flex-col transition-all" data-item-id="<?= $itemId ?>" data-status="available">
     <div class="relative w-full aspect-[3/4] bg-pure-white overflow-hidden border-b border-charcoal/15">
       <a href="<?= esc($itemUrl) ?>" class="block w-full h-full">
-        <img src="<?= esc($frontImage) ?>" alt="<?= esc($item['name']) ?> front view" loading="lazy" class="photo-front absolute inset-0 w-full h-full object-cover transition-opacity duration-200">
-        <img src="<?= esc($hoverImage) ?>" alt="<?= esc($item['name']) ?> alternate fit view" loading="lazy" class="photo-back absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-200">
+        <img src="<?= esc($frontImage) ?>" alt="<?= esc($item['name']) ?> front view" width="600" height="800" loading="lazy" class="photo-front absolute inset-0 w-full h-full object-cover transition-opacity duration-200">
+        <img src="<?= esc($hoverImage) ?>" alt="<?= esc($item['name']) ?> alternate fit view" width="600" height="800" loading="lazy" class="photo-back absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-200">
       </a>
 
       <!-- Scarcity Badge with Sky Blue dot -->

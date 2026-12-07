@@ -76,6 +76,10 @@ $badgeClass = match ($status) {
         <span class="bg-light-surface border border-charcoal/40 px-2.5 py-0.5 font-mono text-label-sm font-bold text-charcoal">
           Lock Expired (Items Released)
         </span>
+      <?php elseif ($status === OrderModel::STATUS_CANCELLED && ! empty($order['cancel_reason'])): ?>
+        <span class="bg-light-surface border border-charcoal px-2.5 py-0.5 font-mono text-label-sm font-bold text-charcoal">
+          Cancelled: <?= esc($order['cancel_reason']) ?>
+        </span>
       <?php endif; ?>
     </div>
 

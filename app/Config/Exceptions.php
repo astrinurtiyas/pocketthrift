@@ -56,7 +56,10 @@ class Exceptions extends BaseConfig
      *
      * @var list<string>
      */
-    public array $sensitiveDataInTrace = [];
+    public array $sensitiveDataInTrace = [
+        'GOOGLE_CLIENT_SECRET',
+        'database.default.password',
+    ];
 
     /**
      * --------------------------------------------------------------------------

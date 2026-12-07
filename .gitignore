@@ -67,6 +67,7 @@ Vagrantfile
 
 /public/uploads/items/*
 !/public/uploads/items/.gitkeep
+!/public/uploads/items/.htaccess
 
 /writable/debugbar/*
 !/writable/debugbar/index.html

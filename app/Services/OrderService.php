@@ -71,6 +71,19 @@ class OrderService
             }
 
             $currentStatus = (string) $order['status'];
+
+            // Idempotent guard: clicking confirm/reject/ship/complete twice returns OK without duplicating side effects
+            if ($currentStatus === $targetStatus) {
+                $this->db->transRollback();
+
+                return [
+                    'ok'         => true,
+                    'idempotent' => true,
+                    'message'    => 'Order is already ' . OrderModel::statusLabel($targetStatus) . '.',
+                    'order'      => $order,
+                ];
+            }
+
             if (! $this->canTransition($currentStatus, $targetStatus)) {
                 $this->db->transRollback();
 

@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 use App\Models\CategoryModel;
 use App\Models\ItemModel;
 use App\Models\OrderItemModel;
+use App\Services\ImageService;
 use App\Services\StockLockService;
 use CodeIgniter\HTTP\Files\UploadedFile;
 use CodeIgniter\HTTP\RedirectResponse;
@@ -322,6 +323,8 @@ class ProductController extends BaseAdminController
 
         $randomName = $file->getRandomName();
         $file->move($uploadDir, $randomName);
+
+        (new ImageService())->resizeToMaxLongSide($uploadDir . DIRECTORY_SEPARATOR . $randomName, ImageService::MAX_LONG_SIDE);
 
         return 'uploads/items/' . $randomName;
     }

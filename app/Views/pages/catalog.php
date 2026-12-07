@@ -284,6 +284,20 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'All';
     <?= view('partials/catalog_grid', ['items' => $items]) ?>
   </div>
 
+  <!-- AJAX Error Retry State -->
+  <div id="catalog-error-state" role="alert" class="hidden py-10 text-center bg-pure-white border-2 border-charcoal p-6 my-6">
+    <span class="material-symbols-outlined text-3xl text-charcoal mb-2">wifi_off</span>
+    <h3 class="font-headline font-extrabold text-headline-sm uppercase text-charcoal tracking-wide mb-1">
+      Could Not Refresh Catalog
+    </h3>
+    <p class="font-body text-body-sm text-charcoal/75 max-w-md mx-auto mb-4">
+      A network or server error interrupted live filtering. Please retry below.
+    </p>
+    <button type="button" id="btn-retry-catalog" class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal px-6 py-2.5 font-headline font-bold text-label-sm uppercase tracking-wider transition-colors">
+      Retry Loading Catalog
+    </button>
+  </div>
+
   <!-- Empty State for Filters -->
   <div id="no-results-state" class="<?= empty($items) ? '' : 'hidden' ?> py-16 text-center bg-pure-white border border-charcoal/20 p-8 my-6">
     <span class="material-symbols-outlined text-4xl text-charcoal/40 mb-2">filter_alt_off</span>
@@ -346,6 +360,8 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'All';
 
     const gridEl = document.getElementById('product-grid');
     const skeletonEl = document.getElementById('catalog-skeleton');
+    const errorEl = document.getElementById('catalog-error-state');
+    const retryBtn = document.getElementById('btn-retry-catalog');
     const emptyEl = document.getElementById('no-results-state');
     const countEl = document.getElementById('visible-item-count');
     const summaryEl = document.getElementById('active-summary-badge');
@@ -359,6 +375,7 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'All';
 
     let abortController = null;
     let searchTimer = null;
+    let lastAppendMode = false;
 
     function closeAllDropdowns() {
       document.querySelectorAll('.filter-dropdown').forEach(function (dd) {
@@ -477,6 +494,9 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'All';
 
       syncSummaryAndTags();
 
+      lastAppendMode = Boolean(append);
+      if (errorEl) errorEl.classList.add('hidden');
+
       if (!append) {
         skeletonEl.classList.remove('hidden');
         gridEl.classList.add('opacity-50');
@@ -519,7 +539,8 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'All';
         }
       } catch (err) {
         if (err.name !== 'AbortError') {
-          window.showPocketToast && window.showPocketToast('Unable to refresh catalog');
+          if (errorEl) errorEl.classList.remove('hidden');
+          window.showPocketToast && window.showPocketToast('Unable to refresh catalog. Tap Retry.');
         }
       } finally {
         skeletonEl.classList.add('hidden');
@@ -649,6 +670,12 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'All';
       loadMoreBtn.addEventListener('click', function () {
         state.page += 1;
         fetchCatalog(true);
+      });
+    }
+
+    if (retryBtn) {
+      retryBtn.addEventListener('click', function () {
+        fetchCatalog(lastAppendMode);
       });
     }
 

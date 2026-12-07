@@ -68,23 +68,35 @@ final class OrderServiceFeatureTest extends CIUnitTestCase
         ], 'proofs/lifecycle.jpg');
         $this->assertTrue($submitRes['ok']);
 
-        // Confirm -> order_created & item sold
+        // Confirm -> order_created & item sold (and idempotent on second click)
         $confirmRes = $orderService->transition($orderId, OrderModel::STATUS_ORDER_CREATED);
         $this->assertTrue($confirmRes['ok']);
+        $confirmAgain = $orderService->transition($orderId, OrderModel::STATUS_ORDER_CREATED);
+        $this->assertTrue($confirmAgain['ok']);
+        $this->assertTrue($confirmAgain['idempotent'] ?? false);
+
         $soldItem = $itemModel->find((int) $item['id']);
         $this->assertSame(ItemModel::STATUS_SOLD, $soldItem['status']);
         $this->assertNotNull($soldItem['sold_at']);
 
-        // Ship requires courier & tracking
+        // Ship requires courier & tracking (and idempotent on second click)
         $shipRes = $orderService->transition($orderId, OrderModel::STATUS_SHIPPED, [
             'courier'         => 'SiCepat',
             'tracking_number' => 'SC99887766',
         ]);
         $this->assertTrue($shipRes['ok']);
+        $shipAgain = $orderService->transition($orderId, OrderModel::STATUS_SHIPPED, [
+            'courier'         => 'SiCepat',
+            'tracking_number' => 'SC99887766',
+        ]);
+        $this->assertTrue($shipAgain['ok']);
+        $this->assertTrue($shipAgain['idempotent'] ?? false);
 
-        // Complete
+        // Complete (and idempotent on second click)
         $completeRes = $orderService->transition($orderId, OrderModel::STATUS_COMPLETED);
         $this->assertTrue($completeRes['ok']);
+        $completeAgain = $orderService->transition($orderId, OrderModel::STATUS_COMPLETED);
+        $this->assertTrue($completeAgain['ok']);
         $finalOrder = $orderModel->find($orderId);
         $this->assertSame(OrderModel::STATUS_COMPLETED, $finalOrder['status']);
         $this->assertNotNull($finalOrder['completed_at']);
@@ -144,10 +156,17 @@ final class OrderServiceFeatureTest extends CIUnitTestCase
             ],
         ];
 
+        // Guest gets redirected to login modal on protected routes
+        $this->get('/admin')->assertRedirect();
+        $this->get('/orders')->assertRedirect();
+        $this->get('/orders/' . $res['order_number'] . '/proof')->assertRedirect();
+
+        // Non-admin buyer gets 403 on all /admin URLs and on another buyer's proof, and 404 on another buyer's order page
         $this->withSession($session)->get('/admin')->assertStatus(403);
         $this->withSession($session)->get('/admin/products')->assertStatus(403);
         $this->withSession($session)->get('/admin/orders')->assertStatus(403);
         $this->withSession($session)->get('/admin/categories')->assertStatus(403);
+        $this->withSession($session)->get('/orders/' . $res['order_number'])->assertStatus(404);
         $this->withSession($session)->get('/orders/' . $res['order_number'] . '/proof')->assertStatus(403);
     }
 }
