@@ -550,6 +550,28 @@ class PaymentService
     }
 
     /**
+     * Strip any unexpected secret/credential keys before persisting to payment_notifications.
+     *
+     * @param array<string, mixed> $payload
+     *
+     * @return array<string, mixed>
+     */
+    public static function sanitizePayloadForAudit(array $payload): array
+    {
+        $blockedKeys = ['server_key', 'client_key', 'authorization', 'api_key', 'password', 'secret', 'secret_key'];
+        $clean       = [];
+
+        foreach ($payload as $key => $value) {
+            if (is_string($key) && in_array(strtolower($key), $blockedKeys, true)) {
+                continue;
+            }
+            $clean[$key] = is_array($value) ? self::sanitizePayloadForAudit($value) : $value;
+        }
+
+        return $clean;
+    }
+
+    /**
      * @param array<string, mixed> $payload
      */
     private function recordNotification(
@@ -560,7 +582,8 @@ class PaymentService
         array $payload,
         string $now
     ): void {
-        $encoded = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $sanitized = self::sanitizePayloadForAudit($payload);
+        $encoded   = json_encode($sanitized, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         if ($encoded === false) {
             $encoded = '{}';
         }

@@ -4,7 +4,9 @@ namespace App\Controllers;
 
 use App\Models\OrderModel;
 use App\Models\UserModel;
+use App\Services\MidtransService;
 use App\Services\OrderService;
+use App\Services\StockLockService;
 use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\HTTP\ResponseInterface;
 
@@ -16,6 +18,10 @@ class OrderController extends BaseController
         $userId       = (int) ($user['id'] ?? 0);
         $statusFilter = $this->request->getGet('status');
         $selectedCode = trim((string) ($this->request->getGet('order') ?? ''));
+
+        /** @var MidtransService $midtrans */
+        $midtrans = service('midtrans');
+        (new StockLockService(null, $midtrans))->releaseExpired();
 
         $orderModel = model(OrderModel::class);
         $allOrders  = $orderModel->getByUser($userId);
@@ -57,13 +63,16 @@ class OrderController extends BaseController
         }
 
         return view('pages/orders', [
-            'title'           => 'My Orders — PocketThrift Curated 1-of-1 Vault',
-            'metaDescription' => 'Track payment verification, shipping, and delivery for your 1-of-1 preloved orders.',
-            'activeNav'       => 'orders',
-            'orders'          => $filteredOrders,
-            'selectedOrder'   => $selectedOrder,
-            'statusFilter'    => $statusFilter ?: 'all',
-            'counts'          => $counts,
+            'title'             => 'My Orders — PocketThrift Curated 1-of-1 Vault',
+            'metaDescription'   => 'Track payment status, shipping, and delivery for your 1-of-1 preloved orders.',
+            'activeNav'         => 'orders',
+            'orders'            => $filteredOrders,
+            'selectedOrder'     => $selectedOrder,
+            'statusFilter'      => $statusFilter ?: 'all',
+            'counts'            => $counts,
+            'serverNowMs'       => (int) round(microtime(true) * 1000),
+            'midtransClientKey' => $midtrans->getClientKey(),
+            'midtransSnapJsUrl' => $midtrans->snapJsUrl(),
         ]);
     }
 
@@ -71,6 +80,10 @@ class OrderController extends BaseController
     {
         $user   = session()->get('user');
         $userId = (int) ($user['id'] ?? 0);
+
+        /** @var MidtransService $midtrans */
+        $midtrans = service('midtrans');
+        (new StockLockService(null, $midtrans))->releaseExpired();
 
         $orderModel = model(OrderModel::class);
         $orderRow   = $orderModel
@@ -86,10 +99,14 @@ class OrderController extends BaseController
             ]));
         }
 
-        $order = $orderModel->getWithItems((int) $orderRow['id']);
+        $order       = $orderModel->getWithItems((int) $orderRow['id']);
+        $serverNowMs = (int) round(microtime(true) * 1000);
 
         if ($this->request->isAJAX()) {
-            return view('partials/order_detail', ['order' => $order]);
+            return view('partials/order_detail', [
+                'order'       => $order,
+                'serverNowMs' => $serverNowMs,
+            ]);
         }
 
         $allOrders = $orderModel->getByUser($userId);
@@ -108,13 +125,16 @@ class OrderController extends BaseController
         }
 
         return view('pages/orders', [
-            'title'           => 'Order ' . $orderNumber . ' — PocketThrift',
-            'metaDescription' => 'Order details and shipment tracking on PocketThrift.',
-            'activeNav'       => 'orders',
-            'orders'          => $allOrders,
-            'selectedOrder'   => $order,
-            'statusFilter'    => 'all',
-            'counts'          => $counts,
+            'title'             => 'Order ' . $orderNumber . ' — PocketThrift',
+            'metaDescription'   => 'Order details and shipment tracking on PocketThrift.',
+            'activeNav'         => 'orders',
+            'orders'            => $allOrders,
+            'selectedOrder'     => $order,
+            'statusFilter'      => 'all',
+            'counts'            => $counts,
+            'serverNowMs'       => $serverNowMs,
+            'midtransClientKey' => $midtrans->getClientKey(),
+            'midtransSnapJsUrl' => $midtrans->snapJsUrl(),
         ]);
     }
 

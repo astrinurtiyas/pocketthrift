@@ -1,11 +1,27 @@
 <?php
 use App\Models\OrderModel;
 
-$status     = $order['status'] ?? OrderModel::STATUS_AWAITING_PAYMENT;
-$statusText = OrderModel::statusLabel($status);
-$orderItems = $order['items'] ?? [];
-$proofUrl   = ! empty($order['payment_proof_path']) ? site_url('orders/' . urlencode($order['order_number']) . '/proof') : null;
-$isPdfProof = $proofUrl !== null && str_ends_with(strtolower((string) $order['payment_proof_path']), '.pdf');
+$status        = (string) ($order['status'] ?? OrderModel::STATUS_AWAITING_PAYMENT);
+$statusText    = OrderModel::statusLabel($status);
+$orderItems    = $order['items'] ?? [];
+$proofUrl      = ! empty($order['payment_proof_path']) ? site_url('orders/' . urlencode($order['order_number']) . '/proof') : null;
+$isPdfProof    = $proofUrl !== null && str_ends_with(strtolower((string) $order['payment_proof_path']), '.pdf');
+$paymentLabel  = OrderModel::paymentLabel($order['payment_type'] ?? null, $order['payment_method'] ?? null);
+$txStatusRaw   = strtolower(trim((string) ($order['transaction_status'] ?? '')));
+$txStatusLabel = OrderModel::transactionStatusLabel($txStatusRaw !== '' ? $txStatusRaw : null);
+$hasMethodMeta = ! empty($order['payment_type']) || ! empty($order['payment_method']);
+
+$nowMs        = isset($serverNowMs) ? (int) $serverNowMs : (int) round(microtime(true) * 1000);
+$expiresAtMs  = ! empty($order['expires_at']) ? strtotime((string) $order['expires_at']) * 1000 : 0;
+$remainingSec = max(0, (int) floor(($expiresAtMs - $nowMs) / 1000));
+$hasActiveLock = $status === OrderModel::STATUS_AWAITING_PAYMENT
+    && empty($order['paid_at'])
+    && $remainingSec > 0;
+$initMins     = str_pad((string) floor($remainingSec / 60), 2, '0', STR_PAD_LEFT);
+$initSecs     = str_pad((string) ($remainingSec % 60), 2, '0', STR_PAD_LEFT);
+$snapToken    = trim((string) ($order['snap_token'] ?? ''));
+$statusUrl    = site_url('checkout/' . urlencode($order['order_number']) . '/status');
+$ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
 
 $stepIndex = match ($status) {
     OrderModel::STATUS_AWAITING_PAYMENT => 1,
@@ -24,10 +40,10 @@ $progressPct = match ($stepIndex) {
 };
 
 $badgeClass = match ($status) {
-    OrderModel::STATUS_SHIPPED          => 'bg-charcoal text-accent border-charcoal',
-    OrderModel::STATUS_COMPLETED        => 'bg-charcoal text-pure-white border-charcoal',
-    OrderModel::STATUS_ORDER_CREATED    => 'bg-accent text-charcoal border-charcoal',
-    default                             => 'bg-light-surface text-charcoal border-charcoal/40',
+    OrderModel::STATUS_SHIPPED       => 'bg-charcoal text-accent border-charcoal',
+    OrderModel::STATUS_COMPLETED     => 'bg-charcoal text-pure-white border-charcoal',
+    OrderModel::STATUS_ORDER_CREATED => 'bg-accent text-charcoal border-charcoal',
+    default                          => 'bg-light-surface text-charcoal border-charcoal/40',
 };
 ?>
 <div class="bg-pure-white border-2 border-charcoal p-6 md:p-8 shadow-sm">
@@ -49,8 +65,8 @@ $badgeClass = match ($status) {
       </div>
       <div class="font-mono text-mono-sm text-charcoal/70 mt-0.5">
         Ordered on <?= esc(date('d M Y, H:i', strtotime((string) $order['created_at']))) ?> WIB
-        <?php if (! empty($order['payment_method'])): ?>
-          · Via <?= esc(strtoupper((string) $order['payment_method'])) ?>
+        <?php if ($hasMethodMeta): ?>
+          · Via <?= esc($paymentLabel) ?>
         <?php endif; ?>
       </div>
     </div>
@@ -68,9 +84,13 @@ $badgeClass = match ($status) {
       <span class="font-mono text-mono-sm uppercase text-charcoal/80 font-semibold">
         Fulfillment Milestones (Status Progres)
       </span>
-      <?php if ($status === OrderModel::STATUS_AWAITING_PAYMENT && ! empty($order['paid_at'])): ?>
+      <?php if ($status === OrderModel::STATUS_AWAITING_PAYMENT && $txStatusRaw === 'pending'): ?>
         <span class="bg-accent/30 border border-charcoal px-2.5 py-0.5 font-mono text-label-sm font-bold text-charcoal">
-          Bukti diterima, menunggu verifikasi
+          Pembayaran sedang diproses
+        </span>
+      <?php elseif ($status === OrderModel::STATUS_AWAITING_PAYMENT && ! empty($order['paid_at']) && $proofUrl !== null): ?>
+        <span class="bg-light-surface border border-charcoal px-2.5 py-0.5 font-mono text-label-sm font-bold text-charcoal">
+          Legacy Payment Receipt Recorded
         </span>
       <?php elseif ($status === OrderModel::STATUS_EXPIRED): ?>
         <span class="bg-light-surface border border-charcoal/40 px-2.5 py-0.5 font-mono text-label-sm font-bold text-charcoal">
@@ -151,14 +171,36 @@ $badgeClass = match ($status) {
           </div>
         </div>
       </div>
-    <?php elseif ($status === OrderModel::STATUS_AWAITING_PAYMENT && empty($order['paid_at'])): ?>
-      <div class="mt-6 bg-light-surface border border-charcoal p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <span class="font-body text-body-sm text-charcoal/80">
-          Your 15-minute checkout lock is active until <strong><?= esc(date('H:i', strtotime((string) $order['expires_at']))) ?> WIB</strong>.
-        </span>
-        <a href="<?= site_url('checkout/' . urlencode($order['order_number'])) ?>" class="bg-accent text-charcoal hover:bg-charcoal hover:text-pure-white font-headline font-bold text-label-sm uppercase px-4 py-2 border border-charcoal transition-colors text-center">
-          Complete Payment
-        </a>
+    <?php elseif ($hasActiveLock): ?>
+      <div class="mt-6 bg-light-surface border-2 border-charcoal p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="font-mono text-mono-sm uppercase text-charcoal/70">Active 1-of-1 Lock</div>
+          <div class="font-body text-body-sm text-charcoal mt-0.5">
+            Sisa waktu pembayaran:
+            <strong data-order-countdown
+                    data-expires-ms="<?= esc((string) $expiresAtMs) ?>"
+                    data-server-now-ms="<?= esc((string) $nowMs) ?>"
+                    class="font-mono font-extrabold text-charcoal tabular-nums">
+              <?= esc($initMins . ':' . $initSecs) ?>
+            </strong>
+            <span class="font-mono text-mono-sm text-charcoal/70">(hingga <?= esc(date('H:i', strtotime((string) $order['expires_at']))) ?> WIB)</span>
+          </div>
+        </div>
+
+        <?php if ($snapToken !== ''): ?>
+          <button type="button"
+                  data-resume-snap="<?= esc($snapToken) ?>"
+                  data-status-url="<?= esc($statusUrl) ?>"
+                  data-orders-url="<?= esc($ordersUrl) ?>"
+                  class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-sm uppercase px-4 py-2.5 border-2 border-charcoal transition-colors text-center cursor-pointer whitespace-nowrap">
+            Lanjutkan Pembayaran
+          </button>
+        <?php else: ?>
+          <a href="<?= site_url('checkout/' . urlencode($order['order_number'])) ?>"
+             class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-sm uppercase px-4 py-2.5 border-2 border-charcoal transition-colors text-center whitespace-nowrap">
+            Lanjutkan Pembayaran
+          </a>
+        <?php endif; ?>
       </div>
     <?php endif; ?>
   </section>
@@ -195,36 +237,39 @@ $badgeClass = match ($status) {
     </div>
   </section>
 
-  <!-- PAYMENT PROOF & DESTINATION -->
+  <!-- PAYMENT DETAILS & DESTINATION -->
   <section class="py-6 border-b border-charcoal/20">
     <div class="flex items-center justify-between mb-4">
       <h2 class="font-headline font-bold text-headline-sm uppercase text-charcoal">
-        Payment Verification &amp; Shipping
+        Payment &amp; Shipping Details
       </h2>
       <?php if (! empty($order['confirmed_at'])): ?>
-        <span class="bg-charcoal text-pure-white font-mono text-mono-sm px-2 py-0.5 uppercase">Verified by Admin</span>
-      <?php elseif (! empty($order['paid_at'])): ?>
-        <span class="bg-accent text-charcoal font-mono text-mono-sm px-2 py-0.5 uppercase font-bold">Pending Verification</span>
+        <span class="bg-charcoal text-pure-white font-mono text-mono-sm px-2 py-0.5 uppercase">Payment Confirmed</span>
+      <?php elseif ($txStatusRaw === 'pending'): ?>
+        <span class="bg-accent text-charcoal font-mono text-mono-sm px-2 py-0.5 uppercase font-bold">Pembayaran Sedang Diproses</span>
       <?php endif; ?>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <div class="bg-light-surface border border-charcoal/30 p-3 flex items-center gap-3">
-        <div class="w-14 h-16 bg-pure-white border border-charcoal/30 flex items-center justify-center flex-shrink-0 overflow-hidden">
-          <?php if ($proofUrl && ! $isPdfProof): ?>
-            <img src="<?= esc($proofUrl) ?>" alt="Payment proof thumbnail" class="w-full h-full object-cover">
-          <?php else: ?>
-            <span class="material-symbols-outlined text-headline-md text-charcoal">receipt_long</span>
-          <?php endif; ?>
-        </div>
-        <div>
-          <?php if ($proofUrl): ?>
+      <?php if ($proofUrl !== null): ?>
+        <!-- LEGACY ORDER WITH PROOF THUMBNAIL (READ-ONLY) -->
+        <div class="bg-light-surface border border-charcoal/30 p-3 flex items-center gap-3">
+          <div class="w-14 h-16 bg-pure-white border border-charcoal/30 flex items-center justify-center flex-shrink-0 overflow-hidden">
+            <?php if (! $isPdfProof): ?>
+              <img src="<?= esc($proofUrl) ?>" alt="Payment proof thumbnail" class="w-full h-full object-cover">
+            <?php else: ?>
+              <span class="material-symbols-outlined text-headline-md text-charcoal">receipt_long</span>
+            <?php endif; ?>
+          </div>
+          <div>
             <div class="font-mono text-mono-sm font-bold text-charcoal">
-              <?= esc(strtoupper((string) ($order['payment_method'] ?? 'Transfer'))) ?> Receipt
+              <?= esc($paymentLabel) ?>
             </div>
-            <div class="font-mono text-mono-sm text-charcoal/70">
-              Uploaded: <?= esc(date('d M, H:i', strtotime((string) $order['paid_at']))) ?> WIB
-            </div>
+            <?php if (! empty($order['paid_at'])): ?>
+              <div class="font-mono text-mono-sm text-charcoal/70">
+                Paid: <?= esc(date('d M, H:i', strtotime((string) $order['paid_at']))) ?> WIB
+              </div>
+            <?php endif; ?>
             <button type="button"
                     data-open-receipt="<?= esc($proofUrl) ?>"
                     data-receipt-pdf="<?= $isPdfProof ? '1' : '0' ?>"
@@ -233,11 +278,32 @@ $badgeClass = match ($status) {
                     class="font-mono text-mono-sm text-charcoal underline hover:text-accent transition-colors mt-1 block">
               View Receipt Fullscreen
             </button>
-          <?php else: ?>
-            <div class="font-mono text-mono-sm text-charcoal/70">No payment proof uploaded yet.</div>
+          </div>
+        </div>
+      <?php else: ?>
+        <!-- GATEWAY ORDER: NO PROOF THUMBNAIL -->
+        <div class="bg-light-surface border border-charcoal/30 p-3 space-y-1">
+          <div class="font-mono text-mono-sm uppercase text-charcoal/70">Payment Method</div>
+          <div class="font-headline font-bold text-label-md text-charcoal">
+            <?= esc($paymentLabel) ?>
+          </div>
+          <?php if ($txStatusRaw !== ''): ?>
+            <div class="font-mono text-mono-sm text-charcoal/80">
+              Status: <strong><?= esc($txStatusLabel) ?></strong>
+            </div>
+          <?php endif; ?>
+          <?php if (! empty($order['transaction_id'])): ?>
+            <div class="font-mono text-mono-sm text-charcoal/70 truncate">
+              Ref: <?= esc($order['transaction_id']) ?>
+            </div>
+          <?php endif; ?>
+          <?php if (! empty($order['paid_at'])): ?>
+            <div class="font-mono text-mono-sm text-charcoal/70">
+              Paid: <?= esc(date('d M Y, H:i', strtotime((string) $order['paid_at']))) ?> WIB
+            </div>
           <?php endif; ?>
         </div>
-      </div>
+      <?php endif; ?>
 
       <div class="bg-light-surface border border-charcoal/30 p-3">
         <div class="font-mono text-mono-sm uppercase text-charcoal/70">Shipping To</div>

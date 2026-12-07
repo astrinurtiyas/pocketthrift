@@ -40,7 +40,8 @@ class PaymentNotificationController extends BaseController
                     ? model(OrderModel::class)->select('id')->where('order_number', $orderNumber)->first()
                     : null;
 
-                $encoded = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+                $sanitized = PaymentService::sanitizePayloadForAudit($payload);
+                $encoded   = json_encode($sanitized, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
                 model(PaymentNotificationModel::class)->insert([
                     'order_id'           => $existingOrder ? (int) $existingOrder['id'] : null,

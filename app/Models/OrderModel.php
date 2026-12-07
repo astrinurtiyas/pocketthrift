@@ -196,13 +196,22 @@ class OrderModel extends Model
 
     /**
      * Fetch orders by status (or all when null) for admin fulfillment.
+     * Supports special filters:
+     * - 'awaiting_payment': unpaid orders with an active lock (paid_at IS NULL AND expires_at >= now)
+     * - 'needs_refund': orders flagged with needs_refund = 1
      */
     public function getByStatus(?string $status = null): array
     {
         $builder = $this->select('orders.*, users.name AS user_name, users.email AS user_email')
             ->join('users', 'users.id = orders.user_id', 'left');
 
-        if ($status !== null && $status !== '' && $status !== 'all') {
+        if ($status === 'needs_refund') {
+            $builder->where('orders.needs_refund', 1);
+        } elseif ($status === self::STATUS_AWAITING_PAYMENT) {
+            $builder->where('orders.status', self::STATUS_AWAITING_PAYMENT)
+                ->where('orders.paid_at IS NULL', null, false)
+                ->where('orders.expires_at >=', date('Y-m-d H:i:s'));
+        } elseif ($status !== null && $status !== '' && $status !== 'all') {
             $builder->where('orders.status', $status);
         }
 

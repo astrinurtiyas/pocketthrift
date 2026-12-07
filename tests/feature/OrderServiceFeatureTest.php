@@ -56,17 +56,18 @@ final class OrderServiceFeatureTest extends CIUnitTestCase
         ]);
         $this->assertFalse($prematureShip['ok']);
 
-        // Submit proof
-        $submitRes = $lockService->submitPayment($order['order_number'], $buyerId, [
+        // Record payment settlement timestamp (as PaymentService does inside transaction)
+        \Config\Database::connect()->table('orders')->where('id', $orderId)->update([
             'recipient_name'  => 'Lifecycle Buyer',
             'recipient_phone' => '081234567890',
             'address'         => 'Jl. Braga No. 10',
             'province'        => 'Jawa Barat',
             'city'            => 'Bandung',
             'postal_code'     => '40111',
-            'payment_method'  => 'bca',
-        ], 'proofs/lifecycle.jpg');
-        $this->assertTrue($submitRes['ok']);
+            'payment_method'  => 'qris',
+            'payment_type'    => 'qris',
+            'paid_at'         => date('Y-m-d H:i:s'),
+        ]);
 
         // Confirm -> order_created & item sold (and idempotent on second click)
         $confirmRes = $orderService->transition($orderId, OrderModel::STATUS_ORDER_CREATED);

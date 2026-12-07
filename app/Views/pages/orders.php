@@ -160,7 +160,10 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
         <!-- RIGHT: SELECTED ORDER DETAIL PANEL -->
         <div id="order-detail-panel" class="lg:col-span-7 sticky top-28 space-y-6">
           <?php if (! empty($selectedOrder)): ?>
-            <?= view('partials/order_detail', ['order' => $selectedOrder]) ?>
+            <?= view('partials/order_detail', [
+                'order'       => $selectedOrder,
+                'serverNowMs' => $serverNowMs ?? (int) round(microtime(true) * 1000),
+            ]) ?>
           <?php endif; ?>
         </div>
 
@@ -197,14 +200,101 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
+<?php if (! empty($midtransSnapJsUrl)): ?>
+<script src="<?= esc($midtransSnapJsUrl) ?>" data-client-key="<?= esc($midtransClientKey ?? '') ?>"></script>
+<?php endif; ?>
 <script>
   (function () {
     const detailPanel = document.getElementById('order-detail-panel');
     const receiptModal = document.getElementById('receipt-modal');
     const receiptBox = document.getElementById('receipt-preview-box');
     const receiptTitle = document.getElementById('receipt-modal-title');
+    let countdownTimers = [];
+
+    function clearCountdowns() {
+      countdownTimers.forEach(function (t) { clearInterval(t); });
+      countdownTimers = [];
+    }
+
+    async function pollResumedStatus(statusUrl, ordersUrl) {
+      const maxAttempts = 15;
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        try {
+          const res = await fetch(statusUrl, {
+            method: 'GET',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            credentials: 'same-origin'
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && (data.paid || data.expired || data.cancelled)) {
+              window.location.href = data.redirect_url || ordersUrl;
+              return;
+            }
+          }
+        } catch (e) {
+          // Ignore transient error and keep polling
+        }
+        if (attempt < maxAttempts - 1) {
+          await new Promise(function (resolve) { setTimeout(resolve, 2000); });
+        }
+      }
+      window.location.href = ordersUrl;
+    }
 
     function bindDetailHandlers(root) {
+      clearCountdowns();
+
+      (root || document).querySelectorAll('[data-order-countdown]').forEach(function (el) {
+        const expiresMs = Number(el.getAttribute('data-expires-ms'));
+        const serverNowMs = Number(el.getAttribute('data-server-now-ms'));
+        const offsetMs = serverNowMs - Date.now();
+        function tick() {
+          const rem = Math.max(0, Math.floor((expiresMs - (Date.now() + offsetMs)) / 1000));
+          const m = Math.floor(rem / 60);
+          const s = rem % 60;
+          el.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+          if (rem <= 0) {
+            clearCountdowns();
+            window.location.reload();
+          }
+        }
+        tick();
+        countdownTimers.push(setInterval(tick, 1000));
+      });
+
+      (root || document).querySelectorAll('[data-resume-snap]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const snapToken = btn.getAttribute('data-resume-snap') || '';
+          const statusUrl = btn.getAttribute('data-status-url') || '';
+          const ordersUrl = btn.getAttribute('data-orders-url') || window.location.href;
+          if (!snapToken) return;
+
+          if (typeof window.snap === 'undefined' || typeof window.snap.pay !== 'function') {
+            window.showPocketToast && window.showPocketToast('Midtrans Snap gagal dimuat. Coba refresh halaman.');
+            return;
+          }
+
+          window.snap.pay(snapToken, {
+            onSuccess: function () {
+              window.showPocketToast && window.showPocketToast('Memverifikasi pembayaran...');
+              pollResumedStatus(statusUrl, ordersUrl);
+            },
+            onPending: function () {
+              window.showPocketToast && window.showPocketToast('Pembayaran sedang diproses...');
+              pollResumedStatus(statusUrl, ordersUrl);
+            },
+            onError: function (result) {
+              const msg = (result && result.status_message) ? result.status_message : 'Pembayaran gagal diproses.';
+              window.showPocketToast && window.showPocketToast(msg);
+            },
+            onClose: function () {
+              window.showPocketToast && window.showPocketToast('Pembayaran belum selesai, selesaikan sebelum timer habis');
+            }
+          });
+        });
+      });
+
       (root || document).querySelectorAll('[data-copy-text]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           const text = btn.getAttribute('data-copy-text') || '';

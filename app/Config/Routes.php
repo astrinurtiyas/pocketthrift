@@ -45,8 +45,6 @@ $routes->group('admin', ['filter' => 'admin', 'namespace' => 'App\Controllers\Ad
     $routes->post('products/(:num)/delete', 'ProductController::delete/$1');
 
     $routes->get('orders', 'OrderController::index');
-    $routes->post('orders/(:num)/confirm', 'OrderController::confirm/$1');
-    $routes->post('orders/(:num)/reject', 'OrderController::reject/$1');
     $routes->post('orders/(:num)/ship', 'OrderController::ship/$1');
     $routes->post('orders/(:num)/complete', 'OrderController::complete/$1');
 

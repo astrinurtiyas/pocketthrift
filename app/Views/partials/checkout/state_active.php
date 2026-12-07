@@ -231,7 +231,7 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
 
           <?php if (empty($midtransConfigured)): ?>
             <div class="mt-4 bg-light-surface border-2 border-charcoal p-3 font-mono text-mono-sm text-charcoal">
-              <strong>Gateway setup required:</strong> Configure <code>MIDTRANS_SERVER_KEY</code> and <code>MIDTRANS_CLIENT_KEY</code> in <code>.env</code> to launch the Midtrans Snap popup.
+              <strong>Gateway setup required:</strong> Configure your Midtrans sandbox or production credentials in <code>.env</code> to launch the Midtrans Snap popup.
             </div>
           <?php endif; ?>
         </section>

@@ -181,11 +181,14 @@ final class Phase3ServicesTest extends CIUnitTestCase
             'subtotal'           => 340000,
             'shipping_fee'       => 18000,
             'total'              => 358000,
-            'payment_method'     => 'qris',
-            'payment_proof_path' => 'proofs/sample.jpg',
-            'paid_at'            => '2026-12-07 10:00:00',
-            'created_at'         => '2026-12-07 09:55:00',
-            'expires_at'         => '2026-12-07 10:10:00',
+            'payment_type'       => 'bank_transfer',
+            'payment_method'     => 'bank_transfer',
+            'transaction_status' => 'pending',
+            'snap_token'         => 'snap-token-resume-1',
+            'payment_proof_path' => null,
+            'paid_at'            => null,
+            'created_at'         => date('Y-m-d H:i:s', time() - 120),
+            'expires_at'         => date('Y-m-d H:i:s', time() + 600),
             'courier'            => 'J&T Express',
             'tracking_number'    => null,
             'items'              => [[
@@ -198,7 +201,12 @@ final class Phase3ServicesTest extends CIUnitTestCase
         ];
 
         $detailHtml = view('partials/order_detail', ['order' => $order]);
-        $this->assertStringContainsString('Bukti diterima, menunggu verifikasi', $detailHtml);
+        $this->assertStringContainsString('Pembayaran sedang diproses', $detailHtml);
+        $this->assertStringNotContainsString('Bukti diterima, menunggu verifikasi', $detailHtml);
+        $this->assertStringContainsString('Lanjutkan Pembayaran', $detailHtml);
+        $this->assertStringContainsString('data-resume-snap="snap-token-resume-1"', $detailHtml);
+        $this->assertStringContainsString('Virtual Account / Bank Transfer', $detailHtml);
+        $this->assertStringNotContainsString('Payment proof thumbnail', $detailHtml);
         $this->assertStringContainsString('Menunggu Pembayaran', OrderModel::statusLabel($order['status']));
         $this->assertStringContainsString('PKT-ORD-2026-0002', $detailHtml);
     }

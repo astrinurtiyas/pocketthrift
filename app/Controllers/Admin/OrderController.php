@@ -11,7 +11,7 @@ class OrderController extends BaseAdminController
 {
     public function index(): string
     {
-        (new StockLockService())->releaseExpired();
+        (new StockLockService(null, service('midtrans')))->releaseExpired();
 
         $statusFilter = trim((string) ($this->request->getGet('status') ?? 'all'));
         $allowed      = [
@@ -22,6 +22,7 @@ class OrderController extends BaseAdminController
             OrderModel::STATUS_COMPLETED,
             OrderModel::STATUS_CANCELLED,
             OrderModel::STATUS_EXPIRED,
+            'needs_refund',
         ];
         if (! in_array($statusFilter, $allowed, true)) {
             $statusFilter = 'all';
@@ -37,23 +38,6 @@ class OrderController extends BaseAdminController
             'statusFilter'   => $statusFilter,
             'couriers'       => OrderService::COURIERS,
         ]);
-    }
-
-    public function confirm(int $id): RedirectResponse
-    {
-        $res = (new OrderService())->transition($id, OrderModel::STATUS_ORDER_CREATED);
-
-        return redirect()->to('/admin/orders')->with($res['ok'] ? 'success' : 'error', $res['message']);
-    }
-
-    public function reject(int $id): RedirectResponse
-    {
-        $reason = trim((string) ($this->request->getPost('cancel_reason') ?? ''));
-        $res    = (new OrderService())->transition($id, OrderModel::STATUS_CANCELLED, [
-            'cancel_reason' => $reason,
-        ]);
-
-        return redirect()->to('/admin/orders')->with($res['ok'] ? 'success' : 'error', $res['message']);
     }
 
     public function ship(int $id): RedirectResponse

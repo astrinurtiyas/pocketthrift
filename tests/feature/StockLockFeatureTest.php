@@ -80,17 +80,18 @@ final class StockLockFeatureTest extends CIUnitTestCase
         $this->assertTrue($resUnpaid['ok']);
         $this->assertTrue($resPaid['ok']);
 
-        // Submit payment proof for user2's order before expiry
-        $submitRes = $lockService->submitPayment($resPaid['order_number'], $user2Id, [
-            'recipient_name'  => 'Paid Buyer',
-            'recipient_phone' => '081234567890',
-            'address'         => 'Jl. Sudirman No. 1',
-            'province'        => 'DKI Jakarta',
-            'city'            => 'Jakarta Selatan',
-            'postal_code'     => '12190',
-            'payment_method'  => 'qris',
-        ], 'proofs/fake.jpg');
-        $this->assertTrue($submitRes['ok']);
+        // Mark user2's order as already paid (e.g., legacy paid order awaiting processing) before expiry
+        $db->table('orders')->where('order_number', $resPaid['order_number'])->update([
+            'recipient_name'     => 'Paid Buyer',
+            'recipient_phone'    => '081234567890',
+            'address'            => 'Jl. Sudirman No. 1',
+            'province'           => 'DKI Jakarta',
+            'city'               => 'Jakarta Selatan',
+            'postal_code'        => '12190',
+            'payment_method'     => 'qris',
+            'payment_proof_path' => 'proofs/fake.jpg',
+            'paid_at'            => date('Y-m-d H:i:s'),
+        ]);
 
         // Force both orders' expires_at into the past
         $past = date('Y-m-d H:i:s', strtotime('-20 minutes'));

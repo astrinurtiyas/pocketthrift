@@ -81,15 +81,16 @@ final class Phase4AdminTest extends CIUnitTestCase
     public function testAdminViewsRenderCleanlyWithRealStructures(): void
     {
         $stats = [
-            'totalProducts'        => 16,
-            'availableItems'       => 12,
-            'bookedItems'          => 1,
-            'soldItems'            => 3,
-            'awaitingVerifyOrders' => 1,
-            'needShippingOrders'   => 2,
-            'completedOrders'      => 5,
-            'actionOrdersTotal'    => 3,
-            'totalCategories'      => 4,
+            'totalProducts'         => 16,
+            'availableItems'        => 12,
+            'bookedItems'           => 1,
+            'soldItems'             => 3,
+            'awaitingPaymentOrders' => 1,
+            'needShippingOrders'    => 2,
+            'completedOrders'       => 5,
+            'needsRefundOrders'     => 0,
+            'actionOrdersTotal'     => 2,
+            'totalCategories'       => 4,
         ];
 
         $overviewHtml = view('admin/overview', [
@@ -97,9 +98,12 @@ final class Phase4AdminTest extends CIUnitTestCase
             'activeAdminNav'      => 'overview',
             'stats'               => $stats,
             'ordersNeedingAction' => [],
+            'needsRefundOrders'   => [],
         ]);
         $this->assertStringContainsString('Available Items', $overviewHtml);
+        $this->assertStringContainsString('Awaiting Payment', $overviewHtml);
         $this->assertStringContainsString('Need Shipping', $overviewHtml);
+        $this->assertStringNotContainsString('Awaiting Verify', $overviewHtml);
         $this->assertStringContainsString('Latest Orders Needing Action', $overviewHtml);
 
         $productsHtml = view('admin/products', [
@@ -154,7 +158,9 @@ final class Phase4AdminTest extends CIUnitTestCase
             'couriers'       => OrderService::COURIERS,
         ]);
         $this->assertStringContainsString('Orders Fulfillment', $ordersHtml);
-        $this->assertStringContainsString('Confirm Verification Valid', $ordersHtml);
+        $this->assertStringContainsString('Payment Details', $ordersHtml);
+        $this->assertStringNotContainsString('Confirm Verification Valid', $ordersHtml);
+        $this->assertStringNotContainsString('Reject &amp; Release Items', $ordersHtml);
 
         $catsHtml = view('admin/categories', [
             'title'          => 'Admin Categories',
