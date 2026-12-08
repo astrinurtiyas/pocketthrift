@@ -2,7 +2,7 @@
    PocketThrift Design System — Bootstrap 5.3 Override & Component Layer
    Palette: #141414 (Charcoal) | #F4F4F6 (Surface) | #8E8E93 (Gray)
             #FFFFFF (White)    | #89CFF0 (Accent)
-   Fonts:   Syne (Display) | Sora (Body/UI) | Space Mono (Codes/Prices)
+   Fonts:   Anton (Display) | Sora (Body/UI) | Space Mono (Codes/Prices)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -13,6 +13,7 @@
   --pt-charcoal: #141414;
   --pt-surface: #F4F4F6;
   --pt-gray: #8E8E93;
+  --pt-gray-text: #59595E; /* WCAG AA (>= 6.3:1 on #F4F4F6 & #FFFFFF) */
   --pt-white: #FFFFFF;
   --pt-accent: #89CFF0;
   --pt-on-secondary: #282828;
@@ -41,7 +42,8 @@
    2. Fonts & Stitch Typography Scale
    -------------------------------------------------------------------------- */
 .font-display {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Anton', sans-serif;
+  letter-spacing: 0.02em;
 }
 
 .font-mono-pt {
@@ -49,23 +51,23 @@
 }
 
 .text-display-lg {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Anton', sans-serif;
   font-size: 48px;
   line-height: 52px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
 }
 
 .text-display-md {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Anton', sans-serif;
   font-size: 36px;
   line-height: 42px;
-  font-weight: 700;
-  letter-spacing: -0.25px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
 }
 
 .text-headline-lg {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Sora', sans-serif;
   font-size: 28px;
   line-height: 34px;
   font-weight: 700;
@@ -73,7 +75,7 @@
 }
 
 .text-headline-md {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Sora', sans-serif;
   font-size: 22px;
   line-height: 28px;
   font-weight: 600;
@@ -81,7 +83,7 @@
 }
 
 .text-headline-sm {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Sora', sans-serif;
   font-size: 18px;
   line-height: 24px;
   font-weight: 600;
@@ -180,7 +182,7 @@
 }
 
 .text-gray-pt {
-  color: var(--pt-gray);
+  color: var(--pt-gray-text);
 }
 
 .text-accent {
@@ -555,32 +557,6 @@
     padding-top: 96px;
     padding-bottom: 96px;
   }
-}
-
-/* Toast notification banner */
-.pt-toast {
-  position: fixed;
-  right: 1.5rem;
-  bottom: 1.5rem;
-  z-index: 1080;
-  background-color: var(--pt-charcoal);
-  color: var(--pt-accent);
-  border: 2px solid var(--pt-accent);
-  padding: 0.5rem 1rem;
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  line-height: 14px;
-  font-weight: 700;
-  text-transform: uppercase;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateY(5rem);
-  transition: opacity 250ms var(--pt-ease-out), transform 250ms var(--pt-ease-out);
-}
-
-.pt-toast.is-visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 /* Admin shell sidebar layout helpers (offcanvas below lg, fixed sidebar lg+) */

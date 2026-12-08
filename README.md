@@ -3,7 +3,8 @@
 PocketThrift is a server-rendered **CodeIgniter 4 (MVC)** curated thrift fashion e-commerce application built around strict **1-of-1 stock scarcity ("First Pay First Get / Siapa Cepat Dia Dapat")** with automated **Midtrans Snap** payment processing.
 
 - **Backend:** PHP 8.1+ (verified on PHP 8.5.8), CodeIgniter 4.7, MySQL 8 (`InnoDB`, `utf8mb4_unicode_ci`)
-- **Frontend:** Server-rendered CI4 views, Tailwind CSS CDN with shared Acubi Streetech config (`#141414`, `#F4F4F6`, `#8E8E93`, `#FFFFFF`, `#89CFF0`), Google Fonts (`Syne`, `Sora`, `Space Mono`), Material Symbols Outlined, and Vanilla JS (Fetch API)
+- **Frontend:** Server-rendered CI4 views, **Bootstrap 5.3.3** via jsDelivr (CSS + `bootstrap.bundle.min.js` with Subresource Integrity, no npm/Sass build step), custom design-system stylesheet (`public/assets/css/pocketthrift.css`), Google Fonts (`Anton`, `Sora`, `Space Mono`), Material Symbols Outlined, and Vanilla JS (Fetch API)
+  - To customize the monochrome + accent theme tokens (`--pt-charcoal`, `--pt-surface`, `--pt-gray`, `--pt-gray-text`, `--pt-white`, `--pt-accent`) or Bootstrap overrides (`--bs-*`), edit the `:root` block at the top of `public/assets/css/pocketthrift.css`.
 - **Auth:** Google OAuth 2.0 via `google/apiclient`
 - **Payments:** Midtrans Snap (`midtrans/midtrans-php`) with SHA-512 webhook verification, server-side Status API polling, 15-minute atomic stock lock alignment, and `payment_notifications` audit logging
 
