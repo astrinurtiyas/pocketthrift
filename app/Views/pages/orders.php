@@ -8,43 +8,43 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
 <?= $this->section('content') ?>
 
 <!-- BREADCRUMB -->
-<div class="border-b border-charcoal/20 bg-pure-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
-    <nav class="flex items-center gap-2 text-label-sm font-mono uppercase text-charcoal/80" aria-label="Breadcrumb">
-      <a href="<?= site_url('/') ?>" class="hover:text-charcoal transition-colors">Beranda</a>
-      <span class="text-charcoal font-bold">/</span>
-      <span class="text-charcoal font-bold">Riwayat &amp; Lacak Pesanan</span>
+<div class="border-bottom border-charcoal-soft bg-white">
+  <div class="container-xl px-3 px-sm-4 py-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <nav class="d-flex align-items-center gap-2 text-mono-sm text-uppercase text-gray-pt" aria-label="Breadcrumb">
+      <a href="<?= site_url('/') ?>" class="text-decoration-none text-gray-pt pt-underline">Beranda</a>
+      <span class="text-charcoal fw-bold">/</span>
+      <span class="text-charcoal fw-bold">Riwayat &amp; Lacak Pesanan</span>
     </nav>
-    <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Riwayat Pembeli 1-of-1</span>
+    <span class="text-mono-sm text-gray-pt text-uppercase">Riwayat Pembeli 1-of-1</span>
   </div>
 </div>
 
-<div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+<div class="container-xl px-3 px-sm-4 py-4 py-lg-5">
 
   <?php if ($counts['all'] === 0): ?>
     <!-- EMPTY STATE -->
-    <div class="bg-pure-white border-2 border-charcoal p-12 md:p-16 text-center max-w-2xl mx-auto">
-      <div class="w-16 h-16 bg-light-surface text-charcoal mx-auto flex items-center justify-center border-2 border-charcoal mb-4">
+    <div class="bg-white border border-2 border-charcoal p-4 p-md-5 text-center mx-auto" style="max-width: 640px;">
+      <div class="bg-surface text-charcoal mx-auto d-flex align-items-center justify-content-center border border-2 border-charcoal mb-3" style="width: 64px; height: 64px;">
         <span class="material-symbols-outlined text-headline-lg">receipt_long</span>
       </div>
 
-      <div class="inline-block bg-charcoal text-pure-white font-mono text-mono-sm px-2.5 py-0.5 uppercase tracking-wider mb-2">
+      <div class="d-inline-block bg-charcoal text-white text-mono-sm px-2 py-1 text-uppercase mb-2">
         Belum Ada Pesanan
       </div>
 
-      <h1 class="font-headline font-extrabold text-headline-md uppercase text-charcoal">
+      <h1 class="text-headline-md text-uppercase text-charcoal mb-2">
         Belum Ada Pesanan Dibuat
       </h1>
 
-      <p class="font-body text-body-md text-charcoal/80 mt-2 max-w-md mx-auto">
+      <p class="text-body-md text-gray-pt mx-auto mb-4" style="max-width: 440px;">
         Kamu belum memiliki riwayat pesanan aktif maupun selesai di PocketThrift. Koleksi preloved 1-of-1 terbaru kami selalu diperbarui — yuk temukan outfit unikmu sekarang!
       </p>
 
-      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a href="<?= site_url('catalog') ?>" class="w-full sm:w-auto bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-md uppercase px-8 py-3.5 border-2 border-charcoal transition-all text-center">
+      <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center gap-3">
+        <a href="<?= site_url('catalog') ?>" class="btn btn-pt btn-pt-primary px-4 py-3 text-label-md text-decoration-none">
           Jelajahi Koleksi Katalog
         </a>
-        <a href="<?= site_url('/') ?>" class="w-full sm:w-auto bg-pure-white text-charcoal hover:bg-light-surface font-headline font-bold text-label-md uppercase px-6 py-3.5 border border-charcoal transition-all text-center">
+        <a href="<?= site_url('/') ?>" class="btn btn-pt btn-pt-outline px-4 py-3 text-label-md text-decoration-none">
           Kembali ke Beranda
         </a>
       </div>
@@ -52,23 +52,23 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
 
   <?php else: ?>
     <!-- POPULATED ORDERS VIEW -->
-    <div class="space-y-8">
+    <div class="d-flex flex-column gap-4">
 
-      <div class="border-b-2 border-charcoal pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="border-bottom border-2 border-charcoal pb-3 d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3">
         <div>
-          <div class="inline-block bg-charcoal text-accent font-mono text-mono-sm px-2 py-0.5 uppercase tracking-wider mb-2">
+          <div class="d-inline-block bg-charcoal text-accent text-mono-sm px-2 py-1 text-uppercase mb-2">
             Dasbor Pembeli
           </div>
-          <h1 class="font-headline font-extrabold text-headline-md md:text-headline-lg uppercase text-charcoal">
+          <h1 class="text-headline-lg text-uppercase text-charcoal mb-1">
             Pesanan Saya
           </h1>
-          <p class="font-body text-body-sm text-charcoal/80 mt-1">
+          <p class="text-body-sm text-gray-pt mb-0">
             Pantau status pembayaran, nomor resi pengiriman, dan riwayat koleksi 1-of-1 milikmu.
           </p>
         </div>
 
-        <!-- STATUS FILTER TABS -->
-        <div class="flex flex-wrap gap-1 bg-light-surface p-1 border border-charcoal/30">
+        <!-- STATUS FILTER TABS (Bootstrap nav-pills) -->
+        <ul class="nav nav-pills gap-1 bg-surface p-1 border border-charcoal-soft">
           <?php
           $tabs = [
               'all'                               => 'Semua (' . $counts['all'] . ')',
@@ -80,77 +80,82 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
           foreach ($tabs as $tabKey => $tabLabel):
               $isTabActive = ($statusFilter === $tabKey);
           ?>
-            <a href="<?= site_url('orders' . ($tabKey === 'all' ? '' : '?status=' . urlencode($tabKey))) ?>"
-               class="font-mono text-mono-sm px-3 py-1.5 uppercase font-bold border transition-colors <?= $isTabActive ? 'bg-charcoal text-pure-white border-charcoal' : 'bg-pure-white text-charcoal border-transparent hover:border-charcoal' ?>">
-              <?= esc($tabLabel) ?>
-            </a>
+            <li class="nav-item">
+              <a href="<?= site_url('orders' . ($tabKey === 'all' ? '' : '?status=' . urlencode($tabKey))) ?>"
+                 class="nav-link rounded-0 font-mono-pt text-mono-sm px-3 py-1 text-uppercase fw-bold border <?= $isTabActive ? 'bg-charcoal text-white border-charcoal' : 'bg-white text-charcoal border-transparent' ?>">
+                <?= esc($tabLabel) ?>
+              </a>
+            </li>
           <?php endforeach; ?>
-        </div>
+        </ul>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="row g-4 align-items-start">
 
         <!-- LEFT: ORDER CARDS LIST -->
-        <div class="lg:col-span-5 space-y-4">
-          <div class="flex items-center justify-between pb-2 border-b border-charcoal/20">
-            <span class="font-headline font-bold text-label-md uppercase text-charcoal">Pilih Pesanan</span>
-            <span class="font-mono text-mono-sm text-charcoal/70"><?= esc((string) count($orders)) ?> Pesanan</span>
+        <div class="col-12 col-lg-5 d-flex flex-column gap-3">
+          <div class="d-flex align-items-center justify-content-between pb-2 border-bottom border-charcoal-soft">
+            <span class="text-label-md fw-bold text-uppercase text-charcoal">Pilih Pesanan</span>
+            <span class="text-mono-sm text-gray-pt"><?= esc((string) count($orders)) ?> Pesanan</span>
           </div>
 
           <?php if (empty($orders)): ?>
-            <div class="bg-pure-white border border-charcoal/20 p-6 font-mono text-mono-sm text-charcoal/70">
+            <div class="bg-white border border-charcoal-soft p-4 text-mono-sm text-gray-pt">
               Belum ada pesanan pada status ini.
             </div>
           <?php endif; ?>
 
           <?php foreach ($orders as $ord): ?>
             <?php
-            $isSelected  = ($ord['order_number'] === $selectedNumber);
-            $ordItems    = $ord['items'] ?? [];
-            $firstTitle  = $ordItems[0]['item_name'] ?? 'Item Pesanan';
-            $extraCount  = max(0, count($ordItems) - 1);
-            $badgeStyle  = match ($ord['status']) {
+            $isSelected = ($ord['order_number'] === $selectedNumber);
+            $ordItems   = $ord['items'] ?? [];
+            $firstTitle = $ordItems[0]['item_name'] ?? 'Item Pesanan';
+            $extraCount = max(0, count($ordItems) - 1);
+            $badgeStyle = match ($ord['status']) {
                 OrderModel::STATUS_SHIPPED       => 'bg-charcoal text-accent border-charcoal',
-                OrderModel::STATUS_COMPLETED     => 'bg-charcoal text-pure-white border-charcoal',
+                OrderModel::STATUS_COMPLETED     => 'bg-charcoal text-white border-charcoal',
                 OrderModel::STATUS_ORDER_CREATED => 'bg-accent text-charcoal border-charcoal',
-                default                          => 'bg-light-surface text-charcoal border-charcoal/40',
+                OrderModel::STATUS_CANCELLED,
+                OrderModel::STATUS_EXPIRED       => 'bg-surface text-gray-pt border-charcoal-soft',
+                default                          => 'bg-surface text-charcoal border-charcoal-soft',
             };
             ?>
-            <a href="<?= site_url('orders?order=' . urlencode($ord['order_number']) . ($statusFilter !== 'all' ? '&status=' . urlencode($statusFilter) : '')) ?>"
+            <a id="order-card-<?= esc($ord['order_number']) ?>"
+               href="<?= site_url('orders?order=' . urlencode($ord['order_number']) . ($statusFilter !== 'all' ? '&status=' . urlencode($statusFilter) : '')) ?>"
                data-order-select="<?= esc($ord['order_number']) ?>"
-               class="order-list-card block bg-pure-white p-5 transition-all <?= $isSelected ? 'border-2 border-charcoal shadow-sm' : 'border border-charcoal/30 hover:border-charcoal' ?>">
-              <div class="flex items-start justify-between gap-2">
+               class="order-list-card pt-card d-block p-3 text-decoration-none <?= $isSelected ? 'border border-2 border-charcoal' : 'border border-charcoal-soft' ?>">
+              <div class="d-flex align-items-start justify-content-between gap-2">
                 <div>
-                  <span class="font-mono font-bold text-mono-sm text-charcoal">#<?= esc($ord['order_number']) ?></span>
-                  <div class="font-mono text-mono-sm text-charcoal/70"><?= esc(date('d M Y · H:i', strtotime((string) $ord['created_at']))) ?> WIB</div>
+                  <span class="font-mono-pt fw-bold text-mono-sm text-charcoal">#<?= esc($ord['order_number']) ?></span>
+                  <div class="text-mono-sm text-gray-pt"><?= esc(date('d M Y · H:i', strtotime((string) $ord['created_at']))) ?> WIB</div>
                 </div>
-                <span class="<?= $badgeStyle ?> font-headline text-label-sm font-extrabold uppercase px-2.5 py-0.5 tracking-wider border">
+                <span class="badge rounded-0 border px-2 py-1 text-label-sm fw-bold text-uppercase <?= $badgeStyle ?>">
                   <?= esc(OrderModel::statusLabel($ord['status'])) ?>
                 </span>
               </div>
 
-              <div class="mt-4 flex items-center gap-3">
+              <div class="mt-3 d-flex align-items-center gap-2">
                 <?php foreach (array_slice($ordItems, 0, 2) as $thumbItem): ?>
-                  <div class="w-12 h-14 bg-light-surface border border-charcoal/20 flex-shrink-0 overflow-hidden">
-                    <img src="<?= esc(item_image_url($thumbItem['image_front'] ?? null)) ?>" alt="<?= esc($thumbItem['item_name']) ?>" class="w-full h-full object-cover">
+                  <div class="bg-surface border border-charcoal-soft flex-shrink-0 overflow-hidden" style="width: 48px; height: 56px;">
+                    <img src="<?= esc(item_image_url($thumbItem['image_front'] ?? null)) ?>" alt="<?= esc($thumbItem['item_name']) ?>" class="w-100 h-100 object-fit-cover">
                   </div>
                 <?php endforeach; ?>
-                <div class="text-body-sm text-charcoal/80 min-w-0">
-                  <div class="font-headline font-bold text-label-md uppercase text-charcoal truncate">
+                <div class="overflow-hidden">
+                  <div class="text-label-md fw-bold text-uppercase text-charcoal text-truncate">
                     <?= esc($firstTitle) ?><?= $extraCount > 0 ? ' +' . $extraCount : '' ?>
                   </div>
-                  <div class="font-mono text-mono-sm text-charcoal/70"><?= esc((string) count($ordItems)) ?> Item · 1-of-1</div>
+                  <div class="text-mono-sm text-gray-pt"><?= esc((string) count($ordItems)) ?> Item · 1-of-1</div>
                 </div>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between">
+              <div class="mt-3 pt-2 border-top border-charcoal-soft d-flex align-items-center justify-content-between">
                 <div>
-                  <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Total Pembayaran</span>
-                  <div class="font-mono font-bold text-body-lg text-charcoal"><?= esc(rupiah((int) $ord['total'])) ?></div>
+                  <span class="text-mono-sm text-gray-pt text-uppercase d-block">Total Pembayaran</span>
+                  <span class="font-mono-pt fw-bold text-body-lg text-charcoal"><?= esc(rupiah((int) $ord['total'])) ?></span>
                 </div>
-                <div class="flex items-center gap-1 font-headline text-label-sm uppercase font-bold text-charcoal">
+                <div class="d-inline-flex align-items-center gap-1 text-label-sm text-uppercase fw-bold text-charcoal">
                   <span>Lihat Detail</span>
-                  <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
+                  <span class="material-symbols-outlined text-body-md">arrow_forward</span>
                 </div>
               </div>
             </a>
@@ -158,13 +163,15 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
         </div>
 
         <!-- RIGHT: SELECTED ORDER DETAIL PANEL -->
-        <div id="order-detail-panel" class="lg:col-span-7 sticky top-28 space-y-6">
-          <?php if (! empty($selectedOrder)): ?>
-            <?= view('partials/order_detail', [
-                'order'       => $selectedOrder,
-                'serverNowMs' => $serverNowMs ?? (int) round(microtime(true) * 1000),
-            ]) ?>
-          <?php endif; ?>
+        <div class="col-12 col-lg-7">
+          <div id="order-detail-panel" class="position-sticky" style="top: 120px;">
+            <?php if (! empty($selectedOrder)): ?>
+              <?= view('partials/order_detail', [
+                  'order'       => $selectedOrder,
+                  'serverNowMs' => $serverNowMs ?? (int) round(microtime(true) * 1000),
+              ]) ?>
+            <?php endif; ?>
+          </div>
         </div>
 
       </div>
@@ -174,25 +181,27 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
 
 </div>
 
-<!-- RECEIPT FULLSCREEN MODAL -->
-<div id="receipt-modal" role="dialog" aria-modal="true" aria-label="Pratinjau bukti pembayaran" class="fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-  <div class="bg-pure-white border-2 border-charcoal max-w-lg w-full p-6 text-center shadow-2xl relative">
-    <button type="button" id="btn-close-receipt" class="absolute top-4 right-4 text-charcoal hover:text-accent font-mono text-mono-sm p-1" aria-label="Tutup modal bukti">
-      <span class="material-symbols-outlined text-headline-sm">close</span>
-    </button>
-
-    <div class="font-mono text-mono-sm text-charcoal/70 uppercase">Arsip Bukti Pembayaran</div>
-    <h3 id="receipt-modal-title" class="font-headline font-extrabold text-headline-sm uppercase text-charcoal mt-1">
-      Bukti Transfer
-    </h3>
-
-    <div id="receipt-preview-box" class="mt-4 bg-light-surface border border-charcoal/20 p-3 flex items-center justify-center min-h-[240px]">
-    </div>
-
-    <div class="mt-5">
-      <button type="button" id="btn-close-receipt-footer" class="w-full bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-md uppercase py-3 border-2 border-charcoal transition-colors">
-        Tutup Pratinjau
+<!-- RECEIPT MODAL (BOOTSTRAP MODAL) -->
+<div class="modal fade" id="receipt-modal" tabindex="-1" aria-labelledby="receipt-modal-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-0 border border-2 border-charcoal bg-white p-4 text-center position-relative">
+      <button type="button" id="btn-close-receipt" data-bs-dismiss="modal" class="btn btn-pt btn-pt-icon bg-surface position-absolute top-0 end-0 m-3" aria-label="Tutup modal bukti">
+        <span class="material-symbols-outlined text-body-lg">close</span>
       </button>
+
+      <div class="text-mono-sm text-gray-pt text-uppercase">Arsip Bukti Pembayaran</div>
+      <h3 id="receipt-modal-title" class="text-headline-sm text-uppercase text-charcoal mt-1">
+        Bukti Transfer
+      </h3>
+
+      <div id="receipt-preview-box" class="mt-3 bg-surface border border-charcoal-soft p-3 d-flex align-items-center justify-content-center" style="min-height: 240px;">
+      </div>
+
+      <div class="mt-4">
+        <button type="button" id="btn-close-receipt-footer" data-bs-dismiss="modal" class="btn btn-pt btn-pt-primary w-100 py-2 text-label-md">
+          Tutup Pratinjau
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -323,17 +332,20 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
             link.href = url;
             link.target = '_blank';
             link.rel = 'noopener noreferrer';
-            link.className = 'bg-charcoal text-pure-white px-5 py-3 font-mono text-mono-sm uppercase underline';
+            link.className = 'btn btn-pt btn-pt-primary text-mono-sm text-decoration-none';
             link.textContent = 'Buka Bukti PDF di Tab Baru';
             receiptBox.appendChild(link);
           } else {
             const img = document.createElement('img');
             img.src = url;
             img.alt = 'Payment receipt for ' + ord;
-            img.className = 'max-h-[60vh] w-auto object-contain mx-auto';
+            img.className = 'img-fluid mx-auto object-fit-contain';
+            img.style.maxHeight = '60vh';
             receiptBox.appendChild(img);
           }
-          receiptModal.classList.remove('hidden');
+          if (window.bootstrap && window.bootstrap.Modal) {
+            window.bootstrap.Modal.getOrCreateInstance(receiptModal).show();
+          }
         });
       });
     }
@@ -344,11 +356,11 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
         e.preventDefault();
         const orderNumber = card.getAttribute('data-order-select');
         document.querySelectorAll('[data-order-select]').forEach(function (c) {
-          c.classList.remove('border-2', 'border-charcoal', 'shadow-sm');
-          c.classList.add('border', 'border-charcoal/30');
+          c.classList.remove('border-2', 'border-charcoal');
+          c.classList.add('border', 'border-charcoal-soft');
         });
-        card.classList.remove('border', 'border-charcoal/30');
-        card.classList.add('border-2', 'border-charcoal', 'shadow-sm');
+        card.classList.remove('border-charcoal-soft');
+        card.classList.add('border-2', 'border-charcoal');
 
         try {
           const res = await fetch(<?= json_encode(site_url('orders')) ?> + '/' + encodeURIComponent(orderNumber), {
@@ -362,15 +374,6 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
           window.location.href = card.getAttribute('href');
         }
       });
-    });
-
-    ['btn-close-receipt', 'btn-close-receipt-footer'].forEach(function (id) {
-      const btn = document.getElementById(id);
-      if (btn && receiptModal) {
-        btn.addEventListener('click', function () {
-          receiptModal.classList.add('hidden');
-        });
-      }
     });
 
     bindDetailHandlers(document);

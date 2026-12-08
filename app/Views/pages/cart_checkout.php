@@ -3,20 +3,20 @@
 <?= $this->section('content') ?>
 
 <!-- BREADCRUMB -->
-<div class="border-b border-charcoal/20 bg-pure-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
-    <nav class="flex items-center gap-2 text-label-sm font-mono uppercase text-charcoal/80" aria-label="Breadcrumb">
-      <a href="<?= site_url('/') ?>" class="hover:text-charcoal transition-colors">Beranda</a>
-      <span class="text-charcoal font-bold">/</span>
-      <a href="<?= site_url('catalog') ?>" class="hover:text-charcoal transition-colors">Katalog</a>
-      <span class="text-charcoal font-bold">/</span>
-      <span class="text-charcoal font-bold">Tas &amp; Checkout</span>
+<div class="border-bottom border-charcoal-soft bg-white">
+  <div class="container-xl px-3 px-sm-4 py-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <nav class="d-flex align-items-center gap-2 text-mono-sm text-uppercase text-gray-pt" aria-label="Breadcrumb">
+      <a href="<?= site_url('/') ?>" class="text-decoration-none text-gray-pt pt-underline">Beranda</a>
+      <span class="text-charcoal fw-bold">/</span>
+      <a href="<?= site_url('catalog') ?>" class="text-decoration-none text-gray-pt pt-underline">Katalog</a>
+      <span class="text-charcoal fw-bold">/</span>
+      <span class="text-charcoal fw-bold">Tas &amp; Checkout</span>
     </nav>
-    <span class="font-mono text-mono-sm text-charcoal/70 uppercase">1 Item = 1 Stok · Siapa Cepat Dia Dapat</span>
+    <span class="text-mono-sm text-gray-pt text-uppercase">1 Item = 1 Stok · Siapa Cepat Dia Dapat</span>
   </div>
 </div>
 
-<div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+<div class="container-xl px-3 px-sm-4 py-4 py-lg-5">
   <?php if ($viewState === 'empty'): ?>
     <?= $this->include('partials/checkout/state_empty') ?>
   <?php elseif ($viewState === 'bag'): ?>
@@ -38,6 +38,8 @@
   (function () {
     const payForm = document.getElementById('checkout-pay-form');
     const payBtn = document.getElementById('btn-pay-now');
+    const payBtnIcon = document.getElementById('btn-pay-now-icon');
+    const payBtnSpinner = document.getElementById('btn-pay-now-spinner');
     const payBtnLabel = document.getElementById('btn-pay-now-label');
     const errorAlert = document.getElementById('checkout-error-alert');
     const errorText = document.getElementById('checkout-error-text');
@@ -48,17 +50,19 @@
 
     function showCheckoutError(msg) {
       if (errorText) errorText.textContent = msg;
-      if (errorAlert) errorAlert.classList.remove('hidden');
+      if (errorAlert) errorAlert.classList.remove('d-none');
       if (window.showPocketToast) window.showPocketToast(msg);
     }
 
     function clearCheckoutError() {
-      if (errorAlert) errorAlert.classList.add('hidden');
+      if (errorAlert) errorAlert.classList.add('d-none');
     }
 
     function setPayButtonBusy(busy, label) {
       if (!payBtn) return;
       payBtn.disabled = busy;
+      if (payBtnSpinner) payBtnSpinner.classList.toggle('d-none', !busy);
+      if (payBtnIcon) payBtnIcon.classList.toggle('d-none', busy);
       if (payBtnLabel) {
         payBtnLabel.textContent = label || defaultBtnLabel;
       }
@@ -66,7 +70,9 @@
 
     // Poll GET /checkout/{no}/status every 2s up to ~30s, then redirect to /orders?order=<no>
     async function pollPaymentStatus(statusUrl, ordersUrl, mode) {
-      if (pollingModal) pollingModal.classList.remove('hidden');
+      if (pollingModal && window.bootstrap && window.bootstrap.Modal) {
+        window.bootstrap.Modal.getOrCreateInstance(pollingModal, { backdrop: 'static', keyboard: false }).show();
+      }
       if (pollingTitle) {
         pollingTitle.textContent = mode === 'pending'
           ? 'Menunggu Konfirmasi Pembayaran...'
@@ -159,6 +165,7 @@
         if (progressEl) {
           const pct = Math.min(100, Math.max(0, (remainingSec / totalSec) * 100));
           progressEl.style.width = pct + '%';
+          progressEl.setAttribute('aria-valuenow', String(Math.round(pct)));
         }
 
         if (remainingSec <= 0) {
@@ -177,6 +184,7 @@
         e.preventDefault();
         clearCheckoutError();
 
+        payForm.classList.add('was-validated');
         if (!payForm.reportValidity()) {
           return;
         }

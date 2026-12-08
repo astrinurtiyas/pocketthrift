@@ -1,21 +1,17 @@
-<div class="space-y-8">
-  <div class="bg-pure-white border border-charcoal/20 p-12 text-center max-w-2xl mx-auto">
-    <div class="w-16 h-16 bg-light-surface text-charcoal mx-auto flex items-center justify-center border border-charcoal/30 mb-4">
-      <span class="material-symbols-outlined text-headline-lg">shopping_bag</span>
-    </div>
-
-    <h1 class="font-headline font-extrabold text-headline-md uppercase text-charcoal">
-      Tas Belanjamu Masih Kosong
-    </h1>
-
-    <p class="font-body text-body-md text-charcoal/80 mt-2 max-w-md mx-auto">
-      Belum ada item 1-of-1 di dalam tasmu. Koleksi preloved terbaru terus rilis — yuk cari outfit unik pilihanmu sekarang!
-    </p>
-
-    <div class="mt-8">
-      <a href="<?= site_url('catalog') ?>" class="inline-block bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-md uppercase px-8 py-3.5 border-2 border-charcoal transition-all">
-        Jelajahi Koleksi Terbaru
-      </a>
-    </div>
+<div class="bg-white border border-charcoal-soft p-4 p-sm-5 text-center mx-auto" style="max-width: 640px;">
+  <div class="bg-surface text-charcoal mx-auto d-flex align-items-center justify-content-center border border-charcoal-soft mb-4" style="width: 64px; height: 64px;">
+    <span class="material-symbols-outlined text-headline-lg">shopping_bag</span>
   </div>
+
+  <h1 class="text-headline-md text-uppercase text-charcoal mb-2">
+    Tas Belanjamu Masih Kosong
+  </h1>
+
+  <p class="text-body-md text-gray-pt mx-auto mb-4" style="max-width: 440px;">
+    Belum ada item 1-of-1 di dalam tasmu. Koleksi preloved terbaru terus rilis — yuk cari outfit unik pilihanmu sekarang!
+  </p>
+
+  <a href="<?= site_url('catalog') ?>" class="btn btn-pt btn-pt-primary px-4 py-3 text-label-md text-decoration-none">
+    Jelajahi Koleksi Terbaru
+  </a>
 </div>
