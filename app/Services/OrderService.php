@@ -76,7 +76,7 @@ class OrderService
                     $this->db->transRollback();
                 }
 
-                return ['ok' => false, 'message' => 'Order not found.'];
+                return ['ok' => false, 'message' => 'Pesanan tidak ditemukan.'];
             }
 
             $currentStatus = (string) $order['status'];
@@ -90,7 +90,7 @@ class OrderService
                 return [
                     'ok'         => true,
                     'idempotent' => true,
-                    'message'    => 'Order is already ' . OrderModel::statusLabel($targetStatus) . '.',
+                    'message'    => 'Status pesanan sudah ' . OrderModel::statusLabel($targetStatus) . '.',
                     'order'      => $order,
                 ];
             }
@@ -102,7 +102,7 @@ class OrderService
 
                 return [
                     'ok'      => false,
-                    'message' => sprintf('Invalid status transition from "%s" to "%s".', $currentStatus, $targetStatus),
+                    'message' => sprintf('Perubahan status tidak valid dari "%s" ke "%s".', $currentStatus, $targetStatus),
                 ];
             }
 
@@ -135,7 +135,7 @@ class OrderService
 
                     return [
                         'ok'      => false,
-                        'message' => 'Cannot confirm payment before buyer submits payment proof.',
+                        'message' => 'Tidak dapat mengonfirmasi pesanan sebelum pembayaran tercatat.',
                     ];
                 }
 
@@ -180,7 +180,7 @@ class OrderService
                         $this->db->transRollback();
                     }
 
-                    return ['ok' => false, 'message' => 'Please select a valid courier.'];
+                    return ['ok' => false, 'message' => 'Silakan pilih jasa kurir yang valid.'];
                 }
 
                 if ($trackingNumber === '') {
@@ -188,7 +188,7 @@ class OrderService
                         $this->db->transRollback();
                     }
 
-                    return ['ok' => false, 'message' => 'Tracking number (nomor resi) is required.'];
+                    return ['ok' => false, 'message' => 'Nomor resi pengiriman wajib diisi.'];
                 }
 
                 $orderUpdate['courier']         = $courier;
@@ -204,7 +204,7 @@ class OrderService
                 if ($this->db->transStatus() === false) {
                     $this->db->transRollback();
 
-                    return ['ok' => false, 'message' => 'Failed to update order status.'];
+                    return ['ok' => false, 'message' => 'Gagal memperbarui status pesanan.'];
                 }
 
                 $this->db->transCommit();
@@ -214,7 +214,7 @@ class OrderService
 
             return [
                 'ok'      => true,
-                'message' => 'Order status updated to ' . OrderModel::statusLabel($targetStatus) . '.',
+                'message' => 'Status pesanan diperbarui menjadi ' . OrderModel::statusLabel($targetStatus) . '.',
                 'order'   => $updatedOrder ?: $order,
             ];
         } catch (\Throwable $e) {
@@ -225,7 +225,7 @@ class OrderService
             $this->db->transRollback();
             log_message('error', 'OrderService::transition failed: ' . $e->getMessage());
 
-            return ['ok' => false, 'message' => 'Database error while updating order.'];
+            return ['ok' => false, 'message' => 'Terjadi kendala database saat memperbarui pesanan.'];
         }
     }
 }

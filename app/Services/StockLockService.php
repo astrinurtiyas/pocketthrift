@@ -85,7 +85,7 @@ class StockLockService
         if ($cleanIds === []) {
             return [
                 'ok'      => false,
-                'message' => 'Your bag has no available 1-of-1 items to checkout.',
+                'message' => 'Tas belanjamu belum berisi item 1-of-1 yang tersedia untuk checkout.',
             ];
         }
 
@@ -136,7 +136,7 @@ class StockLockService
                         'ok'             => false,
                         'failedItemId'   => $itemId,
                         'failedItemName' => $failedName,
-                        'message'        => sprintf('Sorry, "%s" was just claimed by another shopper.', $failedName),
+                        'message'        => sprintf('Maaf, "%s" baru saja diambil oleh pembeli lain.', $failedName),
                     ];
                 }
             }
@@ -152,7 +152,7 @@ class StockLockService
 
                 return [
                     'ok'      => false,
-                    'message' => 'One or more items could not be locked. Please try again.',
+                    'message' => 'Satu atau beberapa item gagal dikunci. Silakan coba lagi.',
                 ];
             }
 
@@ -201,7 +201,7 @@ class StockLockService
 
                 return [
                     'ok'      => false,
-                    'message' => 'Unable to lock items for checkout right now. Please try again.',
+                    'message' => 'Belum dapat mengunci item saat ini. Silakan coba lagi.',
                 ];
             }
 
@@ -218,7 +218,7 @@ class StockLockService
 
             return [
                 'ok'      => false,
-                'message' => 'Checkout lock failed due to a system error. Please try again.',
+                'message' => 'Gagal mengunci stok karena kendala sistem. Silakan coba lagi.',
             ];
         }
     }

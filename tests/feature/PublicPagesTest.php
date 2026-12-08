@@ -23,11 +23,12 @@ final class PublicPagesTest extends CIUnitTestCase
 
         $body = $result->getJSON() ?: $result->response()->getBody();
         $this->assertStringContainsString('Curated Thrift.', $body);
-        $this->assertStringContainsString('Shop by Category', $body);
-        $this->assertStringContainsString('Shop by Style', $body);
-        $this->assertStringContainsString('Shop by Price', $body);
-        $this->assertStringContainsString('Fresh Drops', $body);
-        $this->assertStringContainsString('How One-of-One Stock Works at PocketThrift', $body);
+        $this->assertStringContainsString('One-of-One.', $body);
+        $this->assertStringContainsString('Belanja per Kategori', $body);
+        $this->assertStringContainsString('Pilih Sesuai Gaya', $body);
+        $this->assertStringContainsString('Pilih Sesuai Harga', $body);
+        $this->assertStringContainsString('Koleksi Terbaru', $body);
+        $this->assertStringContainsString('Cara Kerja Stok 1-of-1 di PocketThrift', $body);
         $this->assertStringContainsString('catalog?style=y2k', $body);
         $this->assertStringContainsString('catalog?price=under100', $body);
         $this->assertStringContainsString('catalog?category=women', $body);
@@ -38,7 +39,7 @@ final class PublicPagesTest extends CIUnitTestCase
         $page = $this->get('/catalog?style=y2k');
         $page->assertOK();
         $html = $page->response()->getBody();
-        $this->assertStringContainsString('All Catalog Vault', $html);
+        $this->assertStringContainsString('Katalog Koleksi Preloved', $html);
         $this->assertStringContainsString('Distressed Cyber Bolero Top', $html);
 
         // AJAX grid endpoint returns JSON { html, count, hasMore, page }
@@ -78,31 +79,31 @@ final class PublicPagesTest extends CIUnitTestCase
         $this->assertStringContainsString('Deconstructed Plaid Shacket', $availBody);
         $this->assertStringContainsString('Rp 340.000', $availBody);
         $this->assertStringContainsString('LD 124', $availBody);
-        $this->assertStringContainsString('Add to Bag', $availBody);
-        $this->assertStringContainsString('Checkout Now', $availBody);
-        $this->assertStringContainsString('Styling Notes &amp; Outfit Ideas', $availBody);
-        $this->assertStringContainsString('You May Also Like', $availBody);
+        $this->assertStringContainsString('Tambah ke Tas', $availBody);
+        $this->assertStringContainsString('Checkout Sekarang', $availBody);
+        $this->assertStringContainsString('Tips Styling &amp; Ide Outfit', $availBody);
+        $this->assertStringContainsString('Mungkin Kamu Juga Suka', $availBody);
 
         // Item with empty styling_tips hides the Styling Notes section
         $noTips = $this->get('/item/silver-hardware-choker-chain');
         $noTips->assertOK();
-        $this->assertStringNotContainsString('Styling Notes &amp; Outfit Ideas', $noTips->response()->getBody());
+        $this->assertStringNotContainsString('Tips Styling &amp; Ide Outfit', $noTips->response()->getBody());
 
-        // Booked item: disabled "Booked - someone is checking out" button
+        // Booked item: disabled booked button
         $booked = $this->get('/item/distressed-cyber-bolero-top');
         $booked->assertOK();
-        $this->assertStringContainsString('Booked - someone is checking out', $booked->response()->getBody());
+        $this->assertStringContainsString('Dibooking — sedang dicheckout pembeli lain', $booked->response()->getBody());
 
-        // Sold item: Adopted (Sold Out) + View similar link
+        // Sold item: Terjual Habis + View similar link
         $sold = $this->get('/item/futuristic-metallic-moon-bag');
         $sold->assertOK();
         $soldBody = $sold->response()->getBody();
-        $this->assertStringContainsString('Adopted (Sold Out)', $soldBody);
-        $this->assertStringContainsString('View similar in Y2K Cyber', $soldBody);
+        $this->assertStringContainsString('Terjual Habis', $soldBody);
+        $this->assertStringContainsString('Lihat koleksi serupa di Y2K Cyber', $soldBody);
 
         // Unknown slug -> 404 matching design
         $notFound = $this->get('/item/does-not-exist-slug');
         $notFound->assertStatus(404);
-        $this->assertStringContainsString('Piece Not Found in Archive', $notFound->response()->getBody());
+        $this->assertStringContainsString('Koleksi Tidak Ditemukan', $notFound->response()->getBody());
     }
 }

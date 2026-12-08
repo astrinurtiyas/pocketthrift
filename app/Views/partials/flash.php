@@ -16,7 +16,7 @@ $info    = session()->getFlashdata('info');
     <?php if ($error): ?>
       <div role="alert" class="bg-pure-white text-charcoal border-2 border-charcoal px-4 py-3 flex items-center justify-between gap-3 font-mono text-mono-sm">
         <div class="flex items-center gap-2">
-          <span class="bg-charcoal text-pure-white px-1.5 py-0.5 text-label-sm uppercase font-bold">Alert</span>
+          <span class="bg-charcoal text-pure-white px-1.5 py-0.5 text-label-sm uppercase font-bold">Info</span>
           <span><?= esc($error) ?></span>
         </div>
       </div>

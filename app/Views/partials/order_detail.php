@@ -11,17 +11,17 @@ $txStatusRaw   = strtolower(trim((string) ($order['transaction_status'] ?? '')))
 $txStatusLabel = OrderModel::transactionStatusLabel($txStatusRaw !== '' ? $txStatusRaw : null);
 $hasMethodMeta = ! empty($order['payment_type']) || ! empty($order['payment_method']);
 
-$nowMs        = isset($serverNowMs) ? (int) $serverNowMs : (int) round(microtime(true) * 1000);
-$expiresAtMs  = ! empty($order['expires_at']) ? strtotime((string) $order['expires_at']) * 1000 : 0;
-$remainingSec = max(0, (int) floor(($expiresAtMs - $nowMs) / 1000));
+$nowMs         = isset($serverNowMs) ? (int) $serverNowMs : (int) round(microtime(true) * 1000);
+$expiresAtMs   = ! empty($order['expires_at']) ? strtotime((string) $order['expires_at']) * 1000 : 0;
+$remainingSec  = max(0, (int) floor(($expiresAtMs - $nowMs) / 1000));
 $hasActiveLock = $status === OrderModel::STATUS_AWAITING_PAYMENT
     && empty($order['paid_at'])
     && $remainingSec > 0;
-$initMins     = str_pad((string) floor($remainingSec / 60), 2, '0', STR_PAD_LEFT);
-$initSecs     = str_pad((string) ($remainingSec % 60), 2, '0', STR_PAD_LEFT);
-$snapToken    = trim((string) ($order['snap_token'] ?? ''));
-$statusUrl    = site_url('checkout/' . urlencode($order['order_number']) . '/status');
-$ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
+$initMins      = str_pad((string) floor($remainingSec / 60), 2, '0', STR_PAD_LEFT);
+$initSecs      = str_pad((string) ($remainingSec % 60), 2, '0', STR_PAD_LEFT);
+$snapToken     = trim((string) ($order['snap_token'] ?? ''));
+$statusUrl     = site_url('checkout/' . urlencode($order['order_number']) . '/status');
+$ordersUrl     = site_url('orders?order=' . urlencode($order['order_number']));
 
 $stepIndex = match ($status) {
     OrderModel::STATUS_AWAITING_PAYMENT => 1,
@@ -57,14 +57,14 @@ $badgeClass = match ($status) {
         </span>
         <button type="button"
                 data-copy-text="<?= esc($order['order_number']) ?>"
-                data-copy-msg="Order ID copied!"
+                data-copy-msg="Nomor pesanan disalin!"
                 class="text-charcoal/60 hover:text-charcoal transition-colors p-1"
-                title="Copy Order ID">
+                title="Salin Nomor Pesanan">
           <span class="material-symbols-outlined text-body-lg">content_copy</span>
         </button>
       </div>
       <div class="font-mono text-mono-sm text-charcoal/70 mt-0.5">
-        Ordered on <?= esc(date('d M Y, H:i', strtotime((string) $order['created_at']))) ?> WIB
+        Dipesan <?= esc(date('d M Y, H:i', strtotime((string) $order['created_at']))) ?> WIB
         <?php if ($hasMethodMeta): ?>
           · Via <?= esc($paymentLabel) ?>
         <?php endif; ?>
@@ -79,10 +79,10 @@ $badgeClass = match ($status) {
   </div>
 
   <!-- 4-STEP STATUS STEPPER -->
-  <section class="py-8 border-b border-charcoal/20" aria-label="Order progress">
+  <section class="py-8 border-b border-charcoal/20" aria-label="Progres pesanan">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
       <span class="font-mono text-mono-sm uppercase text-charcoal/80 font-semibold">
-        Fulfillment Milestones (Status Progres)
+        Tahap Pesanan (Status Progres)
       </span>
       <?php if ($status === OrderModel::STATUS_AWAITING_PAYMENT && $txStatusRaw === 'pending'): ?>
         <span class="bg-accent/30 border border-charcoal px-2.5 py-0.5 font-mono text-label-sm font-bold text-charcoal">
@@ -90,15 +90,15 @@ $badgeClass = match ($status) {
         </span>
       <?php elseif ($status === OrderModel::STATUS_AWAITING_PAYMENT && ! empty($order['paid_at']) && $proofUrl !== null): ?>
         <span class="bg-light-surface border border-charcoal px-2.5 py-0.5 font-mono text-label-sm font-bold text-charcoal">
-          Legacy Payment Receipt Recorded
+          Bukti Pembayaran Lama Tersimpan
         </span>
       <?php elseif ($status === OrderModel::STATUS_EXPIRED): ?>
         <span class="bg-light-surface border border-charcoal/40 px-2.5 py-0.5 font-mono text-label-sm font-bold text-charcoal">
-          Lock Expired (Items Released)
+          Waktu Kunci Habis (Item Dilepas)
         </span>
       <?php elseif ($status === OrderModel::STATUS_CANCELLED && ! empty($order['cancel_reason'])): ?>
         <span class="bg-light-surface border border-charcoal px-2.5 py-0.5 font-mono text-label-sm font-bold text-charcoal">
-          Cancelled: <?= esc($order['cancel_reason']) ?>
+          Dibatalkan: <?= esc($order['cancel_reason']) ?>
         </span>
       <?php endif; ?>
     </div>
@@ -112,8 +112,8 @@ $badgeClass = match ($status) {
         $steps = [
             1 => ['top' => 'Menunggu', 'sub' => 'Pembayaran', 'ts' => $order['created_at'] ?? null, 'icon' => 'payments'],
             2 => ['top' => 'Pesanan', 'sub' => 'Dibuat', 'ts' => $order['confirmed_at'] ?? null, 'icon' => 'inventory'],
-            3 => ['top' => 'Dikirim', 'sub' => 'In Transit', 'ts' => $order['shipped_at'] ?? null, 'icon' => 'local_shipping'],
-            4 => ['top' => 'Selesai', 'sub' => 'Delivered', 'ts' => $order['completed_at'] ?? null, 'icon' => 'verified'],
+            3 => ['top' => 'Dikirim', 'sub' => 'Dalam Perjalanan', 'ts' => $order['shipped_at'] ?? null, 'icon' => 'local_shipping'],
+            4 => ['top' => 'Selesai', 'sub' => 'Diterima', 'ts' => $order['completed_at'] ?? null, 'icon' => 'verified'],
         ];
         foreach ($steps as $idx => $s):
             $isDone    = $stepIndex > $idx || ($stepIndex === 4 && $idx === 4);
@@ -150,7 +150,7 @@ $badgeClass = match ($status) {
       <div class="mt-8 bg-light-surface border-2 border-charcoal p-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div class="font-mono text-mono-sm uppercase text-charcoal/70">Nomor Resi Pengiriman (Tracking Number)</div>
+            <div class="font-mono text-mono-sm uppercase text-charcoal/70">Nomor Resi Pengiriman</div>
             <div class="flex items-center gap-2 mt-1">
               <span class="material-symbols-outlined text-headline-sm text-charcoal">inventory_2</span>
               <span class="font-mono font-bold text-headline-sm text-charcoal tracking-wider">
@@ -158,23 +158,23 @@ $badgeClass = match ($status) {
               </span>
               <button type="button"
                       data-copy-text="<?= esc($order['tracking_number']) ?>"
-                      data-copy-msg="Tracking number copied!"
+                      data-copy-msg="Nomor resi disalin!"
                       class="bg-pure-white border border-charcoal/40 px-2 py-0.5 font-mono text-mono-sm hover:bg-accent transition-colors">
-                Copy
+                Salin
               </button>
             </div>
           </div>
 
           <div class="text-left sm:text-right">
-            <span class="font-mono text-mono-sm uppercase text-charcoal/70">Courier Partner</span>
-            <div class="font-headline font-bold text-label-md text-charcoal"><?= esc($order['courier'] ?: 'Courier Express') ?></div>
+            <span class="font-mono text-mono-sm uppercase text-charcoal/70">Jasa Kurir</span>
+            <div class="font-headline font-bold text-label-md text-charcoal"><?= esc($order['courier'] ?: 'Kurir Reguler') ?></div>
           </div>
         </div>
       </div>
     <?php elseif ($hasActiveLock): ?>
       <div class="mt-6 bg-light-surface border-2 border-charcoal p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div class="font-mono text-mono-sm uppercase text-charcoal/70">Active 1-of-1 Lock</div>
+          <div class="font-mono text-mono-sm uppercase text-charcoal/70">Kunci Stok 1-of-1 Aktif</div>
           <div class="font-body text-body-sm text-charcoal mt-0.5">
             Sisa waktu pembayaran:
             <strong data-order-countdown
@@ -209,9 +209,9 @@ $badgeClass = match ($status) {
   <section class="py-6 border-b border-charcoal/20">
     <div class="flex items-center justify-between mb-4">
       <h2 class="font-headline font-bold text-headline-sm uppercase text-charcoal">
-        Adopted Pieces (<?= esc((string) count($orderItems)) ?>)
+        Item Pesanan (<?= esc((string) count($orderItems)) ?>)
       </h2>
-      <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Curated 1-of-1 Inventory</span>
+      <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Koleksi 1-of-1 Terkurasi</span>
     </div>
 
     <div class="space-y-4">
@@ -221,13 +221,13 @@ $badgeClass = match ($status) {
             <img src="<?= esc(item_image_url($oItem['image_front'] ?? null)) ?>" alt="<?= esc($oItem['item_name']) ?>" class="w-16 h-20 object-cover border border-charcoal/20">
             <div>
               <div class="inline-block bg-charcoal text-accent font-mono text-mono-sm px-1.5 py-0.2 leading-none uppercase">
-                <?= $stepIndex >= 2 ? 'ADOPTED' : 'LOCKED' ?>
+                <?= $stepIndex >= 2 ? 'MILIKMU' : 'DIKUNCI' ?>
               </div>
               <h3 class="font-headline font-bold text-label-md uppercase text-charcoal mt-1">
                 <?= esc($oItem['item_name']) ?>
               </h3>
               <div class="font-mono text-mono-sm text-charcoal/70 mt-0.5">
-                SKU: <?= esc($oItem['sku'] ?? '-') ?> · Size: <?= esc($oItem['size'] ?? '-') ?>
+                SKU: <?= esc($oItem['sku'] ?? '-') ?> · Ukuran: <?= esc($oItem['size'] ?? '-') ?>
               </div>
             </div>
           </div>
@@ -241,10 +241,10 @@ $badgeClass = match ($status) {
   <section class="py-6 border-b border-charcoal/20">
     <div class="flex items-center justify-between mb-4">
       <h2 class="font-headline font-bold text-headline-sm uppercase text-charcoal">
-        Payment &amp; Shipping Details
+        Detail Pembayaran &amp; Pengiriman
       </h2>
       <?php if (! empty($order['confirmed_at'])): ?>
-        <span class="bg-charcoal text-pure-white font-mono text-mono-sm px-2 py-0.5 uppercase">Payment Confirmed</span>
+        <span class="bg-charcoal text-pure-white font-mono text-mono-sm px-2 py-0.5 uppercase">Pembayaran Lunas</span>
       <?php elseif ($txStatusRaw === 'pending'): ?>
         <span class="bg-accent text-charcoal font-mono text-mono-sm px-2 py-0.5 uppercase font-bold">Pembayaran Sedang Diproses</span>
       <?php endif; ?>
@@ -256,7 +256,7 @@ $badgeClass = match ($status) {
         <div class="bg-light-surface border border-charcoal/30 p-3 flex items-center gap-3">
           <div class="w-14 h-16 bg-pure-white border border-charcoal/30 flex items-center justify-center flex-shrink-0 overflow-hidden">
             <?php if (! $isPdfProof): ?>
-              <img src="<?= esc($proofUrl) ?>" alt="Payment proof thumbnail" class="w-full h-full object-cover">
+              <img src="<?= esc($proofUrl) ?>" alt="Thumbnail bukti pembayaran" class="w-full h-full object-cover">
             <?php else: ?>
               <span class="material-symbols-outlined text-headline-md text-charcoal">receipt_long</span>
             <?php endif; ?>
@@ -267,7 +267,7 @@ $badgeClass = match ($status) {
             </div>
             <?php if (! empty($order['paid_at'])): ?>
               <div class="font-mono text-mono-sm text-charcoal/70">
-                Paid: <?= esc(date('d M, H:i', strtotime((string) $order['paid_at']))) ?> WIB
+                Dibayar: <?= esc(date('d M, H:i', strtotime((string) $order['paid_at']))) ?> WIB
               </div>
             <?php endif; ?>
             <button type="button"
@@ -276,14 +276,14 @@ $badgeClass = match ($status) {
                     data-receipt-order="<?= esc($order['order_number']) ?>"
                     data-receipt-total="<?= esc(rupiah((int) $order['total'])) ?>"
                     class="font-mono text-mono-sm text-charcoal underline hover:text-accent transition-colors mt-1 block">
-              View Receipt Fullscreen
+              Lihat Bukti Penuh
             </button>
           </div>
         </div>
       <?php else: ?>
         <!-- GATEWAY ORDER: NO PROOF THUMBNAIL -->
         <div class="bg-light-surface border border-charcoal/30 p-3 space-y-1">
-          <div class="font-mono text-mono-sm uppercase text-charcoal/70">Payment Method</div>
+          <div class="font-mono text-mono-sm uppercase text-charcoal/70">Metode Pembayaran</div>
           <div class="font-headline font-bold text-label-md text-charcoal">
             <?= esc($paymentLabel) ?>
           </div>
@@ -299,14 +299,14 @@ $badgeClass = match ($status) {
           <?php endif; ?>
           <?php if (! empty($order['paid_at'])): ?>
             <div class="font-mono text-mono-sm text-charcoal/70">
-              Paid: <?= esc(date('d M Y, H:i', strtotime((string) $order['paid_at']))) ?> WIB
+              Dibayar: <?= esc(date('d M Y, H:i', strtotime((string) $order['paid_at']))) ?> WIB
             </div>
           <?php endif; ?>
         </div>
       <?php endif; ?>
 
       <div class="bg-light-surface border border-charcoal/30 p-3">
-        <div class="font-mono text-mono-sm uppercase text-charcoal/70">Shipping To</div>
+        <div class="font-mono text-mono-sm uppercase text-charcoal/70">Dikirim Ke</div>
         <?php if (! empty($order['recipient_name'])): ?>
           <div class="font-headline font-bold text-label-md text-charcoal mt-1">
             <?= esc($order['recipient_name']) ?> (<?= esc($order['recipient_phone']) ?>)
@@ -315,7 +315,7 @@ $badgeClass = match ($status) {
             <?= esc($order['address']) ?>, <?= esc($order['city']) ?>, <?= esc($order['province']) ?> <?= esc($order['postal_code']) ?>
           </p>
         <?php else: ?>
-          <p class="font-mono text-mono-sm text-charcoal/70 mt-1">Shipping details pending checkout submission.</p>
+          <p class="font-mono text-mono-sm text-charcoal/70 mt-1">Alamat pengiriman belum dilengkapi.</p>
         <?php endif; ?>
       </div>
     </div>
@@ -324,16 +324,16 @@ $badgeClass = match ($status) {
   <!-- PRICE BREAKDOWN -->
   <div class="pt-6 space-y-2 font-body text-body-sm">
     <div class="flex justify-between items-center text-charcoal/80">
-      <span>Subtotal Items (<?= esc((string) count($orderItems)) ?> pcs)</span>
+      <span>Subtotal Item (<?= esc((string) count($orderItems)) ?> pcs)</span>
       <span class="font-mono font-semibold text-charcoal"><?= esc(rupiah((int) $order['subtotal'])) ?></span>
     </div>
     <div class="flex justify-between items-center text-charcoal/80">
-      <span>Shipping Fee (<?= esc($order['courier'] ?: 'Flat Rate') ?>)</span>
+      <span>Ongkos Kirim (<?= esc($order['courier'] ?: 'Ongkir Flat') ?>)</span>
       <span class="font-mono font-semibold text-charcoal"><?= esc(rupiah((int) $order['shipping_fee'])) ?></span>
     </div>
     <div class="pt-4 border-t-2 border-charcoal flex justify-between items-center">
       <div>
-        <span class="font-headline font-extrabold text-label-md uppercase text-charcoal">Total</span>
+        <span class="font-headline font-extrabold text-label-md uppercase text-charcoal">Total Pembayaran</span>
       </div>
       <span class="font-mono font-extrabold text-headline-md text-charcoal tabular-nums">
         <?= esc(rupiah((int) $order['total'])) ?>

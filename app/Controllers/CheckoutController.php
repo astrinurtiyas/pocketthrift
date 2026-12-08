@@ -41,7 +41,7 @@ class CheckoutController extends BaseController
                 $cartService->remove((int) $lockRes['failedItemId']);
             }
 
-            return redirect()->to('/cart')->with('error', $lockRes['message'] ?? 'Unable to lock items.');
+            return redirect()->to('/cart')->with('error', $lockRes['message'] ?? 'Gagal mengunci item untuk checkout.');
         }
 
         if (empty($lockRes['existing'])) {
@@ -69,7 +69,7 @@ class CheckoutController extends BaseController
 
         if (! $order) {
             return $this->response->setStatusCode(404)->setBody(view('pages/not_found', [
-                'title'         => 'Checkout Not Found — PocketThrift',
+                'title'         => 'Checkout Tidak Ditemukan — PocketThrift',
                 'activeNav'     => 'cart',
                 'requestedSlug' => $orderNumber,
             ]));
@@ -90,7 +90,7 @@ class CheckoutController extends BaseController
 
         return view('pages/cart_checkout', [
             'title'              => 'Checkout ' . $orderNumber . ' — PocketThrift',
-            'metaDescription'    => 'Complete your 15-minute 1-of-1 booking checkout at PocketThrift.',
+            'metaDescription'    => 'Selesaikan pembayaran booking 15 menit koleksi 1-of-1 kamu di PocketThrift.',
             'activeNav'          => 'cart',
             'viewState'          => $isExpired ? 'expired' : 'active',
             'order'              => $order,
@@ -134,11 +134,24 @@ class CheckoutController extends BaseController
         ];
 
         $messages = [
+            'recipient_name' => [
+                'required'   => 'Nama penerima wajib diisi.',
+                'min_length' => 'Nama penerima minimal 2 karakter.',
+            ],
             'recipient_phone' => [
-                'regex_match' => 'Please enter a valid Indonesian phone number starting with 08 or +62.',
+                'required'    => 'Nomor WhatsApp / HP wajib diisi.',
+                'regex_match' => 'Masukkan nomor HP Indonesia yang valid (diawali 08 atau +62).',
+            ],
+            'address' => [
+                'required'   => 'Alamat lengkap pengiriman wajib diisi.',
+                'min_length' => 'Alamat pengiriman minimal 5 karakter.',
+            ],
+            'city' => [
+                'required' => 'Kota / kabupaten wajib diisi.',
             ],
             'postal_code' => [
-                'regex_match' => 'Postal code must be exactly 5 digits.',
+                'required'    => 'Kode pos wajib diisi.',
+                'regex_match' => 'Kode pos harus terdiri dari 5 digit angka.',
             ],
         ];
 
@@ -190,7 +203,7 @@ class CheckoutController extends BaseController
 
                 return $this->response->setStatusCode(404)->setJSON([
                     'ok'      => false,
-                    'message' => 'Order not found.',
+                    'message' => 'Pesanan tidak ditemukan.',
                     'csrf'    => csrf_hash(),
                 ]);
             }
@@ -207,7 +220,7 @@ class CheckoutController extends BaseController
                     'paid'         => true,
                     'status'       => $order['status'],
                     'redirect_url' => site_url('orders?order=' . urlencode($orderNumber)),
-                    'message'      => 'This order has already been paid.',
+                    'message'      => 'Pesanan ini sudah dibayar.',
                     'csrf'         => csrf_hash(),
                 ]);
             }
@@ -219,7 +232,7 @@ class CheckoutController extends BaseController
                     'ok'      => false,
                     'expired' => true,
                     'status'  => $order['status'],
-                    'message' => 'Your 15-minute checkout lock has expired. Items were released back to the catalog.',
+                    'message' => 'Waktu kunci checkout 15 menit sudah habis. Item telah dikembalikan ke katalog.',
                     'csrf'    => csrf_hash(),
                 ]);
             }
@@ -237,7 +250,7 @@ class CheckoutController extends BaseController
                         'paid'         => true,
                         'status'       => $refreshed['status'],
                         'redirect_url' => site_url('orders?order=' . urlencode($orderNumber)),
-                        'message'      => 'Payment was already confirmed for this order.',
+                        'message'      => 'Pembayaran untuk pesanan ini sudah terkonfirmasi.',
                         'csrf'         => csrf_hash(),
                     ]);
                 }
@@ -246,7 +259,7 @@ class CheckoutController extends BaseController
                     'ok'      => false,
                     'expired' => true,
                     'status'  => $refreshed['status'] ?? OrderModel::STATUS_EXPIRED,
-                    'message' => 'Your 15-minute checkout lock has expired. Items were released back to the catalog.',
+                    'message' => 'Waktu kunci checkout 15 menit sudah habis. Item telah dikembalikan ke katalog.',
                     'csrf'    => csrf_hash(),
                 ]);
             }
@@ -264,7 +277,7 @@ class CheckoutController extends BaseController
 
                     return $this->response->setStatusCode(503)->setJSON([
                         'ok'      => false,
-                        'message' => 'Midtrans payment gateway is not configured. Please add MIDTRANS_SERVER_KEY and MIDTRANS_CLIENT_KEY in .env.',
+                        'message' => 'Gateway pembayaran Midtrans belum dikonfigurasi. Lengkapi kredensial di file .env.',
                         'csrf'    => csrf_hash(),
                     ]);
                 }
@@ -279,7 +292,7 @@ class CheckoutController extends BaseController
 
                     return $this->response->setStatusCode(502)->setJSON([
                         'ok'      => false,
-                        'message' => 'Unable to initialize Midtrans Snap session. Please try again.',
+                        'message' => 'Gagal memulai sesi Midtrans Snap. Silakan coba lagi.',
                         'csrf'    => csrf_hash(),
                     ]);
                 }
@@ -298,7 +311,7 @@ class CheckoutController extends BaseController
 
                 return $this->response->setStatusCode(500)->setJSON([
                     'ok'      => false,
-                    'message' => 'Failed to save checkout details.',
+                    'message' => 'Gagal menyimpan detail pengiriman.',
                     'csrf'    => csrf_hash(),
                 ]);
             }
@@ -308,7 +321,7 @@ class CheckoutController extends BaseController
             return $this->response->setStatusCode(200)->setJSON([
                 'ok'         => true,
                 'snap_token' => $snapToken,
-                'message'    => 'Payment session ready.',
+                'message'    => 'Sesi pembayaran siap.',
                 'csrf'       => csrf_hash(),
             ]);
         } catch (Throwable $e) {
@@ -317,7 +330,7 @@ class CheckoutController extends BaseController
 
             return $this->response->setStatusCode(502)->setJSON([
                 'ok'      => false,
-                'message' => 'Unable to connect to the payment gateway right now. Please try again.',
+                'message' => 'Tidak dapat terhubung ke gateway pembayaran saat ini. Silakan coba lagi.',
                 'csrf'    => csrf_hash(),
             ]);
         }
@@ -341,7 +354,7 @@ class CheckoutController extends BaseController
         if (! $order) {
             return $this->response->setStatusCode(404)->setJSON([
                 'ok'      => false,
-                'message' => 'Order not found.',
+                'message' => 'Pesanan tidak ditemukan.',
             ]);
         }
 

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="<?= esc($metaDescription ?? 'PocketThrift — Curated 1-of-1 preloved Korean Acubi, Y2K, and archival streetwear.') ?>">
+  <meta name="description" content="<?= esc($metaDescription ?? 'PocketThrift — Koleksi preloved 1-of-1 terkurasi bergaya Korean Acubi, Y2K, dan streetwear pilihan.') ?>">
   <meta name="csrf-token" content="<?= csrf_hash() ?>">
   <meta name="csrf-header" content="<?= csrf_header() ?>">
-  <title><?= esc($title ?? 'PocketThrift — Curated 1-of-1 Preloved Fashion') ?></title>
+  <title><?= esc($title ?? 'PocketThrift — Koleksi Preloved 1-of-1 Terkurasi') ?></title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -52,8 +52,8 @@ globalThis.tailwind.config = {
         'page-margin': '24px',
       },
       fontFamily: {
-        'display': ['"Syne"', 'sans-serif'],
-        'headline': ['"Syne"', 'sans-serif'],
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
         'body': ['"Sora"', 'sans-serif'],
         'label': ['"Sora"', 'sans-serif'],
         'mono': ['"Space Mono"', 'monospace'],
@@ -94,7 +94,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -184,7 +184,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         const link = badge.closest('a');
         if (link) {
-          link.setAttribute('aria-label', 'Shopping Bag (' + count + ' items)');
+          link.setAttribute('aria-label', 'Tas Belanja (' + count + ' item)');
         }
       };
 
@@ -239,7 +239,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const descEl = document.getElementById('login-preview-desc');
           const priceEl = document.getElementById('login-preview-price');
           if (imgEl && previewItem.image_url) imgEl.src = previewItem.image_url;
-          if (metaEl) metaEl.textContent = 'Size ' + (previewItem.size || '') + ' · ' + (previewItem.garment_type || '');
+          if (metaEl) metaEl.textContent = 'Ukuran ' + (previewItem.size || '') + ' · ' + (previewItem.garment_type || '');
           if (titleEl) titleEl.textContent = previewItem.name || '';
           if (descEl) descEl.textContent = previewItem.description || '';
           if (priceEl) priceEl.textContent = previewItem.price_formatted || ('Rp ' + Number(previewItem.price || 0).toLocaleString('id-ID'));
@@ -325,10 +325,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const idx = list.indexOf(id);
         if (idx === -1) {
           list.push(id);
-          window.showPocketToast('Saved to wishlist');
+          window.showPocketToast('Disimpan ke wishlist');
         } else {
           list.splice(idx, 1);
-          window.showPocketToast('Removed from wishlist');
+          window.showPocketToast('Dihapus dari wishlist');
         }
         saveWishlist(list);
         window.syncWishlistButtons();

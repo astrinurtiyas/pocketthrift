@@ -20,8 +20,8 @@ class CatalogController extends BaseController
         $result    = $itemModel->getCatalogPage($filters, $filters['page'], self::PER_PAGE);
 
         return view('pages/catalog', [
-            'title'           => 'All Catalog — PocketThrift Curated 1-of-1 Vault',
-            'metaDescription' => 'Browse all curated 1-of-1 preloved Acubi, Y2K, oversize, and sporty casual streetwear pieces.',
+            'title'           => 'Semua Katalog — PocketThrift Koleksi 1-of-1 Terkurasi',
+            'metaDescription' => 'Jelajahi seluruh koleksi preloved 1-of-1 pilihan bergaya Acubi, Y2K, oversize, dan sporty casual.',
             'activeNav'       => 'catalog',
             'searchTerm'      => $filters['q'],
             'filters'         => $result['filters'],

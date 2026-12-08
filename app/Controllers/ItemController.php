@@ -19,8 +19,8 @@ class ItemController extends BaseController
             return $this->response
                 ->setStatusCode(404)
                 ->setBody(view('pages/not_found', [
-                    'title'           => '404 Piece Not Found — PocketThrift Vault',
-                    'metaDescription' => 'The requested 1-of-1 preloved piece could not be found in the PocketThrift archive.',
+                    'title'           => '404 Koleksi Tidak Ditemukan — PocketThrift',
+                    'metaDescription' => 'Koleksi preloved 1-of-1 yang kamu cari tidak ditemukan di arsip PocketThrift.',
                     'activeNav'       => 'catalog',
                     'requestedSlug'   => $slug,
                 ]));
@@ -31,9 +31,9 @@ class ItemController extends BaseController
         $relatedItems = $itemModel->getRecommendations($item, 4);
 
         return view('pages/item_detail', [
-            'title'           => $item['name'] . ' — PocketThrift Curated 1-of-1 Vault',
-            'metaDescription' => $item['description'] ?: ($item['name'] . ' — 1-of-1 preloved fashion piece on PocketThrift.'),
-            'activeNav'       => 'catalog',
+            'title'            => $item['name'] . ' — PocketThrift Koleksi 1-of-1 Terkurasi',
+            'metaDescription'  => $item['description'] ?: ($item['name'] . ' — Koleksi preloved 1-of-1 di PocketThrift.'),
+            'activeNav'        => 'catalog',
             'item'            => $item,
             'gallery'         => $gallery,
             'stylingCards'     => $stylingCards,
@@ -53,7 +53,7 @@ class ItemController extends BaseController
         $seen    = [];
 
         $candidates = [
-            ['path' => $item['image_front'] ?? null, 'label' => '01 Front'],
+            ['path' => $item['image_front'] ?? null, 'label' => '01 Depan'],
             ['path' => $item['image_hover'] ?? null, 'label' => '02 Fit'],
         ];
 

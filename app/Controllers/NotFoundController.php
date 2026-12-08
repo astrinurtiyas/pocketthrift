@@ -11,8 +11,8 @@ class NotFoundController extends BaseController
         return $this->response
             ->setStatusCode(404)
             ->setBody(view('pages/not_found', [
-                'title'           => '404 Page Not Found — PocketThrift Vault',
-                'metaDescription' => 'The requested page or 1-of-1 piece could not be found in the PocketThrift archive.',
+                'title'           => '404 Halaman Tidak Ditemukan — PocketThrift',
+                'metaDescription' => 'Halaman atau koleksi 1-of-1 yang kamu cari tidak ditemukan di PocketThrift.',
                 'activeNav'       => '',
             ]));
     }

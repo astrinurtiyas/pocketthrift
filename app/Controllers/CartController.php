@@ -29,8 +29,8 @@ class CartController extends BaseController
         }
 
         return view('pages/cart_checkout', [
-            'title'            => 'Bag & Checkout — PocketThrift Curated 1-of-1 Vault',
-            'metaDescription'  => 'Review your curated 1-of-1 preloved bag and start your 15-minute checkout lock.',
+            'title'            => 'Tas & Checkout — PocketThrift Koleksi 1-of-1',
+            'metaDescription'  => 'Cek isi tas preloved 1-of-1 kamu dan mulai kunci stok checkout 15 menit.',
             'activeNav'        => 'cart',
             'viewState'        => $isEmpty ? 'empty' : 'bag',
             'availableItems'   => $summary['availableItems'],

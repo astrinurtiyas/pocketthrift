@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>500 Server Error — PocketThrift</title>
+  <title>500 Gangguan Server — PocketThrift</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: #F4F4F6; color: #141414; font-family: 'Sora', system-ui, -apple-system, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
     .card { background: #FFFFFF; border: 2px solid #141414; max-width: 560px; width: 100%; padding: 48px 36px; text-align: center; }
     .badge { display: inline-block; background: #141414; color: #89CFF0; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; margin-bottom: 16px; }
-    h1 { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; text-transform: uppercase; letter-spacing: -0.5px; margin-bottom: 12px; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 800; text-transform: uppercase; letter-spacing: -0.5px; margin-bottom: 12px; }
     p { font-size: 14px; line-height: 1.6; color: #282828; margin-bottom: 28px; }
     .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     a { display: inline-block; padding: 12px 24px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; text-decoration: none; border: 2px solid #141414; }
@@ -22,12 +22,12 @@
 </head>
 <body>
   <div class="card">
-    <div class="badge">Error 500 · Vault Interruption</div>
-    <h1>Something Went Wrong</h1>
-    <p>We encountered an unexpected server issue while processing your request. Please try again shortly.</p>
+    <div class="badge">Error 500 · Gangguan Sistem</div>
+    <h1>Terjadi Kendala di Server</h1>
+    <p>Maaf, terjadi gangguan saat memproses permintaanmu. Silakan coba beberapa saat lagi.</p>
     <div class="actions">
-      <a href="/" class="primary">Back to Home</a>
-      <a href="/catalog" class="secondary">Browse Catalog</a>
+      <a href="/" class="primary">Kembali ke Beranda</a>
+      <a href="/catalog" class="secondary">Lihat Katalog</a>
     </div>
   </div>
 </body>

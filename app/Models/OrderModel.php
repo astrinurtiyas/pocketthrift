@@ -26,35 +26,35 @@ class OrderModel extends Model
     public const PAYMENT_QRIS = 'qris';
 
     public const PAYMENT_LABELS = [
-        'bca'               => 'Bank BCA Transfer (Manual)',
+        'bca'               => 'Transfer Bank BCA (Manual)',
         'qris'              => 'QRIS',
-        'bank_transfer'     => 'Virtual Account / Bank Transfer',
+        'bank_transfer'     => 'Virtual Account / Transfer Bank',
         'echannel'          => 'Mandiri Bill Payment',
-        'permata'           => 'Permata Virtual Account',
+        'permata'           => 'Virtual Account Permata',
         'gopay'             => 'GoPay',
         'shopeepay'         => 'ShopeePay',
-        'credit_card'       => 'Credit / Debit Card',
-        'cstore'            => 'Convenience Store',
+        'credit_card'       => 'Kartu Kredit / Debit',
+        'cstore'            => 'Minimarket',
         'akulaku'           => 'Akulaku PayLater',
         'kredivo'           => 'Kredivo',
         'bca_klikpay'       => 'BCA KlikPay',
         'bri_epay'          => 'BRI e-Pay',
-        'cimb_clicks'       => 'Octo Clicks',
+        'cimb_clicks'       => 'OCTO Clicks',
         'danamon_online'    => 'Danamon Online',
         'uob_ezpay'         => 'UOB EZ Pay',
     ];
 
     public const TRANSACTION_STATUS_LABELS = [
-        'settlement'     => 'Settled',
-        'capture'        => 'Captured',
-        'pending'        => 'Pending Payment',
-        'deny'           => 'Denied',
-        'cancel'         => 'Cancelled',
-        'expire'         => 'Expired',
-        'failure'        => 'Failed',
-        'refund'         => 'Refunded',
-        'partial_refund' => 'Partially Refunded',
-        'chargeback'     => 'Chargeback',
+        'settlement'     => 'Lunas',
+        'capture'        => 'Berhasil',
+        'pending'        => 'Menunggu Pembayaran',
+        'deny'           => 'Ditolak',
+        'cancel'         => 'Dibatalkan',
+        'expire'         => 'Kedaluwarsa',
+        'failure'        => 'Gagal',
+        'refund'         => 'Dana Dikembalikan',
+        'partial_refund' => 'Pengembalian Sebagian',
+        'chargeback'     => 'Sanggahan (Chargeback)',
     ];
 
     protected $table            = 'orders';

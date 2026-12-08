@@ -45,8 +45,8 @@ globalThis.tailwind.config = {
         'full': '9999px',
       },
       fontFamily: {
-        'display': ['"Syne"', 'sans-serif'],
-        'headline': ['"Syne"', 'sans-serif'],
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
         'body': ['"Sora"', 'sans-serif'],
         'label': ['"Sora"', 'sans-serif'],
         'mono': ['"Space Mono"', 'monospace'],
@@ -73,7 +73,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -90,10 +90,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- ADMIN LOGO HEADER -->
     <div class="h-20 px-6 flex flex-col justify-center border-b border-pure-white/10">
       <a href="<?= site_url('admin') ?>" class="flex items-center">
-        <span class="font-headline font-extrabold text-headline-sm tracking-tighter text-pure-white uppercase">
+        <span class="font-display font-normal text-xl tracking-wider text-pure-white uppercase leading-none">
           POCKET
         </span>
-        <span class="font-headline font-extrabold text-headline-sm tracking-tighter bg-accent text-charcoal px-1.5 py-0.5 ml-1 uppercase">
+        <span class="font-display font-normal text-xl tracking-wider bg-accent text-charcoal px-1.5 py-0.5 ml-1 uppercase leading-none">
           VAULT
         </span>
       </a>

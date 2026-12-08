@@ -180,12 +180,12 @@ final class MidtransServiceTest extends CIUnitTestCase
     {
         $this->assertSame('GoPay', OrderModel::paymentLabel('gopay'));
         $this->assertSame('QRIS', OrderModel::paymentLabel('qris'));
-        $this->assertSame('Virtual Account / Bank Transfer', OrderModel::paymentLabel('bank_transfer'));
-        $this->assertSame('Bank BCA Transfer (Manual)', OrderModel::paymentLabel(null, 'bca'));
+        $this->assertSame('Virtual Account / Transfer Bank', OrderModel::paymentLabel('bank_transfer'));
+        $this->assertSame('Transfer Bank BCA (Manual)', OrderModel::paymentLabel(null, 'bca'));
         $this->assertSame('Midtrans Snap', OrderModel::paymentLabel(null, null));
 
-        $this->assertSame('Settled', OrderModel::transactionStatusLabel('settlement'));
-        $this->assertSame('Pending Payment', OrderModel::transactionStatusLabel('pending'));
+        $this->assertSame('Lunas', OrderModel::transactionStatusLabel('settlement'));
+        $this->assertSame('Menunggu Pembayaran', OrderModel::transactionStatusLabel('pending'));
         $this->assertSame('—', OrderModel::transactionStatusLabel(null));
     }
 }

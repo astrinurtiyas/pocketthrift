@@ -184,7 +184,7 @@ final class AdminOrdersAndBuyerLifecycleFeatureTest extends CIUnitTestCase
         $buyerHtml = $buyerOrdersRes->getBody();
         $this->assertStringContainsString('QRIS', $buyerHtml);
         $this->assertStringContainsString('JT9988776655', $buyerHtml);
-        $this->assertStringNotContainsString('Payment proof thumbnail', $buyerHtml);
+        $this->assertStringNotContainsString('Thumbnail bukti pembayaran', $buyerHtml);
         $this->assertStringNotContainsString(self::SERVER_KEY, $buyerHtml);
 
         // 7. Buyer marks order received (completed)
@@ -289,7 +289,7 @@ final class AdminOrdersAndBuyerLifecycleFeatureTest extends CIUnitTestCase
         $this->assertStringContainsString('Lanjutkan Pembayaran', $html);
         $this->assertStringContainsString('data-resume-snap="snap-stored-token-abc"', $html);
         $this->assertStringContainsString('Pembayaran sedang diproses', $html);
-        $this->assertStringContainsString('Virtual Account / Bank Transfer', $html);
+        $this->assertStringContainsString('Virtual Account / Transfer Bank', $html);
         $this->assertStringContainsString('https://app.sandbox.midtrans.com/snap/snap.js', $html);
         $this->assertStringNotContainsString('Bukti diterima, menunggu verifikasi', $html);
         $this->assertStringNotContainsString(self::SERVER_KEY, $html);

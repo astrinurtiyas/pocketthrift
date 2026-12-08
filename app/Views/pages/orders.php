@@ -11,11 +11,11 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
 <div class="border-b border-charcoal/20 bg-pure-white">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
     <nav class="flex items-center gap-2 text-label-sm font-mono uppercase text-charcoal/80" aria-label="Breadcrumb">
-      <a href="<?= site_url('/') ?>" class="hover:text-charcoal transition-colors">Home</a>
+      <a href="<?= site_url('/') ?>" class="hover:text-charcoal transition-colors">Beranda</a>
       <span class="text-charcoal font-bold">/</span>
-      <span class="text-charcoal font-bold">Order History &amp; Tracking</span>
+      <span class="text-charcoal font-bold">Riwayat &amp; Lacak Pesanan</span>
     </nav>
-    <span class="font-mono text-mono-sm text-charcoal/70 uppercase">1-of-1 Buyer Ledger</span>
+    <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Riwayat Pembeli 1-of-1</span>
   </div>
 </div>
 
@@ -29,7 +29,7 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
       </div>
 
       <div class="inline-block bg-charcoal text-pure-white font-mono text-mono-sm px-2.5 py-0.5 uppercase tracking-wider mb-2">
-        No Orders Yet
+        Belum Ada Pesanan
       </div>
 
       <h1 class="font-headline font-extrabold text-headline-md uppercase text-charcoal">
@@ -37,15 +37,15 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
       </h1>
 
       <p class="font-body text-body-md text-charcoal/80 mt-2 max-w-md mx-auto">
-        Kamu belum memiliki riwayat pesanan aktif maupun selesai di PocketThrift. Koleksi 1-of-1 preloved drop harian kami selalu diperbarui—temukan piece unikmu sekarang!
+        Kamu belum memiliki riwayat pesanan aktif maupun selesai di PocketThrift. Koleksi preloved 1-of-1 terbaru kami selalu diperbarui — yuk temukan outfit unikmu sekarang!
       </p>
 
       <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
         <a href="<?= site_url('catalog') ?>" class="w-full sm:w-auto bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-md uppercase px-8 py-3.5 border-2 border-charcoal transition-all text-center">
-          Explore Catalog Drops
+          Jelajahi Koleksi Katalog
         </a>
         <a href="<?= site_url('/') ?>" class="w-full sm:w-auto bg-pure-white text-charcoal hover:bg-light-surface font-headline font-bold text-label-md uppercase px-6 py-3.5 border border-charcoal transition-all text-center">
-          Back to Home
+          Kembali ke Beranda
         </a>
       </div>
     </div>
@@ -57,13 +57,13 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
       <div class="border-b-2 border-charcoal pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <div class="inline-block bg-charcoal text-accent font-mono text-mono-sm px-2 py-0.5 uppercase tracking-wider mb-2">
-            Archival Buyer Dashboard
+            Dasbor Pembeli
           </div>
           <h1 class="font-headline font-extrabold text-headline-md md:text-headline-lg uppercase text-charcoal">
-            My Orders (Pesanan Saya)
+            Pesanan Saya
           </h1>
           <p class="font-body text-body-sm text-charcoal/80 mt-1">
-            Track verification, shipping, and delivery for your 1-of-1 adopted thrift pieces.
+            Pantau status pembayaran, nomor resi pengiriman, dan riwayat koleksi 1-of-1 milikmu.
           </p>
         </div>
 
@@ -71,7 +71,7 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
         <div class="flex flex-wrap gap-1 bg-light-surface p-1 border border-charcoal/30">
           <?php
           $tabs = [
-              'all'                             => 'All (' . $counts['all'] . ')',
+              'all'                               => 'Semua (' . $counts['all'] . ')',
               OrderModel::STATUS_AWAITING_PAYMENT => 'Menunggu (' . $counts['awaiting_payment'] . ')',
               OrderModel::STATUS_ORDER_CREATED    => 'Dibuat (' . $counts['order_created'] . ')',
               OrderModel::STATUS_SHIPPED          => 'Dikirim (' . $counts['shipped'] . ')',
@@ -93,13 +93,13 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
         <!-- LEFT: ORDER CARDS LIST -->
         <div class="lg:col-span-5 space-y-4">
           <div class="flex items-center justify-between pb-2 border-b border-charcoal/20">
-            <span class="font-headline font-bold text-label-md uppercase text-charcoal">Select Order to Inspect</span>
-            <span class="font-mono text-mono-sm text-charcoal/70"><?= esc((string) count($orders)) ?> Orders Shown</span>
+            <span class="font-headline font-bold text-label-md uppercase text-charcoal">Pilih Pesanan</span>
+            <span class="font-mono text-mono-sm text-charcoal/70"><?= esc((string) count($orders)) ?> Pesanan</span>
           </div>
 
           <?php if (empty($orders)): ?>
             <div class="bg-pure-white border border-charcoal/20 p-6 font-mono text-mono-sm text-charcoal/70">
-              No orders in this status filter.
+              Belum ada pesanan pada status ini.
             </div>
           <?php endif; ?>
 
@@ -107,7 +107,7 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
             <?php
             $isSelected  = ($ord['order_number'] === $selectedNumber);
             $ordItems    = $ord['items'] ?? [];
-            $firstTitle  = $ordItems[0]['item_name'] ?? 'Order Items';
+            $firstTitle  = $ordItems[0]['item_name'] ?? 'Item Pesanan';
             $extraCount  = max(0, count($ordItems) - 1);
             $badgeStyle  = match ($ord['status']) {
                 OrderModel::STATUS_SHIPPED       => 'bg-charcoal text-accent border-charcoal',
@@ -139,17 +139,17 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
                   <div class="font-headline font-bold text-label-md uppercase text-charcoal truncate">
                     <?= esc($firstTitle) ?><?= $extraCount > 0 ? ' +' . $extraCount : '' ?>
                   </div>
-                  <div class="font-mono text-mono-sm text-charcoal/70"><?= esc((string) count($ordItems)) ?> Item(s) · 1-of-1</div>
+                  <div class="font-mono text-mono-sm text-charcoal/70"><?= esc((string) count($ordItems)) ?> Item · 1-of-1</div>
                 </div>
               </div>
 
               <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between">
                 <div>
-                  <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Total Amount</span>
+                  <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Total Pembayaran</span>
                   <div class="font-mono font-bold text-body-lg text-charcoal"><?= esc(rupiah((int) $ord['total'])) ?></div>
                 </div>
                 <div class="flex items-center gap-1 font-headline text-label-sm uppercase font-bold text-charcoal">
-                  <span>View Details</span>
+                  <span>Lihat Detail</span>
                   <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
                 </div>
               </div>
@@ -175,15 +175,15 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
 </div>
 
 <!-- RECEIPT FULLSCREEN MODAL -->
-<div id="receipt-modal" role="dialog" aria-modal="true" aria-label="Payment receipt preview" class="fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+<div id="receipt-modal" role="dialog" aria-modal="true" aria-label="Pratinjau bukti pembayaran" class="fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
   <div class="bg-pure-white border-2 border-charcoal max-w-lg w-full p-6 text-center shadow-2xl relative">
-    <button type="button" id="btn-close-receipt" class="absolute top-4 right-4 text-charcoal hover:text-accent font-mono text-mono-sm p-1" aria-label="Close receipt modal">
+    <button type="button" id="btn-close-receipt" class="absolute top-4 right-4 text-charcoal hover:text-accent font-mono text-mono-sm p-1" aria-label="Tutup modal bukti">
       <span class="material-symbols-outlined text-headline-sm">close</span>
     </button>
 
-    <div class="font-mono text-mono-sm text-charcoal/70 uppercase">Digital Payment Proof</div>
+    <div class="font-mono text-mono-sm text-charcoal/70 uppercase">Arsip Bukti Pembayaran</div>
     <h3 id="receipt-modal-title" class="font-headline font-extrabold text-headline-sm uppercase text-charcoal mt-1">
-      Transfer Receipt
+      Bukti Transfer
     </h3>
 
     <div id="receipt-preview-box" class="mt-4 bg-light-surface border border-charcoal/20 p-3 flex items-center justify-center min-h-[240px]">
@@ -191,7 +191,7 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
 
     <div class="mt-5">
       <button type="button" id="btn-close-receipt-footer" class="w-full bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-md uppercase py-3 border-2 border-charcoal transition-colors">
-        Close Inspection
+        Tutup Pratinjau
       </button>
     </div>
   </div>
@@ -315,7 +315,7 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
           if (!receiptModal || !receiptBox) return;
 
           if (receiptTitle) {
-            receiptTitle.textContent = 'Receipt #' + ord + ' · ' + total;
+            receiptTitle.textContent = 'Bukti #' + ord + ' · ' + total;
           }
           receiptBox.innerHTML = '';
           if (isPdf) {
@@ -324,7 +324,7 @@ $selectedNumber = $selectedOrder['order_number'] ?? '';
             link.target = '_blank';
             link.rel = 'noopener noreferrer';
             link.className = 'bg-charcoal text-pure-white px-5 py-3 font-mono text-mono-sm uppercase underline';
-            link.textContent = 'Open PDF Receipt in New Tab';
+            link.textContent = 'Buka Bukti PDF di Tab Baru';
             receiptBox.appendChild(link);
           } else {
             const img = document.createElement('img');

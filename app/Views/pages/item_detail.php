@@ -31,9 +31,9 @@ if ($isBooked && ! empty($item['booked_until'])) {
 <div class="bg-pure-white border-b border-charcoal/15 py-3 px-4 sm:px-6 lg:px-8">
   <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
     <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-mono text-mono-sm text-charcoal/70 uppercase">
-      <a href="<?= site_url('/') ?>" class="hover:text-charcoal transition-colors">Home</a>
+      <a href="<?= site_url('/') ?>" class="hover:text-charcoal transition-colors">Beranda</a>
       <span>/</span>
-      <a href="<?= site_url('catalog') ?>" class="hover:text-charcoal transition-colors">All Catalog</a>
+      <a href="<?= site_url('catalog') ?>" class="hover:text-charcoal transition-colors">Semua Katalog</a>
       <?php if (! empty($item['category_slug']) && ! empty($item['category_name'])): ?>
         <span>/</span>
         <a href="<?= site_url('catalog?category=' . urlencode((string) $item['category_slug'])) ?>" class="hover:text-charcoal transition-colors">
@@ -48,16 +48,16 @@ if ($isBooked && ! empty($item['booked_until'])) {
       <?php if ($isAvailable): ?>
         <span class="inline-flex items-center gap-1.5 text-charcoal font-semibold uppercase">
           <span class="w-2 h-2 bg-accent rounded-full animate-ping"></span>
-          <span>1 Unit Available · First Pay First Get</span>
+          <span>Tersedia 1 Unit · Siapa Cepat Dia Dapat</span>
         </span>
       <?php elseif ($isBooked): ?>
         <span class="inline-flex items-center gap-1.5 text-charcoal/80 font-semibold uppercase">
           <span class="w-2 h-2 bg-medium-gray rounded-full"></span>
-          <span>Booked<?= $bookedMinutesLeft !== null ? ' (' . $bookedMinutesLeft . 'm Left)' : '' ?></span>
+          <span>Dibooking<?= $bookedMinutesLeft !== null ? ' (' . $bookedMinutesLeft . 'm Lagi)' : '' ?></span>
         </span>
       <?php else: ?>
         <span class="inline-flex items-center gap-1.5 text-charcoal/70 font-semibold uppercase">
-          <span>Adopted / Sold Archive</span>
+          <span>Arsip Terjual</span>
         </span>
       <?php endif; ?>
     </div>
@@ -81,7 +81,7 @@ if ($isBooked && ! empty($item['booked_until'])) {
         <?php if ($isSold): ?>
           <div class="absolute inset-0 bg-charcoal/40 flex items-center justify-center p-4 pointer-events-none">
             <div class="border-2 border-pure-white text-pure-white font-headline text-display-md-mobile sm:text-display-md font-extrabold uppercase tracking-widest px-6 py-3 rotate-[-10deg] shadow-md text-center bg-charcoal/60">
-              ADOPTED / SOLD
+              TERJUAL
             </div>
           </div>
         <?php endif; ?>
@@ -89,15 +89,15 @@ if ($isBooked && ! empty($item['booked_until'])) {
         <!-- 1-of-1 Scarcity Badge Overlay -->
         <div class="absolute top-4 left-4 z-10 flex flex-col gap-1.5">
           <span class="bg-charcoal text-pure-white font-mono text-label-sm font-bold px-3 py-1 uppercase tracking-widest border border-charcoal shadow-sm">
-            1-of-1 Single Unit
+            Stok Tunggal 1-of-1
           </span>
           <?php if ($isBooked): ?>
             <span class="bg-medium-gray text-pure-white font-mono text-label-sm font-bold px-3 py-1 uppercase tracking-widest border border-charcoal/40">
-              Booked<?= $bookedMinutesLeft !== null ? ' (' . $bookedMinutesLeft . 'm Left)' : '' ?>
+              Dibooking<?= $bookedMinutesLeft !== null ? ' (' . $bookedMinutesLeft . 'm Lagi)' : '' ?>
             </span>
           <?php elseif ($isAvailable): ?>
             <span class="bg-accent text-charcoal font-headline text-label-sm font-extrabold px-3 py-1 uppercase tracking-widest border border-charcoal shadow-sm">
-              Drop 04 Vault Pick
+              Pilihan Drop 04
             </span>
           <?php endif; ?>
         </div>
@@ -108,13 +108,13 @@ if ($isBooked && ! empty($item['booked_until'])) {
                   data-wishlist-btn
                   data-item-id="<?= $itemId ?>"
                   aria-pressed="false"
-                  aria-label="Save <?= esc($item['name']) ?> to wishlist"
+                  aria-label="Simpan <?= esc($item['name']) ?> ke wishlist"
                   class="w-10 h-10 bg-pure-white hover:bg-accent border border-charcoal/30 flex items-center justify-center text-charcoal transition-colors shadow-sm">
             <span class="material-symbols-outlined text-body-lg">favorite</span>
           </button>
           <button type="button"
                   id="btn-open-zoom"
-                  aria-label="Zoom Photo"
+                  aria-label="Perbesar Foto"
                   class="w-10 h-10 bg-pure-white hover:bg-light-gray border border-charcoal/30 flex items-center justify-center text-charcoal transition-colors shadow-sm">
             <span class="material-symbols-outlined text-body-lg">zoom_in</span>
           </button>
@@ -122,7 +122,7 @@ if ($isBooked && ! empty($item['booked_until'])) {
 
         <?php if (! empty($item['garment_type'])): ?>
           <div class="absolute bottom-4 left-4 z-10 bg-pure-white/95 border border-charcoal/20 px-3 py-1 font-mono text-label-sm text-charcoal uppercase">
-            <?= esc($item['garment_type']) ?> · Size <?= esc($item['size']) ?>
+            <?= esc($item['garment_type']) ?> · Ukuran <?= esc($item['size']) ?>
           </div>
         <?php endif; ?>
       </div>
@@ -180,7 +180,7 @@ if ($isBooked && ! empty($item['booked_until'])) {
             <?= esc(rupiah((int) $item['price'])) ?>
           </span>
           <span class="bg-accent text-charcoal font-headline text-label-sm font-extrabold px-2 py-0.5 uppercase tracking-wider">
-            1-of-1 Value
+            Koleksi 1-of-1
           </span>
         </div>
 
@@ -192,27 +192,27 @@ if ($isBooked && ! empty($item['booked_until'])) {
               <?php if ($isAvailable): ?>
                 <span class="bg-charcoal text-pure-white font-mono text-label-sm px-2.5 py-1 uppercase tracking-wider font-bold inline-flex items-center gap-1.5 border border-charcoal">
                   <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                  <span>Available (In Ready Stock)</span>
+                  <span>Tersedia (Siap Dikirim)</span>
                 </span>
               <?php elseif ($isBooked): ?>
                 <span class="bg-medium-gray text-pure-white font-mono text-label-sm px-2.5 py-1 uppercase tracking-wider font-bold inline-flex items-center gap-1.5 border border-charcoal/40">
                   <span class="material-symbols-outlined text-body-sm">schedule</span>
-                  <span>Booked<?= $bookedMinutesLeft !== null ? ' (' . $bookedMinutesLeft . 'm Left)' : '' ?></span>
+                  <span>Dibooking<?= $bookedMinutesLeft !== null ? ' (' . $bookedMinutesLeft . 'm Lagi)' : '' ?></span>
                 </span>
               <?php else: ?>
                 <span class="bg-charcoal text-pure-white font-headline text-label-sm font-extrabold px-3 py-1 uppercase tracking-widest border border-charcoal">
-                  Adopted / Sold
+                  Terjual
                 </span>
               <?php endif; ?>
             </div>
           </div>
           <p class="font-body text-body-sm text-charcoal/80">
             <?php if ($isAvailable): ?>
-              Only <strong>1 unit</strong> exists. Putting it in your bag does not lock it. First pay first get (siapa cepat dia dapat).
+              Hanya ada <strong>1 unit</strong>. Memasukkan ke tas belum mengunci stok — siapa cepat bayar, dia yang dapat.
             <?php elseif ($isBooked): ?>
-              Another shopper currently holds a 15-minute checkout lock on this 1-of-1 piece. If unpaid, it returns to available automatically.
+              Pembeli lain sedang mengunci item ini dalam sesi checkout 15 menit. Jika tidak diselesaikan, item otomatis kembali tersedia.
             <?php else: ?>
-              This curated 1-of-1 garment has been paid &amp; permanently adopted in the PocketThrift archive.
+              Item 1-of-1 ini sudah terjual dan tersimpan permanen di arsip koleksi PocketThrift.
             <?php endif; ?>
           </p>
         </div>
@@ -221,50 +221,50 @@ if ($isBooked && ! empty($item['booked_until'])) {
         <div class="mt-6 border-t border-charcoal/15 pt-5">
           <div class="flex items-center justify-between mb-3">
             <h2 class="font-headline font-extrabold text-label-lg uppercase tracking-wider text-charcoal">
-              Garment Measurements
+              Detail Ukuran Pakaian
             </h2>
-            <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Flat Lay (cm)</span>
+            <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Diukur Mendatar (cm)</span>
           </div>
 
           <div class="grid grid-cols-2 gap-3 font-mono text-body-sm mb-3">
             <div class="p-3 bg-light-surface border border-charcoal/20 flex flex-col justify-between">
-              <span class="text-charcoal/70 text-label-sm uppercase">Chest Width:</span>
+              <span class="text-charcoal/70 text-label-sm uppercase">Lebar Dada:</span>
               <div class="mt-1 flex items-baseline gap-1">
                 <?php if ($chestCm !== null): ?>
                   <span class="font-bold text-headline-sm text-charcoal"><?= esc((string) $chestCm) ?></span>
                   <span class="text-label-sm text-charcoal/80">cm (LD <?= esc((string) ($chestCm * 2)) ?>)</span>
                 <?php else: ?>
-                  <span class="font-bold text-body-md text-charcoal/70">N/A</span>
+                  <span class="font-bold text-body-md text-charcoal/70">—</span>
                 <?php endif; ?>
               </div>
             </div>
 
             <div class="p-3 bg-light-surface border border-charcoal/20 flex flex-col justify-between">
-              <span class="text-charcoal/70 text-label-sm uppercase">Body Length:</span>
+              <span class="text-charcoal/70 text-label-sm uppercase">Panjang Baju:</span>
               <div class="mt-1 flex items-baseline gap-1">
                 <?php if ($lengthCm !== null): ?>
                   <span class="font-bold text-headline-sm text-charcoal"><?= esc((string) $lengthCm) ?></span>
                   <span class="text-label-sm text-charcoal/80">cm</span>
                 <?php else: ?>
-                  <span class="font-bold text-body-md text-charcoal/70">N/A</span>
+                  <span class="font-bold text-body-md text-charcoal/70">—</span>
                 <?php endif; ?>
               </div>
             </div>
 
             <div class="p-3 bg-light-surface border border-charcoal/20 flex flex-col justify-between">
-              <span class="text-charcoal/70 text-label-sm uppercase">Shoulder:</span>
+              <span class="text-charcoal/70 text-label-sm uppercase">Lebar Bahu:</span>
               <div class="mt-1 flex items-baseline gap-1">
                 <?php if ($shoulderCm !== null): ?>
                   <span class="font-bold text-body-lg text-charcoal"><?= esc((string) $shoulderCm) ?></span>
                   <span class="text-label-sm text-charcoal/80">cm</span>
                 <?php else: ?>
-                  <span class="font-bold text-body-md text-charcoal/70">N/A</span>
+                  <span class="font-bold text-body-md text-charcoal/70">—</span>
                 <?php endif; ?>
               </div>
             </div>
 
             <div class="p-3 bg-light-surface border border-charcoal/20 flex flex-col justify-between">
-              <span class="text-charcoal/70 text-label-sm uppercase">Tag Size:</span>
+              <span class="text-charcoal/70 text-label-sm uppercase">Ukuran Tag:</span>
               <div class="mt-1 flex items-baseline gap-1">
                 <span class="font-bold text-body-lg text-charcoal"><?= esc($item['size']) ?></span>
               </div>
@@ -275,12 +275,12 @@ if ($isBooked && ! empty($item['booked_until'])) {
         <!-- Curator Condition Note -->
         <div class="mt-6 border-t border-charcoal/15 pt-5">
           <h2 class="font-headline font-extrabold text-label-lg uppercase tracking-wider text-charcoal mb-2">
-            Curator Condition Note
+            Catatan Kurator &amp; Kondisi
           </h2>
           <div class="p-3.5 bg-light-surface border border-charcoal/20 space-y-1.5 font-body text-body-sm text-charcoal/85">
             <div class="flex items-center gap-2 font-mono text-label-sm font-bold uppercase text-charcoal">
               <span class="text-accent bg-charcoal px-2 py-0.5"><?= esc($condLabel) ?></span>
-              <span>Inspected &amp; Sanitized</span>
+              <span>Sudah Dicek &amp; Disterilkan</span>
             </div>
             <p><?= esc($item['condition_note']) ?></p>
           </div>
@@ -297,14 +297,14 @@ if ($isBooked && ! empty($item['booked_until'])) {
                     data-item-id="<?= $itemId ?>"
                     class="w-full bg-pure-white hover:bg-light-gray text-charcoal border-2 border-charcoal py-3 px-3 font-headline font-extrabold uppercase text-label-sm tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-charcoal">
               <span class="material-symbols-outlined text-body-md">shopping_bag</span>
-              <span class="whitespace-nowrap">Add to Bag</span>
+              <span class="whitespace-nowrap">Tambah ke Tas</span>
             </button>
 
             <button type="button"
                     id="btn-checkout-now"
                     data-item-id="<?= $itemId ?>"
                     class="w-full bg-accent text-charcoal hover:bg-charcoal hover:text-pure-white border-2 border-charcoal py-3 px-3 font-headline font-extrabold uppercase text-label-sm tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 shadow-sm focus-visible:ring-2 focus-visible:ring-charcoal">
-              <span class="whitespace-nowrap">Checkout Now</span>
+              <span class="whitespace-nowrap">Checkout Sekarang</span>
               <span class="material-symbols-outlined text-body-md">arrow_forward</span>
             </button>
           </div>
@@ -314,7 +314,7 @@ if ($isBooked && ! empty($item['booked_until'])) {
                   data-item-id="<?= $itemId ?>"
                   class="w-full bg-medium-gray/30 text-charcoal/70 border-2 border-medium-gray py-4 px-6 font-headline font-extrabold uppercase text-label-md tracking-wider cursor-not-allowed inline-flex items-center justify-center gap-2">
             <span class="material-symbols-outlined text-body-md">schedule</span>
-            <span>Booked - someone is checking out</span>
+            <span>Dibooking — sedang dicheckout pembeli lain</span>
           </button>
         <?php else: ?>
           <div class="space-y-3">
@@ -323,10 +323,10 @@ if ($isBooked && ! empty($item['booked_until'])) {
                     data-item-id="<?= $itemId ?>"
                     class="w-full bg-light-surface text-charcoal/50 border-2 border-charcoal/30 py-4 px-6 font-headline font-extrabold uppercase text-label-lg tracking-widest cursor-not-allowed inline-flex items-center justify-center gap-2">
               <span class="material-symbols-outlined text-body-md">lock</span>
-              <span>Adopted (Sold Out)</span>
+              <span>Terjual Habis</span>
             </button>
             <a href="<?= site_url('catalog?style=' . urlencode((string) $item['style']) . '&available=1') ?>" class="w-full bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal border-2 border-charcoal py-3 px-4 font-headline font-bold uppercase text-label-md tracking-wider transition-colors inline-flex items-center justify-center gap-2">
-              <span>View similar in <?= esc($styleLabel) ?></span>
+              <span>Lihat koleksi serupa di <?= esc($styleLabel) ?></span>
               <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
             </a>
           </div>
@@ -337,19 +337,19 @@ if ($isBooked && ! empty($item['booked_until'])) {
 
   </div>
 
-  <!-- STYLING NOTES & OUTFIT IDEAS (HIDDEN WHEN EMPTY) -->
+  <!-- TIPS STYLING & IDE OUTFIT (HIDDEN WHEN EMPTY) -->
   <?php if (! empty($stylingCards)): ?>
     <section class="mt-16 bg-pure-white border border-charcoal/20 p-8 sm:p-12">
       <div class="border-b border-charcoal/20 pb-4 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <span class="inline-block bg-charcoal text-accent px-2 py-0.5 font-mono text-label-sm uppercase tracking-widest font-bold mb-1">
-            Styling Vault Editorial
+            Inspirasi Padu Padan
           </span>
           <h2 class="font-headline font-extrabold text-headline-lg uppercase text-charcoal tracking-wide">
-            Styling Notes &amp; Outfit Ideas
+            Tips Styling &amp; Ide Outfit
           </h2>
         </div>
-        <span class="font-mono text-mono-sm text-charcoal/70">Korean Acubi Streetech Formulation</span>
+        <span class="font-mono text-mono-sm text-charcoal/70">Rekomendasi Gaya Korean Acubi Streetech</span>
       </div>
 
       <div class="grid grid-cols-1 <?= count($stylingCards) === 3 ? 'md:grid-cols-3' : (count($stylingCards) === 2 ? 'md:grid-cols-2' : 'md:grid-cols-1') ?> gap-6 items-stretch">
@@ -357,7 +357,7 @@ if ($isBooked && ! empty($item['booked_until'])) {
           <div class="bg-light-surface border border-charcoal/20 p-6 flex flex-col justify-between">
             <div>
               <span class="inline-block bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 uppercase tracking-wider mb-3">
-                Look <?= sprintf('%02d', $idx + 1) ?>
+                Gaya <?= sprintf('%02d', $idx + 1) ?>
               </span>
               <h3 class="font-headline font-extrabold text-headline-sm uppercase text-charcoal mb-2">
                 <?= esc($card['title']) ?>
@@ -367,8 +367,8 @@ if ($isBooked && ! empty($item['booked_until'])) {
               </p>
             </div>
             <div class="pt-4 border-t border-charcoal/15 flex items-center justify-between font-mono text-mono-sm">
-              <span class="text-charcoal/70 uppercase">Style: <?= esc($styleLabel) ?></span>
-              <span class="text-charcoal font-bold">1-of-1 Curation</span>
+              <span class="text-charcoal/70 uppercase">Gaya: <?= esc($styleLabel) ?></span>
+              <span class="text-charcoal font-bold">Kurasi 1-of-1</span>
             </div>
           </div>
         <?php endforeach; ?>
@@ -376,20 +376,20 @@ if ($isBooked && ! empty($item['booked_until'])) {
     </section>
   <?php endif; ?>
 
-  <!-- YOU MAY ALSO LIKE -->
+  <!-- MUNGKIN KAMU JUGA SUKA -->
   <?php if (! empty($relatedItems)): ?>
     <section class="mt-16 bg-pure-white border border-charcoal/20 p-8 sm:p-12">
       <div class="border-b border-charcoal/20 pb-4 mb-8 flex items-center justify-between">
         <div>
           <span class="inline-block bg-charcoal text-accent px-2 py-0.5 font-mono text-label-sm uppercase tracking-widest font-bold mb-1">
-            Archival Matches
+            Pilihan Senada
           </span>
           <h2 class="font-headline font-extrabold text-headline-lg uppercase text-charcoal tracking-wide">
-            You May Also Like
+            Mungkin Kamu Juga Suka
           </h2>
         </div>
         <a href="<?= site_url('catalog') ?>" class="font-headline text-label-md uppercase tracking-wider text-charcoal hover:text-accent font-bold flex items-center gap-1 transition-colors">
-          View Entire Vault <span class="material-symbols-outlined text-body-sm">north_east</span>
+          Lihat Semua Katalog <span class="material-symbols-outlined text-body-sm">north_east</span>
         </a>
       </div>
 
@@ -404,12 +404,12 @@ if ($isBooked && ! empty($item['booked_until'])) {
 </div>
 
 <!-- ZOOM LIGHTBOX MODAL -->
-<div id="zoom-modal" role="dialog" aria-modal="true" aria-label="Zoomed product photo" class="fixed inset-0 z-50 bg-charcoal/85 hidden flex items-center justify-center p-4">
+<div id="zoom-modal" role="dialog" aria-modal="true" aria-label="Foto produk diperbesar" class="fixed inset-0 z-50 bg-charcoal/85 hidden flex items-center justify-center p-4">
   <div class="relative max-w-2xl w-full bg-pure-white border-2 border-charcoal p-2">
-    <button type="button" id="btn-close-zoom" aria-label="Close zoomed photo" class="absolute top-4 right-4 z-10 w-10 h-10 bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal flex items-center justify-center transition-colors">
+    <button type="button" id="btn-close-zoom" aria-label="Tutup perbesaran foto" class="absolute top-4 right-4 z-10 w-10 h-10 bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal flex items-center justify-center transition-colors">
       <span class="material-symbols-outlined text-body-lg">close</span>
     </button>
-    <img id="zoom-modal-image" src="<?= esc($mainPhoto) ?>" alt="<?= esc($item['name']) ?> zoomed" class="w-full max-h-[82vh] object-contain bg-light-surface">
+    <img id="zoom-modal-image" src="<?= esc($mainPhoto) ?>" alt="<?= esc($item['name']) ?> diperbesar" class="w-full max-h-[82vh] object-contain bg-light-surface">
   </div>
 </div>
 
@@ -481,9 +481,9 @@ if ($isBooked && ! empty($item['booked_until'])) {
         addBtn.disabled = true;
         try {
           const data = await window.pocketCartAdd(itemId);
-          window.showPocketToast && window.showPocketToast(data.message || 'Bag updated');
+          window.showPocketToast && window.showPocketToast(data.message || 'Tas diperbarui');
         } catch (err) {
-          window.showPocketToast && window.showPocketToast('Could not add item to bag');
+          window.showPocketToast && window.showPocketToast('Gagal menambahkan ke tas');
         } finally {
           addBtn.disabled = false;
         }
@@ -499,7 +499,7 @@ if ($isBooked && ! empty($item['booked_until'])) {
           try {
             const data = await window.pocketCartAdd(itemId);
             if (!data.ok) {
-              window.showPocketToast && window.showPocketToast(data.message || 'Item unavailable');
+              window.showPocketToast && window.showPocketToast(data.message || 'Item tidak tersedia');
               return;
             }
           } catch (err) {

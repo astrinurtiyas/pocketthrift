@@ -8,8 +8,8 @@
         POCKETTHRIFT®
       </div>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between text-pure-white/70 font-mono text-mono-sm mt-3 uppercase tracking-wider gap-2">
-        <span>Curated Archival Fashion · 1-of-1 Vault Mechanics</span>
-        <span>Depop Structure · Acubi Streetech Form</span>
+        <span>Fesyen Preloved Terkurasi · Sistem Stok 1-of-1</span>
+        <span>Gaya Monokrom · Acubi Streetech</span>
       </div>
     </div>
 
@@ -19,54 +19,54 @@
       <!-- Column 1: Store Information -->
       <div>
         <h4 class="font-headline font-bold text-headline-sm uppercase tracking-wider text-pure-white mb-4">
-          Store Info
+          Info Toko
         </h4>
         <p class="text-body-sm text-pure-white/80 mb-3 font-body">
-          PocketThrift is a curated online preloved vault based in Jakarta &amp; Bandung, specializing in Acubi, Streetech, Y2K, and rare archival streetwear.
+          PocketThrift adalah toko preloved online terkurasi berbasis di Jakarta &amp; Bandung, fokus pada koleksi Acubi, Streetech, Y2K, dan streetwear pilihan.
         </p>
         <ul class="space-y-1.5 text-mono-sm font-mono text-pure-white/80">
-          <li><span class="text-pure-white font-semibold">Vault Hours:</span> 24/7 Online</li>
-          <li><span class="text-pure-white font-semibold">Drop Schedule:</span> Every Friday 19:00 WIB</li>
-          <li><span class="text-pure-white font-semibold">Authenticity:</span> 100% Inspected</li>
+          <li><span class="text-pure-white font-semibold">Jam Operasional:</span> Online 24/7</li>
+          <li><span class="text-pure-white font-semibold">Jadwal Drop:</span> Jumat 19:00 WIB</li>
+          <li><span class="text-pure-white font-semibold">Keaslian:</span> 100% Dicek Kurator</li>
         </ul>
       </div>
 
       <!-- Column 2: First Pay First Get Policy -->
       <div>
         <h4 class="font-headline font-bold text-headline-sm uppercase tracking-wider text-pure-white mb-4">
-          Policy &amp; Rules
+          Aturan Belanja
         </h4>
         <ul class="space-y-2 text-body-sm text-pure-white/80 font-body">
-          <li><strong class="text-pure-white">1-of-1 Only:</strong> Exactly 1 item per stock.</li>
-          <li><strong class="text-pure-white">First Pay First Get:</strong> Cart checkout does not lock item until payment starts.</li>
-          <li><strong class="text-pure-white">15 Min Booking:</strong> Auto-release timer on unpaid checkout.</li>
-          <li><strong class="text-pure-white">Adopted Items:</strong> Remain in catalog dimmed for archive transparency.</li>
-          <li><strong class="text-pure-white">Delivery:</strong> JNE, SiCepat, Paxel with tracking.</li>
+          <li><strong class="text-pure-white">Khusus 1-of-1:</strong> Hanya 1 stok untuk tiap item.</li>
+          <li><strong class="text-pure-white">Siapa Cepat Dia Dapat:</strong> Masuk tas belum mengunci stok sampai lanjut checkout.</li>
+          <li><strong class="text-pure-white">Kunci 15 Menit:</strong> Otomatis lepas kembali ke katalog jika belum dibayar.</li>
+          <li><strong class="text-pure-white">Arsip Terjual:</strong> Tetap tampil transparan sebagai referensi koleksi.</li>
+          <li><strong class="text-pure-white">Pengiriman:</strong> J&amp;T, JNE, SiCepat, AnterAja lengkap dengan resi.</li>
         </ul>
       </div>
 
       <!-- Column 3: Navigation -->
       <div>
         <h4 class="font-headline font-bold text-headline-sm uppercase tracking-wider text-pure-white mb-4">
-          Navigation
+          Navigasi
         </h4>
         <ul class="space-y-2 text-body-sm text-pure-white/80 font-body">
-          <li><a href="<?= site_url('/') ?>" class="hover:text-accent transition-colors">Home Page</a></li>
-          <li><a href="<?= site_url('catalog') ?>" class="hover:text-accent transition-colors">All Catalog (Vault)</a></li>
-          <li><a href="<?= site_url('catalog?cat=women') ?>" class="hover:text-accent transition-colors">Women&#39;s Collection</a></li>
-          <li><a href="<?= site_url('catalog?cat=men') ?>" class="hover:text-accent transition-colors">Men&#39;s Collection</a></li>
-          <li><a href="<?= site_url('catalog?cat=kids') ?>" class="hover:text-accent transition-colors">Kids&#39; Collection</a></li>
-          <li><a href="<?= site_url('catalog?cat=adopted') ?>" class="hover:text-accent transition-colors">Adopted Archive</a></li>
+          <li><a href="<?= site_url('/') ?>" class="hover:text-accent transition-colors">Beranda</a></li>
+          <li><a href="<?= site_url('catalog') ?>" class="hover:text-accent transition-colors">Semua Katalog</a></li>
+          <li><a href="<?= site_url('catalog?cat=women') ?>" class="hover:text-accent transition-colors">Koleksi Wanita</a></li>
+          <li><a href="<?= site_url('catalog?cat=men') ?>" class="hover:text-accent transition-colors">Koleksi Pria</a></li>
+          <li><a href="<?= site_url('catalog?cat=kids') ?>" class="hover:text-accent transition-colors">Koleksi Anak</a></li>
+          <li><a href="<?= site_url('catalog?cat=adopted') ?>" class="hover:text-accent transition-colors">Arsip Terjual</a></li>
         </ul>
       </div>
 
       <!-- Column 4: Social Links & Drop Alerts -->
       <div>
         <h4 class="font-headline font-bold text-headline-sm uppercase tracking-wider text-pure-white mb-4">
-          Social &amp; Alerts
+          Sosial &amp; Info Drop
         </h4>
         <p class="text-body-sm text-pure-white/80 mb-3 font-body">
-          Follow our drops &amp; lookbooks on social media:
+          Ikuti jadwal rilis &amp; inspirasi outfit terbaru kami:
         </p>
         <div class="flex flex-col gap-2 mb-4 font-mono text-mono-sm">
           <a href="https://instagram.com" target="_blank" rel="noreferrer" class="text-pure-white/80 hover:text-accent transition-colors flex items-center gap-2">
@@ -84,9 +84,9 @@
         </div>
 
         <form class="flex flex-col gap-2">
-          <input type="email" placeholder="Drop alerts via email..." class="bg-pure-white/10 text-pure-white placeholder-pure-white/60 border border-pure-white/20 px-3 py-2 text-body-sm outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent">
+          <input type="email" placeholder="Email untuk info drop baru..." class="bg-pure-white/10 text-pure-white placeholder-pure-white/60 border border-pure-white/20 px-3 py-2 text-body-sm outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent">
           <button type="submit" class="bg-accent text-charcoal font-headline font-bold uppercase text-label-sm py-2 px-4 hover:bg-pure-white transition-colors">
-            Get Notified
+            Langganan Info
           </button>
         </form>
       </div>
@@ -96,7 +96,7 @@
     <!-- BOTTOM ROW -->
     <div class="border-t border-pure-white/10 pt-6 flex flex-col sm:flex-row sm:items-center justify-between text-pure-white/70 font-mono text-mono-sm gap-4">
       <div>
-        © <?= date('Y') ?> PocketThrift Indonesia. All Rights Reserved. Curated 1-of-1 Preloved Vault.
+        © <?= date('Y') ?> PocketThrift Indonesia. Hak Cipta Dilindungi. Koleksi Preloved 1-of-1 Terkurasi.
       </div>
       <div class="flex items-center gap-6">
         <a href="<?= site_url('/#policy-info') ?>" class="hover:text-pure-white transition-colors">Syarat &amp; Ketentuan</a>

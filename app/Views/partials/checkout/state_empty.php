@@ -5,16 +5,16 @@
     </div>
 
     <h1 class="font-headline font-extrabold text-headline-md uppercase text-charcoal">
-      Your Curated Bag is Empty
+      Tas Belanjamu Masih Kosong
     </h1>
 
     <p class="font-body text-body-md text-charcoal/80 mt-2 max-w-md mx-auto">
-      No 1-of-1 pieces are currently in your bag. Fresh preloved streetwear drops daily—find your next unique fit now.
+      Belum ada item 1-of-1 di dalam tasmu. Koleksi preloved terbaru terus rilis — yuk cari outfit unik pilihanmu sekarang!
     </p>
 
     <div class="mt-8">
       <a href="<?= site_url('catalog') ?>" class="inline-block bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-md uppercase px-8 py-3.5 border-2 border-charcoal transition-all">
-        Explore Fresh Drops Catalog
+        Jelajahi Koleksi Terbaru
       </a>
     </div>
   </div>

@@ -24,21 +24,21 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
         <div>
           <div class="flex items-center gap-2">
             <span class="bg-accent text-charcoal font-headline text-label-sm font-extrabold uppercase px-2 py-0.5 tracking-wider">
-              1-of-1 Vault Reserve
+              Kunci Stok 1-of-1
             </span>
-            <span class="font-mono text-mono-sm text-pure-white/70">Order: #<?= esc($order['order_number']) ?></span>
+            <span class="font-mono text-mono-sm text-pure-white/70">Pesanan: #<?= esc($order['order_number']) ?></span>
           </div>
           <h1 class="font-headline font-bold text-headline-sm md:text-headline-md uppercase text-pure-white mt-1">
-            Your items are temporarily locked for checkout
+            Item kamu sedang dikunci sementara untuk checkout
           </h1>
           <p class="font-body text-body-sm text-pure-white/80 max-w-2xl mt-1">
-            Because each curated thrift piece has only <strong class="text-accent font-semibold">1 unit in stock</strong>, other shoppers are currently blocked from purchasing these pieces while your session is active. Complete payment via Midtrans before the timer reaches zero.
+            Karena tiap item preloved hanya punya <strong class="text-accent font-semibold">1 stok saja</strong>, pembeli lain tidak bisa mengambil item ini selama sesi kamu aktif. Selesaikan pembayaran lewat Midtrans sebelum timer habis.
           </p>
         </div>
       </div>
 
       <div class="bg-pure-white/10 border border-pure-white/20 p-4 flex flex-col items-center justify-center min-w-[180px] text-center">
-        <span class="font-mono text-mono-sm uppercase tracking-wider text-pure-white/70">Payment Window</span>
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-pure-white/70">Sisa Waktu Bayar</span>
         <div id="lock-countdown"
              data-expires-ms="<?= esc((string) $expiresAtMs) ?>"
              data-server-now-ms="<?= esc((string) $serverNowMs) ?>"
@@ -48,7 +48,7 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
              class="font-mono font-bold text-headline-md md:text-headline-lg text-accent tracking-widest tabular-nums mt-0.5">
           <?= esc($initMins . ':' . $initSecs) ?>
         </div>
-        <span class="font-mono text-mono-sm text-pure-white/60">Minutes : Seconds</span>
+        <span class="font-mono text-mono-sm text-pure-white/60">Menit : Detik</span>
       </div>
     </div>
 
@@ -61,7 +61,7 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
   <div id="checkout-error-alert" role="alert" class="hidden bg-pure-white border-2 border-charcoal p-4 flex items-start gap-3">
     <span class="material-symbols-outlined text-charcoal text-headline-sm flex-shrink-0">error</span>
     <div class="text-body-sm text-charcoal">
-      <div class="font-headline font-bold uppercase text-label-md">Payment Notice</div>
+      <div class="font-headline font-bold uppercase text-label-md">Info Pembayaran</div>
       <p id="checkout-error-text" class="mt-0.5 font-body"></p>
     </div>
   </div>
@@ -86,10 +86,10 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
             <div class="flex items-center gap-3">
               <span class="w-7 h-7 bg-charcoal text-pure-white font-mono text-label-sm flex items-center justify-center font-bold">1</span>
               <h2 class="font-headline font-bold text-headline-sm uppercase text-charcoal">
-                Locked Items in Checkout (<?= esc((string) $itemCount) ?>)
+                Item Dikunci di Checkout (<?= esc((string) $itemCount) ?>)
               </h2>
             </div>
-            <span class="font-mono text-mono-sm text-charcoal/70 uppercase">All items are 1-of-1 Preloved</span>
+            <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Semua Koleksi 1-of-1 Preloved</span>
           </div>
 
           <div class="divide-y divide-charcoal/10">
@@ -105,7 +105,7 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
                   <div>
                     <div class="flex items-center gap-2">
                       <span class="bg-charcoal text-pure-white font-mono text-mono-sm px-1.5 py-0.5 uppercase tracking-wider">
-                        Locked For You
+                        Dikunci Untukmu
                       </span>
                       <?php if (! empty($oItem['sku'])): ?>
                         <span class="text-charcoal/80 text-body-sm font-mono font-medium">SKU: <?= esc($oItem['sku']) ?></span>
@@ -115,7 +115,7 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
                       <?= esc($oItem['item_name']) ?>
                     </h3>
                     <div class="flex items-center gap-3 text-body-sm text-charcoal/80 mt-1">
-                      <span>Size: <strong class="text-charcoal font-semibold"><?= esc($oItem['size'] ?? '-') ?></strong></span>
+                      <span>Ukuran: <strong class="text-charcoal font-semibold"><?= esc($oItem['size'] ?? '-') ?></strong></span>
                     </div>
                   </div>
                 </div>
@@ -124,7 +124,7 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
                   <span class="font-mono font-bold text-headline-sm text-charcoal">
                     <?= esc(rupiah((int) $oItem['price'])) ?>
                   </span>
-                  <span class="font-mono text-mono-sm text-charcoal/70 bg-light-surface px-2 py-0.5 border border-charcoal/20">Qty: 1 (Max)</span>
+                  <span class="font-mono text-mono-sm text-charcoal/70 bg-light-surface px-2 py-0.5 border border-charcoal/20">Jml: 1 (Maks)</span>
                 </div>
               </div>
             <?php endforeach; ?>
@@ -137,31 +137,31 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
             <div class="flex items-center gap-3">
               <span class="w-7 h-7 bg-charcoal text-pure-white font-mono text-label-sm flex items-center justify-center font-bold">2</span>
               <h2 class="font-headline font-bold text-headline-sm uppercase text-charcoal">
-                Shipping Destination (Alamat Pengiriman)
+                Alamat Pengiriman
               </h2>
             </div>
-            <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Domestic Courier Coverage</span>
+            <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Pengiriman Seluruh Indonesia</span>
           </div>
 
           <div class="mt-6 space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="recipient-name" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-                  Recipient Full Name <span class="text-charcoal">*</span>
+                  Nama Lengkap Penerima <span class="text-charcoal">*</span>
                 </label>
-                <input type="text" id="recipient-name" name="recipient_name" value="<?= esc(old('recipient_name', $order['recipient_name'] ?: ($user['name'] ?? ''))) ?>" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none" placeholder="e.g. Reza Pratama" minlength="2" maxlength="120" required>
+                <input type="text" id="recipient-name" name="recipient_name" value="<?= esc(old('recipient_name', $order['recipient_name'] ?: ($user['name'] ?? ''))) ?>" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none" placeholder="cth. Reza Pratama" minlength="2" maxlength="120" required>
               </div>
               <div>
                 <label for="recipient-phone" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-                  WhatsApp / Phone Number (08.. / +62..) <span class="text-charcoal">*</span>
+                  Nomor WhatsApp / HP (08.. / +62..) <span class="text-charcoal">*</span>
                 </label>
-                <input type="tel" id="recipient-phone" name="recipient_phone" value="<?= esc(old('recipient_phone', $order['recipient_phone'] ?? '')) ?>" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none" placeholder="0812xxxxxxxx or +62812xxxxxxxx" required>
+                <input type="tel" id="recipient-phone" name="recipient_phone" value="<?= esc(old('recipient_phone', $order['recipient_phone'] ?? '')) ?>" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none" placeholder="0812xxxxxxxx atau +62812xxxxxxxx" required>
               </div>
             </div>
 
             <div>
               <label for="recipient-address" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-                Street Address &amp; House/Unit Details <span class="text-charcoal">*</span>
+                Alamat Lengkap &amp; Nomor Rumah/Unit <span class="text-charcoal">*</span>
               </label>
               <textarea id="recipient-address" name="address" rows="2" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none" placeholder="Jl. Senopati No. 42B, RT 03 / RW 02, Kebayoran Baru" minlength="5" maxlength="1000" required><?= esc(old('address', $order['address'] ?? '')) ?></textarea>
             </div>
@@ -169,13 +169,13 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label for="city" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-                  City / Regency <span class="text-charcoal">*</span>
+                  Kota / Kabupaten <span class="text-charcoal">*</span>
                 </label>
                 <input type="text" id="city" name="city" value="<?= esc(old('city', $order['city'] ?? '')) ?>" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none" placeholder="Jakarta Selatan" maxlength="80" required>
               </div>
               <div>
                 <label for="province" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-                  Province <span class="text-charcoal">*</span>
+                  Provinsi <span class="text-charcoal">*</span>
                 </label>
                 <select id="province" name="province" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none" required>
                   <?php foreach ($provinces as $prov): ?>
@@ -185,7 +185,7 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
               </div>
               <div>
                 <label for="postal-code" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-                  Postal Code (5 digits) <span class="text-charcoal">*</span>
+                  Kode Pos (5 digit) <span class="text-charcoal">*</span>
                 </label>
                 <input type="text" id="postal-code" name="postal_code" value="<?= esc(old('postal_code', $order['postal_code'] ?? '')) ?>" pattern="\d{5}" maxlength="5" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus:ring-1 focus:ring-charcoal outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-none" placeholder="12190" required>
               </div>
@@ -199,39 +199,39 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
             <div class="flex items-center gap-3">
               <span class="w-7 h-7 bg-charcoal text-pure-white font-mono text-label-sm flex items-center justify-center font-bold">3</span>
               <h2 class="font-headline font-bold text-headline-sm uppercase text-charcoal">
-                Instant Payment Gateway (Midtrans)
+                Pembayaran Instan (Midtrans)
               </h2>
             </div>
-            <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Auto-Verified</span>
+            <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Konfirmasi Otomatis</span>
           </div>
 
           <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
             <div class="md:col-span-7 space-y-2.5">
               <p class="font-body text-body-sm text-charcoal/80 leading-relaxed">
-                Click <strong class="text-charcoal">Bayar Sekarang</strong> to choose your preferred payment method inside the secure Midtrans Snap popup. Your 1-of-1 piece is confirmed automatically as soon as payment settles — no manual proof upload required.
+                Klik <strong class="text-charcoal">Bayar Sekarang</strong> untuk memilih metode pembayaran favoritmu lewat popup resmi Midtrans Snap. Pesanan 1-of-1 langsung terkonfirmasi otomatis begitu pembayaran selesai — tanpa perlu upload bukti transfer.
               </p>
               <div class="flex flex-wrap gap-2 pt-1">
                 <span class="bg-light-surface border border-charcoal/30 px-2.5 py-1 font-mono text-mono-sm text-charcoal">QRIS</span>
                 <span class="bg-light-surface border border-charcoal/30 px-2.5 py-1 font-mono text-mono-sm text-charcoal">GoPay / ShopeePay</span>
                 <span class="bg-light-surface border border-charcoal/30 px-2.5 py-1 font-mono text-mono-sm text-charcoal">Virtual Account (BCA / BNI / BRI / Mandiri)</span>
-                <span class="bg-light-surface border border-charcoal/30 px-2.5 py-1 font-mono text-mono-sm text-charcoal">Credit / Debit Card</span>
+                <span class="bg-light-surface border border-charcoal/30 px-2.5 py-1 font-mono text-mono-sm text-charcoal">Kartu Kredit / Debit</span>
               </div>
             </div>
 
             <div class="md:col-span-5 bg-light-surface border border-charcoal/30 p-4 space-y-2">
               <div class="flex items-center gap-2 font-headline font-bold text-label-md uppercase text-charcoal">
                 <span class="material-symbols-outlined text-body-lg">verified_user</span>
-                <span>Automatic 1-of-1 Lock</span>
+                <span>Kunci Otomatis 1-of-1</span>
               </div>
               <p class="font-mono text-mono-sm text-charcoal/80 leading-relaxed">
-                Once payment settles via Midtrans, your order moves directly to <strong>Pesanan Dibuat</strong> and items are permanently marked <strong>ADOPTED / SOLD</strong>.
+                Begitu pembayaran terverifikasi Midtrans, status pesanan langsung berubah menjadi <strong>Pesanan Dibuat</strong> dan item ditandai <strong>TERJUAL</strong>.
               </p>
             </div>
           </div>
 
           <?php if (empty($midtransConfigured)): ?>
             <div class="mt-4 bg-light-surface border-2 border-charcoal p-3 font-mono text-mono-sm text-charcoal">
-              <strong>Gateway setup required:</strong> Configure your Midtrans sandbox or production credentials in <code>.env</code> to launch the Midtrans Snap popup.
+              <strong>Konfigurasi pembayaran belum aktif:</strong> Lengkapi kredensial Midtrans di <code>.env</code> untuk membuka popup Midtrans Snap.
             </div>
           <?php endif; ?>
         </section>
@@ -242,32 +242,32 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
       <div class="lg:col-span-4 sticky top-28 space-y-6">
         <div class="bg-pure-white border-2 border-charcoal p-6 shadow-sm">
           <h2 class="font-headline font-bold text-headline-sm uppercase text-charcoal pb-4 border-b border-charcoal/20">
-            Order Summary
+            Ringkasan Pesanan
           </h2>
 
           <div class="py-4 space-y-3 font-body text-body-sm">
             <div class="flex justify-between items-center">
-              <span class="text-charcoal/80">Total Item Price (<?= esc((string) $itemCount) ?> pcs)</span>
+              <span class="text-charcoal/80">Subtotal Item (<?= esc((string) $itemCount) ?> pcs)</span>
               <span class="font-mono font-semibold text-charcoal"><?= esc(rupiah((int) $order['subtotal'])) ?></span>
             </div>
             <div class="flex justify-between items-center">
-              <span class="text-charcoal/80">Shipping Fee (Flat Rate)</span>
+              <span class="text-charcoal/80">Ongkir Flat</span>
               <span class="font-mono font-semibold text-charcoal"><?= esc(rupiah((int) $order['shipping_fee'])) ?></span>
             </div>
             <div class="flex justify-between items-center">
-              <span class="text-charcoal/80">1-of-1 Vault Handling</span>
-              <span class="font-mono font-semibold text-accent bg-charcoal px-1.5 py-0.5">FREE</span>
+              <span class="text-charcoal/80">Penanganan Koleksi 1-of-1</span>
+              <span class="font-mono font-semibold text-accent bg-charcoal px-1.5 py-0.5">GRATIS</span>
             </div>
             <div class="flex justify-between items-center">
-              <span class="text-charcoal/80">Curated Eco-Packaging</span>
-              <span class="font-mono font-semibold text-charcoal">Included</span>
+              <span class="text-charcoal/80">Kemasan Ramah Lingkungan</span>
+              <span class="font-mono font-semibold text-charcoal">Termasuk</span>
             </div>
           </div>
 
           <div class="pt-4 border-t-2 border-charcoal flex items-center justify-between">
             <div>
-              <span class="font-headline font-bold text-label-md uppercase text-charcoal">Grand Total</span>
-              <span class="block font-mono text-mono-sm text-charcoal/70">Incl. Courier</span>
+              <span class="font-headline font-bold text-label-md uppercase text-charcoal">Total Pembayaran</span>
+              <span class="block font-mono text-mono-sm text-charcoal/70">Termasuk Ongkir</span>
             </div>
             <span class="font-mono font-extrabold text-headline-md text-charcoal tabular-nums">
               <?= esc(rupiah((int) $order['total'])) ?>
@@ -283,7 +283,7 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
             </button>
 
             <p class="font-mono text-mono-sm text-center text-charcoal/80 leading-relaxed">
-              Protected by Midtrans Snap. Completing payment automatically confirms your 1-of-1 order.
+              Diproses aman lewat Midtrans Snap. Pesanan 1-of-1 otomatis terkonfirmasi setelah dibayar.
             </p>
           </div>
         </div>
@@ -291,12 +291,12 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
         <div class="bg-light-surface border border-charcoal/20 p-5 space-y-3">
           <div class="flex items-center gap-2 text-charcoal">
             <span class="material-symbols-outlined text-headline-sm text-charcoal">shield</span>
-            <span class="font-headline font-bold text-label-md uppercase">PocketThrift Guarantee</span>
+            <span class="font-headline font-bold text-label-md uppercase">Jaminan PocketThrift</span>
           </div>
           <ul class="font-body text-body-sm text-charcoal/80 space-y-2 list-disc list-inside">
-            <li><strong>Authentic Curation:</strong> Hand-inspected measurements &amp; fabric grading.</li>
-            <li><strong>Sanitized &amp; Ready-to-Wear:</strong> Ozone sterilized before dispatch.</li>
-            <li><strong>Zero Duplicate Risk:</strong> 1 piece per thrifter.</li>
+            <li><strong>Kurasi Asli:</strong> Ukuran detail &amp; kondisi kain dicek langsung oleh kurator.</li>
+            <li><strong>Bersih &amp; Siap Pakai:</strong> Sudah disterilisasi sebelum dikemas.</li>
+            <li><strong>Anti Kembaran:</strong> Hanya 1 potong untuk setiap item.</li>
           </ul>
         </div>
       </div>
@@ -313,7 +313,7 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
       <span class="material-symbols-outlined text-headline-lg font-bold animate-spin">progress_activity</span>
     </div>
 
-    <div class="font-mono text-mono-sm text-charcoal/70 uppercase">Order Ref: #<?= esc($order['order_number']) ?></div>
+    <div class="font-mono text-mono-sm text-charcoal/70 uppercase">No. Pesanan: #<?= esc($order['order_number']) ?></div>
     <h2 id="polling-modal-title" class="font-headline font-extrabold text-headline-md uppercase text-charcoal mt-1">
       Memverifikasi Pembayaran...
     </h2>

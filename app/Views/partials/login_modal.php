@@ -15,7 +15,7 @@ $previewItem  = $loginPreviewItem ?? null;
     <div class="h-1.5 w-full bg-accent"></div>
 
     <!-- Close Button -->
-    <button type="button" id="btn-close-login-modal" aria-label="Close login dialog" class="absolute top-4 right-4 w-9 h-9 bg-light-surface hover:bg-light-gray border border-charcoal/30 flex items-center justify-center text-charcoal transition-colors focus-visible:ring-2 focus-visible:ring-charcoal">
+    <button type="button" id="btn-close-login-modal" aria-label="Tutup dialog login" class="absolute top-4 right-4 w-9 h-9 bg-light-surface hover:bg-light-gray border border-charcoal/30 flex items-center justify-center text-charcoal transition-colors focus-visible:ring-2 focus-visible:ring-charcoal">
       <span class="material-symbols-outlined text-body-lg">close</span>
     </button>
 
@@ -25,16 +25,16 @@ $previewItem  = $loginPreviewItem ?? null;
       <div class="mb-5">
         <div class="inline-flex items-center gap-1.5 bg-charcoal text-accent px-2.5 py-0.5 font-mono text-label-sm font-bold uppercase tracking-wider mb-2.5">
           <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-          <span>Checkout Verification</span>
+          <span>Verifikasi Checkout</span>
         </div>
 
         <h2 id="login-modal-headline" class="font-headline font-extrabold text-headline-sm uppercase text-charcoal tracking-tight leading-tight">
-          Sign In with Google to Complete Order
+          Masuk dengan Google untuk Lanjut Checkout
         </h2>
 
         <div class="mt-2.5 p-3 bg-light-surface border-l-2 border-charcoal">
           <p class="font-body text-body-sm text-charcoal/90 leading-relaxed">
-            <strong>Browse freely without an account.</strong> Login is needed only at checkout to save your shipping details and reserve your 15-minute 1-of-1 lock.
+            <strong>Bebas lihat katalog tanpa akun.</strong> Login hanya diperlukan saat checkout untuk menyimpan alamat pengiriman dan mengunci stok 1-of-1 selama 15 menit.
           </p>
         </div>
       </div>
@@ -44,7 +44,7 @@ $previewItem  = $loginPreviewItem ?? null;
         <div class="relative w-20 h-24 flex-shrink-0 bg-pure-white border border-charcoal/15 overflow-hidden">
           <img id="login-preview-img"
                src="<?= esc(! empty($previewItem) ? item_image_url($previewItem['image_front'] ?? null) : base_url('assets/images/placeholder-item.svg')) ?>"
-               alt="<?= esc($previewItem['name'] ?? 'Curated 1-of-1 piece') ?>"
+               alt="<?= esc($previewItem['name'] ?? 'Koleksi 1-of-1 pilihan') ?>"
                class="w-full h-full object-cover">
           <span class="absolute top-1 left-1 bg-charcoal text-pure-white font-mono text-[8px] px-1 uppercase font-bold">
             1-of-1
@@ -54,7 +54,7 @@ $previewItem  = $loginPreviewItem ?? null;
         <div class="flex-1 min-w-0">
           <div class="flex items-center justify-between text-mono-sm font-mono text-charcoal/70 uppercase mb-0.5">
             <span id="login-preview-meta">
-              <?= ! empty($previewItem) ? esc('Size ' . ($previewItem['size'] ?? '') . ' · ' . ($previewItem['garment_type'] ?? '')) : '' ?>
+              <?= ! empty($previewItem) ? esc('Ukuran ' . ($previewItem['size'] ?? '') . ' · ' . ($previewItem['garment_type'] ?? '')) : '' ?>
             </span>
             <span class="text-charcoal font-bold">Drop 04</span>
           </div>
@@ -69,7 +69,7 @@ $previewItem  = $loginPreviewItem ?? null;
             <span id="login-preview-price" class="font-mono text-body-lg font-bold text-charcoal">
               <?= ! empty($previewItem) ? esc(rupiah((int) $previewItem['price'])) : '' ?>
             </span>
-            <span class="font-mono text-label-sm text-charcoal/80 uppercase font-semibold">1 unit in bag</span>
+            <span class="font-mono text-label-sm text-charcoal/80 uppercase font-semibold">1 unit di tas</span>
           </div>
         </div>
       </div>
@@ -85,13 +85,13 @@ $previewItem  = $loginPreviewItem ?? null;
             <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"></path>
             <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"></path>
           </svg>
-          <span class="group-hover:text-accent transition-colors">Continue with Google</span>
+          <span class="group-hover:text-accent transition-colors">Lanjutkan dengan Google</span>
           <span class="material-symbols-outlined text-body-md group-hover:translate-x-1 transition-transform">arrow_forward</span>
         </a>
 
         <div class="text-center pt-1">
           <button type="button" id="btn-cancel-login-modal" class="font-mono text-label-sm uppercase tracking-wider text-charcoal/70 hover:text-charcoal underline">
-            Cancel and Return to Catalog
+            Batal &amp; Kembali ke Katalog
           </button>
         </div>
       </div>
@@ -100,11 +100,11 @@ $previewItem  = $loginPreviewItem ?? null;
       <div class="mt-6 pt-4 border-t border-charcoal/15 grid grid-cols-2 gap-2 text-center font-mono text-mono-sm text-charcoal/70">
         <div class="flex items-center justify-center gap-1.5 bg-light-surface py-1.5 px-2 border border-charcoal/10">
           <span class="material-symbols-outlined text-body-sm text-charcoal">timer</span>
-          <span>15-Min Booking Lock</span>
+          <span>Kunci Booking 15 Menit</span>
         </div>
         <div class="flex items-center justify-center gap-1.5 bg-light-surface py-1.5 px-2 border border-charcoal/10">
           <span class="material-symbols-outlined text-body-sm text-charcoal">verified_user</span>
-          <span>Safe Official OAuth</span>
+          <span>Login Resmi &amp; Aman</span>
         </div>
       </div>
 

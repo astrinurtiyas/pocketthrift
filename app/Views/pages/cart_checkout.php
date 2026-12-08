@@ -6,13 +6,13 @@
 <div class="border-b border-charcoal/20 bg-pure-white">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
     <nav class="flex items-center gap-2 text-label-sm font-mono uppercase text-charcoal/80" aria-label="Breadcrumb">
-      <a href="<?= site_url('/') ?>" class="hover:text-charcoal transition-colors">Home</a>
+      <a href="<?= site_url('/') ?>" class="hover:text-charcoal transition-colors">Beranda</a>
       <span class="text-charcoal font-bold">/</span>
-      <a href="<?= site_url('catalog') ?>" class="hover:text-charcoal transition-colors">Catalog</a>
+      <a href="<?= site_url('catalog') ?>" class="hover:text-charcoal transition-colors">Katalog</a>
       <span class="text-charcoal font-bold">/</span>
-      <span class="text-charcoal font-bold">Secure Bag &amp; Checkout</span>
+      <span class="text-charcoal font-bold">Tas &amp; Checkout</span>
     </nav>
-    <span class="font-mono text-mono-sm text-charcoal/70 uppercase">1 Item = 1 Stock · First Pay First Get</span>
+    <span class="font-mono text-mono-sm text-charcoal/70 uppercase">1 Item = 1 Stok · Siapa Cepat Dia Dapat</span>
   </div>
 </div>
 

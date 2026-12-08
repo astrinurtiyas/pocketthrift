@@ -12,15 +12,15 @@ $availCount = count($availableItems);
         <span class="material-symbols-outlined text-accent text-headline-md">lock_clock</span>
         <div>
           <div class="font-headline font-bold text-label-md uppercase text-pure-white">
-            You already have an active 15-minute checkout lock (<?= esc($activeOrder['order_number']) ?>)
+            Kamu masih punya sesi checkout 15 menit yang aktif (<?= esc($activeOrder['order_number']) ?>)
           </div>
           <p class="font-mono text-mono-sm text-pure-white/75">
-            Resume your locked order before the countdown expires.
+            Lanjutkan pembayaran pesananmu sebelum waktu habis.
           </p>
         </div>
       </div>
       <a href="<?= site_url('checkout/' . urlencode($activeOrder['order_number'])) ?>" class="bg-accent text-charcoal hover:bg-pure-white px-5 py-2.5 font-headline font-extrabold text-label-sm uppercase tracking-wider border border-accent transition-colors whitespace-nowrap text-center">
-        Resume Checkout
+        Lanjutkan Checkout
       </a>
     </div>
   <?php endif; ?>
@@ -28,8 +28,8 @@ $availCount = count($availableItems);
   <?php if (! empty($unavailableItems)): ?>
     <div class="bg-pure-white border-2 border-charcoal p-5 space-y-3" role="alert">
       <div class="flex items-center gap-2 font-headline font-bold text-label-md uppercase text-charcoal">
-        <span class="bg-charcoal text-accent px-2 py-0.5 font-mono text-label-sm">Unavailable</span>
-        <span>Some pieces in your bag were claimed by another shopper (excluded from total)</span>
+        <span class="bg-charcoal text-accent px-2 py-0.5 font-mono text-label-sm">Tidak Tersedia</span>
+        <span>Beberapa item di tasmu sudah diambil pembeli lain (otomatis dikeluarkan dari total)</span>
       </div>
       <div class="divide-y divide-charcoal/10">
         <?php foreach ($unavailableItems as $uItem): ?>
@@ -39,12 +39,12 @@ $availCount = count($availableItems);
               <div>
                 <div class="font-headline font-bold text-label-md uppercase text-charcoal"><?= esc($uItem['name']) ?></div>
                 <div class="font-mono text-mono-sm text-charcoal/70">
-                  Status: <strong class="uppercase"><?= $uItem['status'] === ItemModel::STATUS_SOLD ? 'Adopted / Sold' : 'Booked' ?></strong> · <?= esc(rupiah((int) $uItem['price'])) ?>
+                  Status: <strong class="uppercase"><?= $uItem['status'] === ItemModel::STATUS_SOLD ? 'Terjual' : 'Dibooking' ?></strong> · <?= esc(rupiah((int) $uItem['price'])) ?>
                 </div>
               </div>
             </div>
             <button type="button" data-remove-cart-item="<?= (int) $uItem['id'] ?>" class="font-mono text-mono-sm underline text-charcoal hover:text-accent">
-              Remove
+              Hapus
             </button>
           </div>
         <?php endforeach; ?>
@@ -61,19 +61,19 @@ $availCount = count($availableItems);
           <div class="flex items-center gap-3">
             <span class="w-7 h-7 bg-charcoal text-pure-white font-mono text-label-sm flex items-center justify-center font-bold">1</span>
             <h1 class="font-headline font-bold text-headline-sm uppercase text-charcoal">
-              Items in Bag (<span id="bag-item-count"><?= esc((string) $availCount) ?></span>)
+              Isi Tas Belanja (<span id="bag-item-count"><?= esc((string) $availCount) ?></span>)
             </h1>
           </div>
-          <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Not yet reserved</span>
+          <span class="font-mono text-mono-sm text-charcoal/70 uppercase">Belum dikunci</span>
         </div>
 
         <?php if (empty($availableItems)): ?>
           <div class="py-10 text-center space-y-3">
             <p class="font-body text-body-md text-charcoal/80">
-              No available items remain in your bag.
+              Tidak ada lagi item tersedia di dalam tasmu.
             </p>
             <a href="<?= site_url('catalog?available=1') ?>" class="inline-block bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal px-6 py-3 font-headline font-bold text-label-sm uppercase tracking-wider transition-colors">
-              Browse Available Stock
+              Cari Stok Tersedia
             </a>
           </div>
         <?php else: ?>
@@ -90,7 +90,7 @@ $availCount = count($availableItems);
                   <div>
                     <div class="flex items-center gap-2">
                       <span class="bg-accent text-charcoal font-mono text-mono-sm px-1.5 py-0.5 uppercase font-bold tracking-wider">
-                        Ready Stock
+                        Stok Siap
                       </span>
                       <span class="text-charcoal/80 text-body-sm font-mono font-medium">SKU: <?= esc($item['sku']) ?></span>
                     </div>
@@ -98,13 +98,13 @@ $availCount = count($availableItems);
                       <a href="<?= site_url('item/' . $item['slug']) ?>" class="hover:text-accent transition-colors"><?= esc($item['name']) ?></a>
                     </h2>
                     <div class="flex flex-wrap items-center gap-3 text-body-sm text-charcoal/80 mt-1">
-                      <span>Size: <strong class="text-charcoal font-semibold"><?= esc($item['size']) ?></strong></span>
+                      <span>Ukuran: <strong class="text-charcoal font-semibold"><?= esc($item['size']) ?></strong></span>
                       <?php if (! empty($item['measure_chest_cm'])): ?>
                         <span>•</span>
-                        <span>Chest: <strong class="text-charcoal font-semibold"><?= esc((string) $item['measure_chest_cm']) ?> cm</strong></span>
+                        <span>Lebar Dada: <strong class="text-charcoal font-semibold"><?= esc((string) $item['measure_chest_cm']) ?> cm</strong></span>
                       <?php endif; ?>
                       <span>•</span>
-                      <span>Condition: <strong class="text-charcoal font-semibold"><?= esc(ItemModel::conditionLabel($item['condition_grade'])) ?></strong></span>
+                      <span>Kondisi: <strong class="text-charcoal font-semibold"><?= esc(ItemModel::conditionLabel($item['condition_grade'])) ?></strong></span>
                     </div>
                   </div>
                 </div>
@@ -114,9 +114,9 @@ $availCount = count($availableItems);
                     <?= esc(rupiah((int) $item['price'])) ?>
                   </span>
                   <div class="flex items-center gap-3">
-                    <span class="font-mono text-mono-sm text-charcoal/70 bg-light-surface px-2 py-0.5 border border-charcoal/20">Qty: 1 (Max)</span>
+                    <span class="font-mono text-mono-sm text-charcoal/70 bg-light-surface px-2 py-0.5 border border-charcoal/20">Jml: 1 (Maks)</span>
                     <button type="button" data-remove-cart-item="<?= (int) $item['id'] ?>" class="text-charcoal/70 hover:text-charcoal font-mono text-mono-sm underline transition-colors">
-                      Remove
+                      Hapus
                     </button>
                   </div>
                 </div>
@@ -127,7 +127,7 @@ $availCount = count($availableItems);
           <div class="mt-4 p-3 bg-light-surface border-l-4 border-charcoal flex items-center gap-2 text-body-sm">
             <span class="material-symbols-outlined text-charcoal text-body-lg">info</span>
             <span class="text-charcoal/90">
-              <strong>First Pay First Get:</strong> Adding to bag does <strong>not</strong> reserve these 1-of-1 items. Pressing Checkout starts your 15-minute lock.
+              <strong>Siapa Cepat Dia Dapat:</strong> Masuk tas <strong>belum</strong> mengunci stok 1-of-1 ini. Tekan tombol Checkout untuk mulai kunci stok 15 menit.
             </span>
           </div>
         <?php endif; ?>
@@ -138,32 +138,32 @@ $availCount = count($availableItems);
     <div class="lg:col-span-4 sticky top-28 space-y-6">
       <div class="bg-pure-white border-2 border-charcoal p-6 shadow-sm">
         <h2 class="font-headline font-bold text-headline-sm uppercase text-charcoal pb-4 border-b border-charcoal/20">
-          Order Summary
+          Ringkasan Pesanan
         </h2>
 
         <div class="py-4 space-y-3 font-body text-body-sm">
           <div class="flex justify-between items-center">
-            <span class="text-charcoal/80">Total Item Price (<?= esc((string) $availCount) ?> pcs)</span>
+            <span class="text-charcoal/80">Subtotal Item (<?= esc((string) $availCount) ?> pcs)</span>
             <span class="font-mono font-semibold text-charcoal"><?= esc(rupiah((int) $subtotal)) ?></span>
           </div>
           <div class="flex justify-between items-center">
-            <span class="text-charcoal/80">Flat Shipping Fee (J&amp;T Reg)</span>
+            <span class="text-charcoal/80">Ongkir Flat (Reguler)</span>
             <span class="font-mono font-semibold text-charcoal"><?= esc(rupiah((int) $shippingFee)) ?></span>
           </div>
           <div class="flex justify-between items-center">
-            <span class="text-charcoal/80">1-of-1 Vault Handling</span>
-            <span class="font-mono font-semibold text-accent bg-charcoal px-1.5 py-0.5">FREE</span>
+            <span class="text-charcoal/80">Penanganan Koleksi 1-of-1</span>
+            <span class="font-mono font-semibold text-accent bg-charcoal px-1.5 py-0.5">GRATIS</span>
           </div>
           <div class="flex justify-between items-center">
-            <span class="text-charcoal/80">Curated Eco-Packaging</span>
-            <span class="font-mono font-semibold text-charcoal">Included</span>
+            <span class="text-charcoal/80">Kemasan Ramah Lingkungan</span>
+            <span class="font-mono font-semibold text-charcoal">Termasuk</span>
           </div>
         </div>
 
         <div class="pt-4 border-t-2 border-charcoal flex items-center justify-between">
           <div>
-            <span class="font-headline font-bold text-label-md uppercase text-charcoal">Grand Total</span>
-            <span class="block font-mono text-mono-sm text-charcoal/70">Incl. Flat Courier</span>
+            <span class="font-headline font-bold text-label-md uppercase text-charcoal">Total Pembayaran</span>
+            <span class="block font-mono text-mono-sm text-charcoal/70">Termasuk Ongkir</span>
           </div>
           <span class="font-mono font-extrabold text-headline-md text-charcoal tabular-nums">
             <?= esc(rupiah((int) $total)) ?>
@@ -176,20 +176,20 @@ $availCount = count($availableItems);
               <form action="<?= site_url('checkout/start') ?>" method="POST">
                 <?= csrf_field() ?>
                 <button type="submit" class="w-full bg-accent text-charcoal hover:bg-charcoal hover:text-pure-white font-headline font-extrabold text-label-md uppercase tracking-wider py-4 px-4 border-2 border-charcoal transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-charcoal">
-                  <span>Checkout · Lock for 15 Min</span>
+                  <span>Checkout · Kunci 15 Menit</span>
                   <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
                 </button>
               </form>
             <?php else: ?>
               <button type="button" id="btn-guest-bag-checkout" class="w-full bg-accent text-charcoal hover:bg-charcoal hover:text-pure-white font-headline font-extrabold text-label-md uppercase tracking-wider py-4 px-4 border-2 border-charcoal transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-charcoal">
-                <span>Checkout</span>
+                <span>Lanjut Checkout</span>
                 <span class="material-symbols-outlined text-body-lg">arrow_forward</span>
               </button>
             <?php endif; ?>
           <?php endif; ?>
 
           <p class="font-mono text-mono-sm text-center text-charcoal/80 leading-relaxed">
-            First pay first get. Your 15-minute lock begins as soon as you proceed to checkout.
+            Siapa cepat dia dapat. Waktu kunci 15 menit dimulai segera setelah kamu lanjut ke checkout.
           </p>
         </div>
       </div>

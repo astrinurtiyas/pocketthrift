@@ -59,9 +59,9 @@ class ItemModel extends Model
     public const CONDITION_RAW      = 'raw';
 
     public const CONDITION_LABELS = [
-        self::CONDITION_PRISTINE => 'Pristine 9.5 / 10',
-        self::CONDITION_GREAT    => 'Great 9 / 10',
-        self::CONDITION_RAW      => 'Distressed / Raw Aesthetic',
+        self::CONDITION_PRISTINE => 'Mulus 9.5 / 10',
+        self::CONDITION_GREAT    => 'Sangat Baik 9 / 10',
+        self::CONDITION_RAW      => 'Distressed / Raw',
     ];
 
     public const SORTS = [

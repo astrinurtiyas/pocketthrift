@@ -63,8 +63,8 @@ class OrderController extends BaseController
         }
 
         return view('pages/orders', [
-            'title'             => 'My Orders — PocketThrift Curated 1-of-1 Vault',
-            'metaDescription'   => 'Track payment status, shipping, and delivery for your 1-of-1 preloved orders.',
+            'title'             => 'Pesanan Saya — PocketThrift Koleksi 1-of-1',
+            'metaDescription'   => 'Pantau status pembayaran, pengiriman, dan penerimaan pesanan preloved 1-of-1 kamu.',
             'activeNav'         => 'orders',
             'orders'            => $filteredOrders,
             'selectedOrder'     => $selectedOrder,
@@ -93,7 +93,7 @@ class OrderController extends BaseController
 
         if (! $orderRow) {
             return $this->response->setStatusCode(404)->setBody(view('pages/not_found', [
-                'title'         => 'Order Not Found — PocketThrift',
+                'title'         => 'Pesanan Tidak Ditemukan — PocketThrift',
                 'activeNav'     => 'orders',
                 'requestedSlug' => $orderNumber,
             ]));
@@ -125,8 +125,8 @@ class OrderController extends BaseController
         }
 
         return view('pages/orders', [
-            'title'             => 'Order ' . $orderNumber . ' — PocketThrift',
-            'metaDescription'   => 'Order details and shipment tracking on PocketThrift.',
+            'title'             => 'Pesanan ' . $orderNumber . ' — PocketThrift',
+            'metaDescription'   => 'Detail pesanan dan pelacakan pengiriman di PocketThrift.',
             'activeNav'         => 'orders',
             'orders'            => $allOrders,
             'selectedOrder'     => $order,
@@ -151,7 +151,7 @@ class OrderController extends BaseController
 
         if (! $order) {
             return $this->response->setStatusCode(404)->setBody(view('pages/not_found', [
-                'title'     => 'Order Not Found — PocketThrift',
+                'title'     => 'Pesanan Tidak Ditemukan — PocketThrift',
                 'activeNav' => 'orders',
             ]));
         }
@@ -164,7 +164,7 @@ class OrderController extends BaseController
         }
 
         return redirect()->to('/orders?order=' . urlencode($orderNumber))
-            ->with('success', 'Pesanan dikonfirmasi selesai. Terima kasih telah mengadopsi 1-of-1 piece di PocketThrift!');
+            ->with('success', 'Pesanan dikonfirmasi diterima. Terima kasih sudah belanja koleksi 1-of-1 di PocketThrift!');
     }
 
     /**

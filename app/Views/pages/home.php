@@ -1,10 +1,10 @@
 <?php
 use App\Models\ItemModel;
 
-$womenCount = (int) ($categoryMap['women']['available_count'] ?? 0);
-$menCount   = (int) ($categoryMap['men']['available_count'] ?? 0);
-$kidsCount  = (int) ($categoryMap['kids']['available_count'] ?? 0);
-$totalVault = (int) ($statusCounts['total'] ?? count($freshDrops));
+$womenCount     = (int) ($categoryMap['women']['available_count'] ?? 0);
+$menCount       = (int) ($categoryMap['men']['available_count'] ?? 0);
+$kidsCount      = (int) ($categoryMap['kids']['available_count'] ?? 0);
+$totalVault     = (int) ($statusCounts['total'] ?? count($freshDrops));
 $placeholderImg = base_url('assets/images/placeholder-item.svg');
 ?>
 <?= $this->extend('layouts/main') ?>
@@ -19,15 +19,15 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
     <div class="lg:col-span-6 p-8 sm:p-12 lg:p-16 flex flex-col justify-between z-10">
       <div>
         <div class="inline-flex items-center gap-2 bg-pure-white/10 border border-pure-white/20 px-3 py-1 font-mono text-mono-sm text-accent tracking-widest uppercase mb-6">
-          <span>Curated Preloved Store · 100% Verified</span>
+          <span>Toko Preloved Terkurasi · 100% Terverifikasi</span>
         </div>
-        <h1 class="font-headline font-extrabold text-display-lg-mobile sm:text-display-lg text-pure-white uppercase tracking-tighter leading-none mb-4">
+        <h1 class="font-display font-normal text-5xl sm:text-6xl lg:text-7xl text-pure-white uppercase tracking-[0.02em] leading-[0.95] mb-4">
           Curated Thrift.<br>
           Exclusive<br>
-          <span class="text-accent underline decoration-2 underline-offset-8">One-of-One</span> Stock.
+          <span class="text-accent underline decoration-4 underline-offset-8">One-of-One.</span>
         </h1>
         <p class="text-body-md text-pure-white/80 max-w-md font-body leading-relaxed mb-6">
-          PocketThrift is a curated preloved archive where every single garment has exactly <strong>1 unit in stock</strong>. No duplicates, no restocks. First pay first get — once payment is verified, the piece is locked forever.
+          PocketThrift menghadirkan koleksi fesyen preloved pilihan di mana setiap pakaian hanya punya <strong>1 stok saja</strong>. Tanpa kembaran, tanpa restock. Siapa cepat dia dapat — begitu pembayaran berhasil, item resmi jadi milikmu.
         </p>
       </div>
 
@@ -35,7 +35,7 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
       <div class="space-y-6">
         <div class="flex flex-wrap items-center gap-4">
           <a href="<?= site_url('catalog') ?>" class="bg-accent text-charcoal hover:bg-pure-white px-8 py-4 font-headline font-extrabold uppercase text-label-lg tracking-wider transition-colors border border-accent inline-flex items-center gap-2">
-            <span>Shop now</span>
+            <span>Belanja Sekarang</span>
             <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
           </a>
           <a href="#policy-info" class="bg-transparent hover:bg-pure-white/10 text-pure-white px-6 py-4 font-headline font-bold uppercase text-label-md tracking-wider transition-colors border border-pure-white/40">
@@ -46,15 +46,15 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
         <div class="grid grid-cols-3 gap-4 pt-6 border-t border-pure-white/10 font-mono">
           <div>
             <div class="text-pure-white font-bold text-headline-sm">1:1</div>
-            <div class="text-pure-white/70 text-mono-sm uppercase">Single Piece Stock</div>
+            <div class="text-pure-white/70 text-mono-sm uppercase">Stok Tunggal</div>
           </div>
           <div>
-            <div class="text-accent font-bold text-headline-sm">15 Min</div>
-            <div class="text-pure-white/70 text-mono-sm uppercase">Booking Window</div>
+            <div class="text-accent font-bold text-headline-sm">15 Mnt</div>
+            <div class="text-pure-white/70 text-mono-sm uppercase">Waktu Booking</div>
           </div>
           <div>
             <div class="text-pure-white font-bold text-headline-sm">100%</div>
-            <div class="text-pure-white/70 text-mono-sm uppercase">Curated Quality</div>
+            <div class="text-pure-white/70 text-mono-sm uppercase">Lolos Kurasi</div>
           </div>
         </div>
       </div>
@@ -62,28 +62,28 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
 
     <!-- Right Lookbook Photo Showcase -->
     <div class="lg:col-span-6 relative bg-charcoal min-h-[360px] lg:min-h-full border-t lg:border-t-0 lg:border-l border-pure-white/10">
-      <img src="<?= esc($placeholderImg) ?>" alt="PocketThrift Acubi Streetwear Lookbook" loading="lazy" class="w-full h-full object-cover object-center filter grayscale-[15%] contrast-110">
+      <img src="<?= esc($placeholderImg) ?>" alt="Lookbook Streetwear Acubi PocketThrift" loading="lazy" class="w-full h-full object-cover object-center filter grayscale-[15%] contrast-110">
       <div class="absolute bottom-4 right-4 bg-charcoal/90 border border-pure-white/20 px-3 py-1.5 font-mono text-mono-sm text-pure-white flex items-center gap-2">
         <span class="w-2 h-2 bg-accent rounded-full"></span>
-        <span>DROP 04 · EXCLUSIVE ARCHIVE LOOK</span>
+        <span>DROP 04 · KOLEKSI EKSKLUSIF</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 2. SHOP BY CATEGORY: WOMEN, MEN, KIDS -->
+<!-- 2. BELANJA PER KATEGORI: WANITA, PRIA, ANAK -->
 <section id="cat-women" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
   <div class="flex items-center justify-between border-b border-medium-gray/30 pb-4 mb-8">
     <div>
       <span class="inline-block bg-charcoal text-accent px-2 py-0.5 font-mono text-label-sm uppercase tracking-widest font-bold">
-        Departments
+        Kategori Utama
       </span>
       <h2 class="font-headline font-extrabold text-headline-lg uppercase text-charcoal tracking-wide mt-1">
-        Shop by Category
+        Belanja per Kategori
       </h2>
     </div>
     <a href="<?= site_url('catalog') ?>" class="font-headline text-label-md uppercase tracking-wider text-charcoal hover:text-accent font-bold flex items-center gap-1 transition-colors">
-      View All Departments <span class="material-symbols-outlined text-body-sm">north_east</span>
+      Lihat Semua Kategori <span class="material-symbols-outlined text-body-sm">north_east</span>
     </a>
   </div>
 
@@ -93,76 +93,76 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
     <!-- Category 1: Women -->
     <a href="<?= site_url('catalog?category=women') ?>" class="group relative bg-pure-white border border-charcoal/20 hover:border-charcoal transition-all p-4 flex flex-col">
       <div class="relative aspect-[4/3] bg-light-surface overflow-hidden mb-4 border border-charcoal/10">
-        <img src="<?= esc($placeholderImg) ?>" alt="Women Curated Preloved Collection" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+        <img src="<?= esc($placeholderImg) ?>" alt="Koleksi Preloved Wanita" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
         <div class="absolute top-3 left-3 bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 uppercase tracking-wider">
-          <?= esc((string) $womenCount) ?> Available Units
+          <?= esc((string) $womenCount) ?> Unit Tersedia
         </div>
       </div>
       <div class="flex items-center justify-between">
         <h3 class="font-headline font-extrabold text-headline-md uppercase text-charcoal group-hover:text-accent transition-colors">
-          Women
+          Wanita
         </h3>
         <span class="material-symbols-outlined text-charcoal group-hover:text-accent transition-colors">arrow_forward</span>
       </div>
       <p class="font-body text-body-sm text-charcoal/70 mt-1">
-        Acubi baby tees, bolero knits, parachute skirts, mini slip dresses &amp; silver shoulder bags.
+        Baby tee Acubi, rajut bolero, rok parasut, mini dress kasual &amp; tas bahu metalik.
       </p>
     </a>
 
     <!-- Category 2: Men -->
     <a href="<?= site_url('catalog?category=men') ?>" class="group relative bg-pure-white border border-charcoal/20 hover:border-charcoal transition-all p-4 flex flex-col">
       <div class="relative aspect-[4/3] bg-light-surface overflow-hidden mb-4 border border-charcoal/10">
-        <img src="<?= esc($placeholderImg) ?>" alt="Men Curated Preloved Collection" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+        <img src="<?= esc($placeholderImg) ?>" alt="Koleksi Preloved Pria" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
         <div class="absolute top-3 left-3 bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 uppercase tracking-wider">
-          <?= esc((string) $menCount) ?> Available Units
+          <?= esc((string) $menCount) ?> Unit Tersedia
         </div>
       </div>
       <div class="flex items-center justify-between">
         <h3 class="font-headline font-extrabold text-headline-md uppercase text-charcoal group-hover:text-accent transition-colors">
-          Men
+          Pria
         </h3>
         <span class="material-symbols-outlined text-charcoal group-hover:text-accent transition-colors">arrow_forward</span>
       </div>
       <p class="font-body text-body-sm text-charcoal/70 mt-1">
-        Tactical parachute cargos, deconstructed shackets, washed boxy tees &amp; utilitarian vests.
+        Celana kargo taktikal, shacket vintage, kaos boxy washed &amp; rompi streetwear.
       </p>
     </a>
 
     <!-- Category 3: Kids -->
     <a href="<?= site_url('catalog?category=kids') ?>" class="group relative bg-pure-white border border-charcoal/20 hover:border-charcoal transition-all p-4 flex flex-col">
       <div class="relative aspect-[4/3] bg-light-surface overflow-hidden mb-4 border border-charcoal/10">
-        <img src="<?= esc($placeholderImg) ?>" alt="Kids Curated Preloved Collection" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+        <img src="<?= esc($placeholderImg) ?>" alt="Koleksi Preloved Anak" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
         <div class="absolute top-3 left-3 bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 uppercase tracking-wider">
-          <?= esc((string) $kidsCount) ?> Available Units
+          <?= esc((string) $kidsCount) ?> Unit Tersedia
         </div>
       </div>
       <div class="flex items-center justify-between">
         <h3 class="font-headline font-extrabold text-headline-md uppercase text-charcoal group-hover:text-accent transition-colors">
-          Kids
+          Anak
         </h3>
         <span class="material-symbols-outlined text-charcoal group-hover:text-accent transition-colors">arrow_forward</span>
       </div>
       <p class="font-body text-body-sm text-charcoal/70 mt-1">
-        Mini streetwear hoodies, cozy vintage knit pullovers, cargo joggers &amp; rare graphic pieces.
+        Hoodie streetwear mini, sweater rajut hangat, celana jogger kargo &amp; kaos grafis unik.
       </p>
     </a>
 
   </div>
 </section>
 
-<!-- 3. SHOP BY STYLE: GIRLY, Y2K, OVERSIZE, SPORTY CASUAL -->
+<!-- 3. PILIH SESUAI GAYA: GIRLY, Y2K, OVERSIZE, SPORTY CASUAL -->
 <section id="shop-by-style" class="py-14 bg-pure-white border-y border-charcoal/20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between border-b border-charcoal/20 pb-4 mb-8">
       <div>
         <span class="inline-block bg-charcoal text-accent px-2 py-0.5 font-mono text-label-sm uppercase tracking-widest font-bold">
-          Aesthetic Moods
+          Karakter Outfit
         </span>
         <h2 class="font-headline font-extrabold text-headline-lg uppercase text-charcoal tracking-wide mt-1">
-          Shop by Style
+          Pilih Sesuai Gaya
         </h2>
       </div>
-      <span class="font-mono text-mono-sm text-charcoal/70">Curated Taxonomy</span>
+      <span class="font-mono text-mono-sm text-charcoal/70">Kurasi Gaya Pilihan</span>
     </div>
 
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
@@ -170,67 +170,67 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
       <!-- Style 1: Girly -->
       <a href="<?= site_url('catalog?style=' . ItemModel::STYLE_GIRLY) ?>" class="group bg-light-surface border border-charcoal/20 hover:border-charcoal p-3 flex flex-col transition-all">
         <div class="relative aspect-[3/4] bg-pure-white overflow-hidden mb-3 border border-charcoal/10">
-          <img src="<?= esc($placeholderImg) ?>" alt="Girly Style Preloved" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          <img src="<?= esc($placeholderImg) ?>" alt="Preloved Gaya Girly" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
           <span class="absolute top-2 left-2 bg-charcoal text-pure-white font-mono text-label-sm px-1.5 py-0.5 uppercase">Girly Coquette</span>
         </div>
         <h3 class="font-headline font-bold text-headline-sm uppercase text-charcoal group-hover:text-accent transition-colors">
           Girly
         </h3>
-        <p class="font-body text-body-sm text-charcoal/70 mt-0.5 text-pretty">Lace trims, cropped baby tees &amp; mini skirts</p>
+        <p class="font-body text-body-sm text-charcoal/70 mt-0.5 text-pretty">Aksen renda, baby tee crop &amp; rok mini manis</p>
       </a>
 
       <!-- Style 2: Y2K -->
       <a href="<?= site_url('catalog?style=' . ItemModel::STYLE_Y2K) ?>" class="group bg-light-surface border border-charcoal/20 hover:border-charcoal p-3 flex flex-col transition-all">
         <div class="relative aspect-[3/4] bg-pure-white overflow-hidden mb-3 border border-charcoal/10">
-          <img src="<?= esc($placeholderImg) ?>" alt="Y2K Style Preloved" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          <img src="<?= esc($placeholderImg) ?>" alt="Preloved Gaya Y2K" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
           <span class="absolute top-2 left-2 bg-accent text-charcoal font-headline text-label-sm font-bold px-1.5 py-0.5 uppercase">Y2K Cyber</span>
         </div>
         <h3 class="font-headline font-bold text-headline-sm uppercase text-charcoal group-hover:text-accent transition-colors">
           Y2K
         </h3>
-        <p class="font-body text-body-sm text-charcoal/70 mt-0.5 text-pretty">Metallic details, boleros &amp; low-rise cargo</p>
+        <p class="font-body text-body-sm text-charcoal/70 mt-0.5 text-pretty">Detail metalik, bolero rajut &amp; kargo low-rise</p>
       </a>
 
       <!-- Style 3: Oversize -->
       <a href="<?= site_url('catalog?style=' . ItemModel::STYLE_OVERSIZE) ?>" class="group bg-light-surface border border-charcoal/20 hover:border-charcoal p-3 flex flex-col transition-all">
         <div class="relative aspect-[3/4] bg-pure-white overflow-hidden mb-3 border border-charcoal/10">
-          <img src="<?= esc($placeholderImg) ?>" alt="Oversize Style Preloved" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-          <span class="absolute top-2 left-2 bg-charcoal text-pure-white font-mono text-label-sm px-1.5 py-0.5 uppercase">Oversize Cut</span>
+          <img src="<?= esc($placeholderImg) ?>" alt="Preloved Gaya Oversize" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          <span class="absolute top-2 left-2 bg-charcoal text-pure-white font-mono text-label-sm px-1.5 py-0.5 uppercase">Potongan Oversize</span>
         </div>
         <h3 class="font-headline font-bold text-headline-sm uppercase text-charcoal group-hover:text-accent transition-colors">
           Oversize
         </h3>
-        <p class="font-body text-body-sm text-charcoal/70 mt-0.5 text-pretty">Boxy vintage silhouettes, wide denim &amp; slouchy knitwear</p>
+        <p class="font-body text-body-sm text-charcoal/70 mt-0.5 text-pretty">Siluet boxy longgar, wide denim &amp; outer santai</p>
       </a>
 
       <!-- Style 4: Sporty Casual -->
       <a href="<?= site_url('catalog?style=' . ItemModel::STYLE_SPORTY_CASUAL) ?>" class="group bg-light-surface border border-charcoal/20 hover:border-charcoal p-3 flex flex-col transition-all">
         <div class="relative aspect-[3/4] bg-pure-white overflow-hidden mb-3 border border-charcoal/10">
-          <img src="<?= esc($placeholderImg) ?>" alt="Sporty Casual Style Preloved" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          <img src="<?= esc($placeholderImg) ?>" alt="Preloved Gaya Sporty Casual" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
           <span class="absolute top-2 left-2 bg-charcoal text-pure-white font-mono text-label-sm px-1.5 py-0.5 uppercase">Sporty Casual</span>
         </div>
         <h3 class="font-headline font-bold text-headline-sm uppercase text-charcoal group-hover:text-accent transition-colors">
           Sporty Casual
         </h3>
-        <p class="font-body text-body-sm text-charcoal/70 mt-0.5 text-pretty">Nylon windbreakers, track pants &amp; sporty technical caps</p>
+        <p class="font-body text-body-sm text-charcoal/70 mt-0.5 text-pretty">Jaket windbreaker nilon, track pants &amp; topi sporty</p>
       </a>
 
     </div>
   </div>
 </section>
 
-<!-- 4. SHOP BY PRICE: UNDER RP100K HIGHLIGHTED FIRST CARD -->
+<!-- 4. PILIH SESUAI HARGA -->
 <section id="shop-by-price" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
   <div class="border-b border-charcoal/20 pb-4 mb-8 flex items-center justify-between">
     <div>
       <span class="inline-block bg-charcoal text-accent px-2 py-0.5 font-mono text-label-sm uppercase tracking-widest font-bold">
-        Budget Tiers
+        Sesuai Budget
       </span>
       <h2 class="font-headline font-extrabold text-headline-lg uppercase text-charcoal tracking-wide mt-1">
-        Shop by Price
+        Pilih Sesuai Harga
       </h2>
     </div>
-    <span class="font-mono text-mono-sm text-charcoal/70">Rupiah Currency (IDR)</span>
+    <span class="font-mono text-mono-sm text-charcoal/70">Mata Uang Rupiah (IDR)</span>
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -240,19 +240,19 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
       <div>
         <div class="flex items-center justify-between mb-3">
           <span class="bg-accent text-charcoal font-headline font-extrabold text-label-sm px-2.5 py-1 uppercase tracking-widest border border-charcoal">
-            Steal
+            Hemat
           </span>
-          <span class="font-mono text-mono-sm text-charcoal font-bold"><?= esc((string) ($priceCounts['under100'] ?? 0)) ?> items</span>
+          <span class="font-mono text-mono-sm text-charcoal font-bold"><?= esc((string) ($priceCounts['under100'] ?? 0)) ?> item</span>
         </div>
         <h3 class="font-headline font-extrabold text-headline-sm text-charcoal uppercase tracking-tight mb-2">
-          Under Rp100k
+          Di Bawah Rp100rb
         </h3>
         <p class="font-body text-body-sm text-charcoal/90 mb-4">
-          Best value thrift steals: curated baby tees, accessories, choker chains &amp; lightweight tops.
+          Temuan thrift ramah kantong: baby tee terkurasi, aksesori unik, kalung choker &amp; atasan ringan.
         </p>
       </div>
       <div class="pt-4 border-t border-accent/40 flex items-center justify-between">
-        <span class="font-mono text-mono-sm font-bold text-charcoal uppercase">Shop Steals</span>
+        <span class="font-mono text-mono-sm font-bold text-charcoal uppercase">Serbu Sekarang</span>
         <span class="material-symbols-outlined text-charcoal group-hover:translate-x-1 transition-transform">arrow_forward</span>
       </div>
     </a>
@@ -262,19 +262,19 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
       <div>
         <div class="flex items-center justify-between mb-3">
           <span class="bg-light-gray text-charcoal font-mono text-label-sm px-2 py-0.5 uppercase tracking-wider">
-            Tier 02
+            Rentang 02
           </span>
-          <span class="font-mono text-mono-sm text-charcoal/70"><?= esc((string) ($priceCounts['100-200'] ?? 0)) ?> items</span>
+          <span class="font-mono text-mono-sm text-charcoal/70"><?= esc((string) ($priceCounts['100-200'] ?? 0)) ?> item</span>
         </div>
         <h3 class="font-headline font-bold text-headline-sm text-charcoal uppercase tracking-tight mb-2">
-          Rp100k - 200k
+          Rp100rb - 200rb
         </h3>
         <p class="font-body text-body-sm text-charcoal/70 mb-4">
-          Essential streetwear: distressed boleros, knit tops, mini skirts &amp; nylon shoulder pouches.
+          Andalan harian: bolero distressed, atasan rajut, rok mini &amp; tas bahu nilon.
         </p>
       </div>
       <div class="pt-4 border-t border-charcoal/15 flex items-center justify-between">
-        <span class="font-mono text-mono-sm text-charcoal uppercase">Explore Tier</span>
+        <span class="font-mono text-mono-sm text-charcoal uppercase">Lihat Pilihan</span>
         <span class="material-symbols-outlined text-charcoal/70 group-hover:text-charcoal group-hover:translate-x-1 transition-all">arrow_forward</span>
       </div>
     </a>
@@ -284,19 +284,19 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
       <div>
         <div class="flex items-center justify-between mb-3">
           <span class="bg-light-gray text-charcoal font-mono text-label-sm px-2 py-0.5 uppercase tracking-wider">
-            Tier 03
+            Rentang 03
           </span>
-          <span class="font-mono text-mono-sm text-charcoal/70"><?= esc((string) ($priceCounts['200-350'] ?? 0)) ?> items</span>
+          <span class="font-mono text-mono-sm text-charcoal/70"><?= esc((string) ($priceCounts['200-350'] ?? 0)) ?> item</span>
         </div>
         <h3 class="font-headline font-bold text-headline-sm text-charcoal uppercase tracking-tight mb-2">
-          Rp200k - 350k
+          Rp200rb - 350rb
         </h3>
         <p class="font-body text-body-sm text-charcoal/70 mb-4">
-          Statement silhouettes: tactical parachute cargo, layered knits, baggy denim &amp; moto skirts.
+          Siluet statement: celana kargo parasut, rajut layer, baggy denim &amp; rok moto.
         </p>
       </div>
       <div class="pt-4 border-t border-charcoal/15 flex items-center justify-between">
-        <span class="font-mono text-mono-sm text-charcoal uppercase">Explore Tier</span>
+        <span class="font-mono text-mono-sm text-charcoal uppercase">Lihat Pilihan</span>
         <span class="material-symbols-outlined text-charcoal/70 group-hover:text-charcoal group-hover:translate-x-1 transition-all">arrow_forward</span>
       </div>
     </a>
@@ -306,19 +306,19 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
       <div>
         <div class="flex items-center justify-between mb-3">
           <span class="bg-charcoal text-pure-white font-mono text-label-sm px-2 py-0.5 uppercase tracking-wider">
-            Vault Archive
+            Koleksi Langka
           </span>
-          <span class="font-mono text-mono-sm text-charcoal/70"><?= esc((string) ($priceCounts['over350'] ?? 0)) ?> items</span>
+          <span class="font-mono text-mono-sm text-charcoal/70"><?= esc((string) ($priceCounts['over350'] ?? 0)) ?> item</span>
         </div>
         <h3 class="font-headline font-bold text-headline-sm text-charcoal uppercase tracking-tight mb-2">
-          Over Rp350k
+          Di Atas Rp350rb
         </h3>
         <p class="font-body text-body-sm text-charcoal/70 mb-4">
-          Collector &amp; rare items: deconstructed heavy shackets, platform moto boots &amp; vintage leather.
+          Incaran kolektor: heavy shacket dekonstruksi, boots platform moto &amp; jaket kulit vintage.
         </p>
       </div>
       <div class="pt-4 border-t border-charcoal/15 flex items-center justify-between">
-        <span class="font-mono text-mono-sm text-charcoal uppercase">Explore Tier</span>
+        <span class="font-mono text-mono-sm text-charcoal uppercase">Lihat Pilihan</span>
         <span class="material-symbols-outlined text-charcoal/70 group-hover:text-charcoal group-hover:translate-x-1 transition-all">arrow_forward</span>
       </div>
     </a>
@@ -326,7 +326,7 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
   </div>
 </section>
 
-<!-- 5. FRESH DROPS PRODUCT CAROUSEL (LATEST 8 ITEMS BY CREATED_AT) -->
+<!-- 5. KOLEKSI TERBARU (LATEST 8 ITEMS BY CREATED_AT) -->
 <section id="fresh-drops" class="py-14 bg-pure-white border-y border-charcoal/20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -334,22 +334,22 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
       <div>
         <div class="flex items-center gap-2 mb-1">
           <span class="bg-accent text-charcoal font-mono text-label-sm font-bold px-2 py-0.5 uppercase tracking-wider">
-            Live Inventory
+            Stok Real-Time
           </span>
-          <span class="text-charcoal/70 font-mono text-mono-sm">Hover to swap fit photo</span>
+          <span class="text-charcoal/70 font-mono text-mono-sm">Arahkan kursor untuk lihat foto alternatif</span>
         </div>
         <h2 class="font-headline font-extrabold text-display-md-mobile sm:text-display-md uppercase text-charcoal tracking-tight">
-          Fresh Drops
+          Koleksi Terbaru
         </h2>
       </div>
 
       <div class="flex items-center gap-3">
-        <span class="font-mono text-mono-sm text-charcoal/70 hidden sm:inline">1 of 1 Unit Stock Rule</span>
+        <span class="font-mono text-mono-sm text-charcoal/70 hidden sm:inline">1 Item = 1 Stok</span>
         <div class="flex items-center gap-1.5">
-          <button type="button" id="drops-prev-btn" aria-label="Previous drop items" class="w-10 h-10 border border-charcoal/30 hover:border-charcoal hover:bg-light-gray flex items-center justify-center transition-colors">
+          <button type="button" id="drops-prev-btn" aria-label="Koleksi sebelumnya" class="w-10 h-10 border border-charcoal/30 hover:border-charcoal hover:bg-light-gray flex items-center justify-center transition-colors">
             <span class="material-symbols-outlined text-body-md">arrow_back</span>
           </button>
-          <button type="button" id="drops-next-btn" aria-label="Next drop items" class="w-10 h-10 border border-charcoal bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal hover:border-charcoal flex items-center justify-center transition-colors">
+          <button type="button" id="drops-next-btn" aria-label="Koleksi berikutnya" class="w-10 h-10 border border-charcoal bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal hover:border-charcoal flex items-center justify-center transition-colors">
             <span class="material-symbols-outlined text-body-md">arrow_forward</span>
           </button>
         </div>
@@ -366,7 +366,7 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
 
     <div class="mt-10 text-center">
       <a href="<?= site_url('catalog') ?>" class="inline-flex items-center gap-2 bg-charcoal hover:bg-accent text-pure-white hover:text-charcoal px-8 py-3.5 font-headline font-extrabold uppercase text-label-md tracking-wider border border-charcoal transition-colors">
-        <span>Explore All <?= esc((string) $totalVault) ?> Fresh Vault Items</span>
+        <span>Jelajahi Semua <?= esc((string) $totalVault) ?> Koleksi Katalog</span>
         <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
       </a>
     </div>
@@ -374,29 +374,29 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
   </div>
 </section>
 
-<!-- 6. POLICY & STORE INFO HIGHLIGHT (FIRST PAY FIRST GET BANNER) -->
+<!-- 6. POLICY & STORE INFO HIGHLIGHT (SIAPA CEPAT DIA DAPAT) -->
 <section id="policy-info" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
   <div class="bg-charcoal text-pure-white p-8 border border-charcoal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
     <div class="lg:col-span-8 space-y-3">
       <div class="inline-flex items-center gap-2 bg-accent/20 border border-accent/40 px-2.5 py-1 text-accent font-mono text-mono-sm uppercase tracking-wider">
         <span class="w-1.5 h-1.5 bg-accent rounded-full animate-pulse"></span>
-        <span>Policy: First Pay First Get (Siapa Cepat Dia Dapat)</span>
+        <span>Aturan Belanja: Siapa Cepat Dia Dapat</span>
       </div>
       <h3 class="font-headline font-extrabold text-headline-lg uppercase text-pure-white tracking-wide">
-        How One-of-One Stock Works at PocketThrift
+        Cara Kerja Stok 1-of-1 di PocketThrift
       </h3>
       <p class="font-body text-body-md text-pure-white/80 max-w-2xl">
-        Adding an item to your cart does <strong>not</strong> reserve it. Because every curated piece is strictly 1-of-1, the item remains available to all shoppers until payment is officially initiated. Once checkout starts, you receive a 15-minute booking hold. If uncompleted, it returns to the vault automatically.
+        Memasukkan barang ke tas <strong>belum</strong> mengunci stok. Karena setiap item preloved hanya tersedia 1 unit, produk tetap bisa diambil pembeli lain sampai kamu memulai checkout. Begitu checkout dimulai, item dikunci khusus untukmu selama 15 menit — jika belum dibayar, stok otomatis kembali tersedia di katalog.
       </p>
     </div>
 
     <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
       <a href="<?= site_url('catalog?available=1') ?>" class="bg-accent text-charcoal hover:bg-pure-white px-6 py-3 font-headline font-bold uppercase text-label-md text-center tracking-wider border border-accent transition-colors">
-        Browse Ready Stock
+        Lihat Stok Tersedia
       </a>
       <a href="<?= site_url('catalog?category=adopted') ?>" class="bg-transparent hover:bg-pure-white/10 text-pure-white px-6 py-3 font-headline font-bold uppercase text-label-md text-center tracking-wider border border-pure-white/30 transition-colors">
-        View Adopted Archive
+        Lihat Arsip Terjual
       </a>
     </div>
 

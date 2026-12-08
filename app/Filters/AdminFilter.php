@@ -28,7 +28,7 @@ class AdminFilter implements FilterInterface
                     ->setJSON([
                         'ok'           => false,
                         'authRequired' => true,
-                        'message'      => 'Please sign in as an admin to continue.',
+                        'message'      => 'Silakan masuk dengan akun admin untuk melanjutkan.',
                         'loginUrl'     => site_url('auth/google?redirect=' . urlencode($safeRedirect)),
                         'csrf'         => csrf_hash(),
                     ]);
@@ -45,7 +45,7 @@ class AdminFilter implements FilterInterface
                     ->setStatusCode(403)
                     ->setJSON([
                         'ok'      => false,
-                        'message' => 'Forbidden: Admin access required.',
+                        'message' => 'Akses ditolak: khusus akun admin.',
                         'csrf'    => csrf_hash(),
                     ]);
             }
@@ -53,7 +53,7 @@ class AdminFilter implements FilterInterface
             return service('response')
                 ->setStatusCode(403)
                 ->setBody(view('pages/forbidden', [
-                    'title'     => '403 Forbidden — PocketThrift',
+                    'title'     => '403 Akses Ditolak — PocketThrift',
                     'activeNav' => '',
                 ]));
         }

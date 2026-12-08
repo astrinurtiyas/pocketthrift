@@ -58,12 +58,12 @@ final class Phase3ServicesTest extends CIUnitTestCase
         // Booked item rejected
         $resBooked = $cart->add(2);
         $this->assertFalse($resBooked['ok']);
-        $this->assertStringContainsString('booked', strtolower($resBooked['message']));
+        $this->assertStringContainsString('dibooking', strtolower($resBooked['message']));
 
         // Sold item rejected
         $resSold = $cart->add(3);
         $this->assertFalse($resSold['ok']);
-        $this->assertStringContainsString('sold', strtolower($resSold['message']));
+        $this->assertStringContainsString('terjual', strtolower($resSold['message']));
 
         // Remove item
         $resRem = $cart->remove(1);
@@ -78,7 +78,7 @@ final class Phase3ServicesTest extends CIUnitTestCase
             'activeNav' => 'cart',
             'viewState' => 'empty',
         ]);
-        $this->assertStringContainsString('Your Curated Bag is Empty', $emptyHtml);
+        $this->assertStringContainsString('Tas Belanjamu Masih Kosong', $emptyHtml);
         $this->assertStringNotContainsString('btn-state-empty', $emptyHtml);
 
         $bagHtml = view('pages/cart_checkout', [
@@ -104,7 +104,7 @@ final class Phase3ServicesTest extends CIUnitTestCase
             'activeOrder'      => null,
         ]);
         $this->assertStringContainsString('Deconstructed Plaid Shacket', $bagHtml);
-        $this->assertStringContainsString('1-of-1 Vault Handling', $bagHtml);
+        $this->assertStringContainsString('Penanganan Koleksi 1-of-1', $bagHtml);
         $this->assertStringNotContainsString('voucher-input', $bagHtml);
 
         $activeHtml = view('pages/cart_checkout', [
@@ -154,7 +154,7 @@ final class Phase3ServicesTest extends CIUnitTestCase
             'viewState'  => 'expired',
             'orderItems' => [],
         ]);
-        $this->assertStringContainsString('Your 15-Minute Reserve Lock Has Expired', $expiredHtml);
+        $this->assertStringContainsString('Waktu Kunci 15 Menit Sudah Habis', $expiredHtml);
     }
 
     public function testMyOrdersEmptyAndPopulatedStepperRender(): void
@@ -205,8 +205,8 @@ final class Phase3ServicesTest extends CIUnitTestCase
         $this->assertStringNotContainsString('Bukti diterima, menunggu verifikasi', $detailHtml);
         $this->assertStringContainsString('Lanjutkan Pembayaran', $detailHtml);
         $this->assertStringContainsString('data-resume-snap="snap-token-resume-1"', $detailHtml);
-        $this->assertStringContainsString('Virtual Account / Bank Transfer', $detailHtml);
-        $this->assertStringNotContainsString('Payment proof thumbnail', $detailHtml);
+        $this->assertStringContainsString('Virtual Account / Transfer Bank', $detailHtml);
+        $this->assertStringNotContainsString('Thumbnail bukti pembayaran', $detailHtml);
         $this->assertStringContainsString('Menunggu Pembayaran', OrderModel::statusLabel($order['status']));
         $this->assertStringContainsString('PKT-ORD-2026-0002', $detailHtml);
     }

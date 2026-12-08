@@ -16,9 +16,9 @@ final class ModelContractsTest extends CIUnitTestCase
 
     public function testItemConditionAndStyleLabels(): void
     {
-        $this->assertSame('Pristine 9.5 / 10', ItemModel::conditionLabel(ItemModel::CONDITION_PRISTINE));
-        $this->assertSame('Great 9 / 10', ItemModel::conditionLabel(ItemModel::CONDITION_GREAT));
-        $this->assertSame('Distressed / Raw Aesthetic', ItemModel::conditionLabel(ItemModel::CONDITION_RAW));
+        $this->assertSame('Mulus 9.5 / 10', ItemModel::conditionLabel(ItemModel::CONDITION_PRISTINE));
+        $this->assertSame('Sangat Baik 9 / 10', ItemModel::conditionLabel(ItemModel::CONDITION_GREAT));
+        $this->assertSame('Distressed / Raw', ItemModel::conditionLabel(ItemModel::CONDITION_RAW));
         $this->assertSame('Sporty Casual', ItemModel::styleLabel(ItemModel::STYLE_SPORTY_CASUAL));
     }
 

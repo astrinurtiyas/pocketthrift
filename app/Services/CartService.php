@@ -49,7 +49,7 @@ class CartService
         if ($itemId <= 0) {
             return [
                 'ok'      => false,
-                'message' => 'Invalid item.',
+                'message' => 'Item tidak valid.',
                 'count'   => $this->count(),
             ];
         }
@@ -58,7 +58,7 @@ class CartService
         if (! $item) {
             return [
                 'ok'      => false,
-                'message' => 'This piece could not be found in the vault.',
+                'message' => 'Koleksi ini tidak ditemukan di katalog.',
                 'count'   => $this->count(),
             ];
         }
@@ -66,7 +66,7 @@ class CartService
         if ($item['status'] === ItemModel::STATUS_BOOKED) {
             return [
                 'ok'      => false,
-                'message' => 'Sorry, this 1-of-1 piece is currently booked in another shopper\'s checkout.',
+                'message' => 'Maaf, item 1-of-1 ini sedang dibooking dalam proses checkout pembeli lain.',
                 'count'   => $this->count(),
             ];
         }
@@ -74,7 +74,7 @@ class CartService
         if ($item['status'] === ItemModel::STATUS_SOLD) {
             return [
                 'ok'      => false,
-                'message' => 'Sorry, this 1-of-1 piece has already been adopted / sold.',
+                'message' => 'Maaf, item 1-of-1 ini sudah terjual.',
                 'count'   => $this->count(),
             ];
         }
@@ -84,7 +84,7 @@ class CartService
             return [
                 'ok'            => true,
                 'alreadyInCart' => true,
-                'message'       => 'Already in your bag (1-of-1 max 1 unit).',
+                'message'       => 'Item sudah ada di tasmu (maksimal 1 unit).',
                 'count'         => count($ids),
             ];
         }
@@ -95,7 +95,7 @@ class CartService
         return [
             'ok'            => true,
             'alreadyInCart' => false,
-            'message'       => 'Added to bag. Remember: adding to bag does not reserve stock!',
+            'message'       => 'Berhasil masuk tas! Ingat: masuk tas belum mengunci stok.',
             'count'         => count($ids),
         ];
     }
@@ -114,7 +114,7 @@ class CartService
 
         return [
             'ok'      => true,
-            'message' => 'Item removed from bag.',
+            'message' => 'Item dihapus dari tas.',
             'count'   => count($ids),
         ];
     }

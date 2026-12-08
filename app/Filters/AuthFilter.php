@@ -31,7 +31,7 @@ class AuthFilter implements FilterInterface
                 ->setJSON([
                     'ok'           => false,
                     'authRequired' => true,
-                    'message'      => 'Please sign in with Google to continue.',
+                    'message'      => 'Silakan masuk dengan Google terlebih dahulu.',
                     'loginUrl'     => site_url('auth/google?redirect=' . urlencode($safeRedirect)),
                     'csrf'         => csrf_hash(),
                 ]);

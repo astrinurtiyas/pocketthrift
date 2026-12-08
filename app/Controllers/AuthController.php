@@ -12,7 +12,7 @@ class AuthController extends BaseController
         $authService = new GoogleAuthService();
 
         if (! $authService->isConfigured()) {
-            return redirect()->back()->with('error', 'Google OAuth credentials are not configured in .env yet.');
+            return redirect()->back()->with('error', 'Konfigurasi login Google OAuth belum diatur di .env.');
         }
 
         $redirect = $authService->sanitizeRedirect($this->request->getGet('redirect'));
@@ -35,15 +35,15 @@ class AuthController extends BaseController
         session()->remove('oauth_state');
 
         if ($error !== '') {
-            return redirect()->to('/')->with('error', 'Google sign-in was cancelled.');
+            return redirect()->to('/')->with('error', 'Login dengan Google dibatalkan.');
         }
 
         if ($sessionState === '' || $queryState === '' || ! hash_equals($sessionState, $queryState)) {
-            return redirect()->to('/')->with('error', 'Invalid OAuth state. Please try signing in again.');
+            return redirect()->to('/')->with('error', 'Sesi login tidak valid. Silakan coba masuk kembali.');
         }
 
         if ($code === '') {
-            return redirect()->to('/')->with('error', 'Missing authorization code from Google.');
+            return redirect()->to('/')->with('error', 'Kode otorisasi dari Google tidak ditemukan.');
         }
 
         try {
@@ -51,7 +51,7 @@ class AuthController extends BaseController
         } catch (\Throwable $e) {
             log_message('error', 'Google OAuth callback error: ' . $e->getMessage());
 
-            return redirect()->to('/')->with('error', 'Could not verify your Google account. Please try again.');
+            return redirect()->to('/')->with('error', 'Gagal memverifikasi akun Google kamu. Silakan coba lagi.');
         }
 
         $redirectTarget = $authService->sanitizeRedirect(session()->get('oauth_redirect'));
@@ -66,13 +66,13 @@ class AuthController extends BaseController
             'role'       => $user['role'],
         ]);
 
-        return redirect()->to($redirectTarget)->with('success', 'Signed in as ' . $user['name']);
+        return redirect()->to($redirectTarget)->with('success', 'Berhasil masuk sebagai ' . $user['name']);
     }
 
     public function logout(): RedirectResponse
     {
         session()->destroy();
 
-        return redirect()->to('/')->with('info', 'You have been signed out.');
+        return redirect()->to('/')->with('info', 'Kamu telah keluar dari akun.');
     }
 }

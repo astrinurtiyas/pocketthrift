@@ -35,12 +35,16 @@ final class LayoutRenderTest extends CIUnitTestCase
         ]);
 
         $this->assertStringContainsString('Curated Thrift.', $html);
-        $this->assertStringContainsString('Shop by Category', $html);
-        $this->assertStringContainsString('Shop by Style', $html);
-        $this->assertStringContainsString('Shop by Price', $html);
-        $this->assertStringContainsString('Fresh Drops', $html);
-        $this->assertStringContainsString('How One-of-One Stock Works at PocketThrift', $html);
-        $this->assertStringContainsString('6 Available Units', $html);
+        $this->assertStringContainsString('One-of-One.', $html);
+        $this->assertStringContainsString('family=Anton&amp;', $html);
+        $this->assertStringNotContainsString('Syne', $html);
+        $this->assertStringNotContainsString('Space+Grotesk', $html);
+        $this->assertStringContainsString('Belanja per Kategori', $html);
+        $this->assertStringContainsString('Pilih Sesuai Gaya', $html);
+        $this->assertStringContainsString('Pilih Sesuai Harga', $html);
+        $this->assertStringContainsString('Koleksi Terbaru', $html);
+        $this->assertStringContainsString('Cara Kerja Stok 1-of-1 di PocketThrift', $html);
+        $this->assertStringContainsString('6 Unit Tersedia', $html);
     }
 
     public function testCatalogViewRendersFiltersAndEmptyState(): void
@@ -58,8 +62,8 @@ final class LayoutRenderTest extends CIUnitTestCase
             'statusCounts' => ['available' => 12, 'booked' => 1, 'sold' => 3, 'total' => 16],
         ]);
 
-        $this->assertStringContainsString('All Catalog Vault', $html);
-        $this->assertStringContainsString('No Matching 1-of-1 Pieces Found', $html);
+        $this->assertStringContainsString('Katalog Koleksi Preloved', $html);
+        $this->assertStringContainsString('Belum Ada Koleksi yang Cocok', $html);
         $this->assertStringContainsString('btn-load-more', $html);
     }
 
@@ -85,10 +89,10 @@ final class LayoutRenderTest extends CIUnitTestCase
         ]);
 
         $this->assertStringContainsString('LD 124', $html);
-        $this->assertStringContainsString('Add to Bag', $html);
-        $this->assertStringContainsString('Checkout Now', $html);
-        $this->assertStringContainsString('Styling Notes &amp; Outfit Ideas', $html);
-        $this->assertStringContainsString('You May Also Like', $html);
+        $this->assertStringContainsString('Tambah ke Tas', $html);
+        $this->assertStringContainsString('Checkout Sekarang', $html);
+        $this->assertStringContainsString('Tips Styling &amp; Ide Outfit', $html);
+        $this->assertStringContainsString('Mungkin Kamu Juga Suka', $html);
         $this->assertStringContainsString('data-item-id="1"', $html);
     }
 
@@ -103,7 +107,7 @@ final class LayoutRenderTest extends CIUnitTestCase
         ]);
 
         $cardHtml = view('partials/product_card', ['item' => $soldItem]);
-        $this->assertStringContainsString('ADOPTED / SOLD', $cardHtml);
+        $this->assertStringContainsString('TERJUAL', $cardHtml);
         $this->assertStringContainsString('Rp 235.000', $cardHtml);
 
         $notFoundHtml = view('pages/not_found', [
@@ -111,7 +115,7 @@ final class LayoutRenderTest extends CIUnitTestCase
             'activeNav'     => '',
             'requestedSlug' => 'missing-piece',
         ]);
-        $this->assertStringContainsString('Piece Not Found in Archive', $notFoundHtml);
+        $this->assertStringContainsString('Koleksi Tidak Ditemukan', $notFoundHtml);
         $this->assertStringContainsString('missing-piece', $notFoundHtml);
     }
 

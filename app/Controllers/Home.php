@@ -19,8 +19,8 @@ class Home extends BaseController
         }
 
         return view('pages/home', [
-            'title'           => 'PocketThrift — Curated 1-of-1 Preloved Fashion',
-            'metaDescription' => 'Curated preloved Korean Acubi, Y2K, and streetwear archive. Every piece is 1-of-1 stock — first pay first get.',
+            'title'           => 'PocketThrift — Koleksi Preloved 1-of-1 Terkurasi',
+            'metaDescription' => 'Toko preloved terkurasi bergaya Korean Acubi, Y2K, dan streetwear pilihan. Setiap item hanya 1 stok — siapa cepat dia dapat.',
             'activeNav'       => 'home',
             'categoryMap'     => $categoryMap,
             'priceCounts'     => $itemModel->getPriceTierCounts(),
