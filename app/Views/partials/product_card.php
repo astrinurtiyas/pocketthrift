@@ -32,8 +32,8 @@ if ($isBooked && ! empty($item['booked_until'])) {
       <img src="<?= esc($frontImage) ?>" alt="<?= esc($item['name']) ?> — Koleksi 1-of-1 terjual" width="600" height="800" loading="lazy">
 
       <!-- POCKETTHRIFT "TERJUAL" STAMP OVERLAY -->
-      <div class="position-absolute top-0 start-0 end-0 bottom-0 d-flex align-items-center justify-content-center p-3" style="background-color: rgba(20, 20, 20, 0.35);">
-        <div class="pt-stamp text-center">
+      <div class="position-absolute top-0 start-0 end-0 bottom-0" style="background-color: rgba(20, 20, 20, 0.35);">
+        <div class="pt-stamp">
           TERJUAL
         </div>
       </div>

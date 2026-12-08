@@ -360,9 +360,9 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
       </div>
     </div>
 
-    <div id="fresh-drops-track" class="pt-carousel custom-scrollbar">
+    <div id="fresh-drops-track" class="pt-drops-track custom-scrollbar">
       <?php foreach ($freshDrops as $dropItem): ?>
-        <div class="pt-carousel-item">
+        <div class="pt-drops-slide">
           <?= view('partials/product_card', ['item' => $dropItem]) ?>
         </div>
       <?php endforeach; ?>

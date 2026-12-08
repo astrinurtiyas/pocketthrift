@@ -1,18 +1,21 @@
 <?php
 use App\Models\ItemModel;
 
-$categoryOptions = [
-    'all'              => 'Semua Kategori',
-    'outerwear'        => 'Jaket & Shacket',
-    'pants'            => 'Celana & Kargo',
-    'tops'             => 'Atasan & Bolero',
-    'skirts'           => 'Rok Parasut',
-    'boots'            => 'Sepatu & Boots',
-    'bags'             => 'Tas & Aksesori',
-    'women'            => 'Koleksi: Wanita',
-    'men'              => 'Koleksi: Pria',
-    'kids'             => 'Koleksi: Anak',
-    'accessories-bags' => 'Koleksi: Tas & Aksesori',
+$garmentTypeOptions = $garmentTypeOptions ?? (['all' => 'Semua Kategori'] + ItemModel::GARMENT_TYPE_LABELS);
+$activeGarmentType  = $filters['garment_type'] ?? 'all';
+$activeDepartment   = $filters['category'] ?? 'all';
+
+if ($activeGarmentType === 'all' && array_key_exists($activeDepartment, ItemModel::GARMENT_TYPES)) {
+    $activeGarmentType = $activeDepartment;
+    $activeDepartment  = 'all';
+}
+
+$collectionLabels = [
+    'all'              => 'Semua Koleksi',
+    'women'            => 'Koleksi Wanita',
+    'men'              => 'Koleksi Pria',
+    'kids'             => 'Koleksi Anak',
+    'accessories-bags' => 'Koleksi Tas & Aksesoris',
     'adopted'          => 'Arsip Terjual',
 ];
 
@@ -42,18 +45,16 @@ $sizeOptions = [
     'One Size' => 'Satu Ukuran',
 ];
 
-$conditionOptions = [
+$conditionLabels = [
     'all'                         => 'Semua Kondisi',
     ItemModel::CONDITION_PRISTINE => 'Mulus 9.5 / 10',
     ItemModel::CONDITION_GREAT    => 'Sangat Baik 9 / 10',
     ItemModel::CONDITION_RAW      => 'Distressed / Raw',
 ];
 
-$activeCatLabel   = $categoryOptions[$filters['category']] ?? 'Semua Kategori';
-$activeStyleLabel = $styleOptions[$filters['style']] ?? 'Semua Gaya';
+$activeCatLabel   = $garmentTypeOptions[$activeGarmentType] ?? 'Semua Kategori';
 $activePriceLabel = $priceOptions[$filters['price']] ?? 'Semua Harga';
 $activeSizeLabel  = $sizeOptions[$filters['size']] ?? 'Semua Ukuran';
-$activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
 ?>
 <?= $this->extend('layouts/main') ?>
 
@@ -93,7 +94,7 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
 </section>
 
 <!-- 2. QUICK STYLE CHIPS -->
-<section class="bg-surface border-bottom border-charcoal-soft py-2">
+<section id="quick-style-strip" class="bg-surface border-bottom border-charcoal-soft py-2">
   <div class="container-xl px-3 px-sm-4">
     <div class="d-flex align-items-center gap-2 overflow-x-auto custom-scrollbar py-1">
       <span class="text-mono-sm fw-bold text-charcoal text-uppercase flex-shrink-0 me-1">
@@ -111,188 +112,94 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
   </div>
 </section>
 
-<!-- 3. STICKY FILTER BAR -->
+<!-- 3. STICKY 1-ROW FILTER BAR (GARMENT TYPE, PRICE, SIZE, AVAILABLE ONLY, RESET) -->
 <section class="pt-filter-bar bg-white border-bottom border-charcoal-soft py-3">
   <div class="container-xl px-3 px-sm-4">
+    <div class="d-flex flex-wrap align-items-center gap-2">
 
-    <!-- ROW 1: SEARCH & PRIMARY FILTERS -->
-    <div class="row g-2 align-items-center">
-
-      <!-- Catalog Search Input (debounced 300ms) -->
-      <div class="col-12 col-lg-4">
-        <div class="input-group input-group-sm">
-          <span class="input-group-text bg-surface border border-end-0 border-charcoal-soft rounded-0 text-gray-pt">
-            <span class="material-symbols-outlined text-body-lg">search</span>
-          </span>
-          <input type="search"
-                 id="catalog-search-input"
-                 value="<?= esc($filters['q']) ?>"
-                 aria-label="Filter katalog berdasarkan kata kunci atau SKU"
-                 placeholder="Cari nama item, SKU..."
-                 class="form-control bg-surface border-start-0 border-charcoal-soft rounded-0 text-body-sm py-2">
-        </div>
-      </div>
-
-      <!-- Category Filter Dropdown -->
-      <div class="col-6 col-sm-3 col-lg-2">
-        <div class="dropdown w-100">
-          <button type="button"
-                  id="btn-filter-category"
-                  data-dropdown-toggle="category-menu"
-                  data-bs-toggle="dropdown"
-                  data-bs-auto-close="outside"
-                  aria-expanded="false"
-                  aria-controls="category-menu"
-                  class="btn btn-sm bg-surface border border-charcoal-soft rounded-0 w-100 py-2 px-2 text-charcoal text-label-sm text-uppercase fw-bold d-flex align-items-center justify-content-between gap-1">
-            <span class="text-truncate text-start">Kategori: <strong id="selected-category-label" class="text-charcoal"><?= esc($activeCatLabel) ?></strong></span>
-            <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
-          </button>
-          <div id="category-menu" role="region" aria-label="Category filter options" class="dropdown-menu rounded-0 border border-charcoal bg-white p-3 w-100 custom-scrollbar" style="min-width: 240px; max-height: 280px; overflow-y: auto;">
-            <?php foreach ($categoryOptions as $key => $label): ?>
-              <label class="d-flex align-items-center gap-2 py-1 px-1 text-body-sm cursor-pointer">
-                <input type="radio" name="filter-category" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['category'] === $key ? 'checked' : '' ?> class="form-check-input mt-0 flex-shrink-0">
-                <span class="text-truncate"><?= esc($label) ?></span>
-              </label>
-            <?php endforeach; ?>
-          </div>
-        </div>
-      </div>
-
-      <!-- Style Filter Dropdown -->
-      <div class="col-6 col-sm-3 col-lg-2">
-        <div class="dropdown w-100">
-          <button type="button"
-                  id="btn-filter-style"
-                  data-dropdown-toggle="style-menu"
-                  data-bs-toggle="dropdown"
-                  data-bs-auto-close="outside"
-                  aria-expanded="false"
-                  aria-controls="style-menu"
-                  class="btn btn-sm bg-surface border border-charcoal-soft rounded-0 w-100 py-2 px-2 text-charcoal text-label-sm text-uppercase fw-bold d-flex align-items-center justify-content-between gap-1">
-            <span class="text-truncate text-start">Gaya: <strong id="selected-style-label" class="text-charcoal"><?= esc($activeStyleLabel) ?></strong></span>
-            <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
-          </button>
-          <div id="style-menu" role="region" aria-label="Style filter options" class="dropdown-menu rounded-0 border border-charcoal bg-white p-3" style="min-width: 210px;">
-            <?php foreach ($styleOptions as $key => $label): ?>
-              <label class="d-flex align-items-center gap-2 py-1 px-1 text-body-sm cursor-pointer">
-                <input type="radio" name="filter-style" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['style'] === $key ? 'checked' : '' ?> class="form-check-input mt-0 flex-shrink-0">
-                <span class="text-truncate"><?= esc($label) ?></span>
-              </label>
-            <?php endforeach; ?>
-          </div>
-        </div>
-      </div>
-
-      <!-- Price Filter Dropdown -->
-      <div class="col-6 col-sm-3 col-lg-2">
-        <div class="dropdown w-100">
-          <button type="button"
-                  id="btn-filter-price"
-                  data-dropdown-toggle="price-menu"
-                  data-bs-toggle="dropdown"
-                  data-bs-auto-close="outside"
-                  aria-expanded="false"
-                  aria-controls="price-menu"
-                  class="btn btn-sm bg-surface border border-charcoal-soft rounded-0 w-100 py-2 px-2 text-charcoal text-label-sm text-uppercase fw-bold d-flex align-items-center justify-content-between gap-1">
-            <span class="text-truncate text-start">Harga: <strong id="selected-price-label" class="text-charcoal"><?= esc($activePriceLabel) ?></strong></span>
-            <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
-          </button>
-          <div id="price-menu" role="region" aria-label="Price range filter options" class="dropdown-menu rounded-0 border border-charcoal bg-white p-3" style="min-width: 230px;">
-            <?php foreach ($priceOptions as $key => $label): ?>
-              <label class="d-flex align-items-center gap-2 py-1 px-1 text-body-sm cursor-pointer">
-                <input type="radio" name="filter-price" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['price'] === $key ? 'checked' : '' ?> class="form-check-input mt-0 flex-shrink-0">
-                <span class="text-truncate <?= $key === 'under100' ? 'fw-bold text-charcoal' : '' ?>"><?= esc($label) ?></span>
-              </label>
-            <?php endforeach; ?>
-          </div>
-        </div>
-      </div>
-
-      <!-- Size Filter Dropdown -->
-      <div class="col-6 col-sm-3 col-lg-2">
-        <div class="dropdown w-100">
-          <button type="button"
-                  id="btn-filter-size"
-                  data-dropdown-toggle="size-menu"
-                  data-bs-toggle="dropdown"
-                  data-bs-auto-close="outside"
-                  aria-expanded="false"
-                  aria-controls="size-menu"
-                  class="btn btn-sm bg-surface border border-charcoal-soft rounded-0 w-100 py-2 px-2 text-charcoal text-label-sm text-uppercase fw-bold d-flex align-items-center justify-content-between gap-1">
-            <span class="text-truncate text-start">Ukuran: <strong id="selected-size-label" class="text-charcoal"><?= esc($activeSizeLabel) ?></strong></span>
-            <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
-          </button>
-          <div id="size-menu" role="region" aria-label="Size filter options" class="dropdown-menu dropdown-menu-lg-end rounded-0 border border-charcoal bg-white p-3 font-mono-pt text-body-sm" style="min-width: 190px;">
-            <?php foreach ($sizeOptions as $key => $label): ?>
-              <label class="d-flex align-items-center gap-2 py-1 px-1 cursor-pointer">
-                <input type="radio" name="filter-size" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['size'] === $key ? 'checked' : '' ?> class="form-check-input mt-0 flex-shrink-0">
-                <span class="text-truncate"><?= esc($label) ?></span>
-              </label>
-            <?php endforeach; ?>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- ROW 2: SECONDARY FILTERS, AVAILABLE TOGGLE, RESET & SORT -->
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 mt-2 border-top border-charcoal-soft">
-
-      <!-- Left Group: Condition, Available Only Switch, Reset -->
-      <div class="d-flex flex-wrap align-items-center gap-2">
-
-        <!-- Condition Filter Dropdown -->
-        <div class="dropdown">
-          <button type="button"
-                  id="btn-filter-condition"
-                  data-dropdown-toggle="condition-menu"
-                  data-bs-toggle="dropdown"
-                  data-bs-auto-close="outside"
-                  aria-expanded="false"
-                  aria-controls="condition-menu"
-                  class="btn btn-sm bg-surface border border-charcoal-soft rounded-0 py-2 px-3 text-charcoal text-label-sm text-uppercase fw-bold d-inline-flex align-items-center justify-content-between gap-2"
-                  style="min-width: 200px;">
-            <span class="text-truncate text-start">Kondisi: <strong id="selected-cond-label" class="text-charcoal"><?= esc($activeCondLabel) ?></strong></span>
-            <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
-          </button>
-          <div id="condition-menu" role="region" aria-label="Condition filter options" class="dropdown-menu rounded-0 border border-charcoal bg-white p-3" style="min-width: 220px;">
-            <?php foreach ($conditionOptions as $key => $label): ?>
-              <label class="d-flex align-items-center gap-2 py-1 px-1 text-body-sm cursor-pointer">
-                <input type="radio" name="filter-condition" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['condition'] === $key ? 'checked' : '' ?> class="form-check-input mt-0 flex-shrink-0">
-                <span class="text-truncate"><?= esc($label) ?></span>
-              </label>
-            <?php endforeach; ?>
-          </div>
-        </div>
-
-        <!-- Available Only Instant Switch -->
-        <div class="form-check form-switch bg-surface border border-charcoal-soft px-3 py-2 m-0 d-inline-flex align-items-center gap-2">
-          <input id="toggle-available-only" class="form-check-input m-0" type="checkbox" role="switch" <?= $filters['available'] === '1' ? 'checked' : '' ?>>
-          <label class="form-check-label text-label-sm text-uppercase fw-bold text-charcoal user-select-none text-nowrap" for="toggle-available-only">
-            Tersedia Saja
-          </label>
-        </div>
-
-        <!-- Reset Button -->
-        <button type="button" id="btn-reset-filters" class="btn btn-link font-mono-pt text-label-sm text-uppercase text-gray-pt text-decoration-underline px-2 py-1">
-          Reset Filter
+      <!-- 1. Kategori (Jenis Pakaian / Garment Type) Dropdown -->
+      <div class="dropdown">
+        <button type="button"
+                id="btn-filter-category"
+                data-dropdown-toggle="category-menu"
+                data-bs-toggle="dropdown"
+                data-bs-auto-close="outside"
+                aria-expanded="false"
+                aria-controls="category-menu"
+                class="btn btn-sm bg-surface border border-charcoal-soft rounded-0 py-2 px-3 text-charcoal text-label-sm text-uppercase fw-bold d-inline-flex align-items-center justify-content-between gap-2">
+          <span class="text-truncate text-start">Kategori: <strong id="selected-category-label" class="text-charcoal"><?= esc($activeCatLabel) ?></strong></span>
+          <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
         </button>
-
+        <div id="category-menu" role="region" aria-label="Pilihan filter jenis pakaian" class="dropdown-menu rounded-0 border border-charcoal bg-white p-3 custom-scrollbar" style="min-width: 230px; max-height: 280px; overflow-y: auto;">
+          <?php foreach ($garmentTypeOptions as $key => $label): ?>
+            <label class="d-flex align-items-center gap-2 py-1 px-1 text-body-sm cursor-pointer">
+              <input type="radio" name="filter-garment-type" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $activeGarmentType === $key ? 'checked' : '' ?> class="form-check-input mt-0 flex-shrink-0">
+              <span class="text-truncate"><?= esc($label) ?></span>
+            </label>
+          <?php endforeach; ?>
+        </div>
       </div>
 
-      <!-- Right Group: Sort Selection -->
-      <div class="d-flex align-items-center gap-2 text-mono-sm ms-auto">
-        <label for="catalog-sort" class="text-gray-pt text-uppercase text-label-sm fw-semibold text-nowrap">Urutkan:</label>
-        <select id="catalog-sort" class="form-select form-select-sm bg-surface text-charcoal border border-charcoal-soft rounded-0 font-mono-pt" style="min-width: 210px;">
-          <option value="featured" <?= $filters['sort'] === 'featured' ? 'selected' : '' ?>>Terbaru (Koleksi Baru)</option>
-          <option value="price-asc" <?= $filters['sort'] === 'price-asc' ? 'selected' : '' ?>>Harga: Terendah ke Tertinggi</option>
-          <option value="price-desc" <?= $filters['sort'] === 'price-desc' ? 'selected' : '' ?>>Harga: Tertinggi ke Terendah</option>
-          <option value="status-available" <?= $filters['sort'] === 'status-available' ? 'selected' : '' ?>>Tersedia Lebih Dulu</option>
-        </select>
+      <!-- 2. Harga Dropdown -->
+      <div class="dropdown">
+        <button type="button"
+                id="btn-filter-price"
+                data-dropdown-toggle="price-menu"
+                data-bs-toggle="dropdown"
+                data-bs-auto-close="outside"
+                aria-expanded="false"
+                aria-controls="price-menu"
+                class="btn btn-sm bg-surface border border-charcoal-soft rounded-0 py-2 px-3 text-charcoal text-label-sm text-uppercase fw-bold d-inline-flex align-items-center justify-content-between gap-2">
+          <span class="text-truncate text-start">Harga: <strong id="selected-price-label" class="text-charcoal"><?= esc($activePriceLabel) ?></strong></span>
+          <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
+        </button>
+        <div id="price-menu" role="region" aria-label="Pilihan filter rentang harga" class="dropdown-menu rounded-0 border border-charcoal bg-white p-3" style="min-width: 230px;">
+          <?php foreach ($priceOptions as $key => $label): ?>
+            <label class="d-flex align-items-center gap-2 py-1 px-1 text-body-sm cursor-pointer">
+              <input type="radio" name="filter-price" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['price'] === $key ? 'checked' : '' ?> class="form-check-input mt-0 flex-shrink-0">
+              <span class="text-truncate <?= $key === 'under100' ? 'fw-bold text-charcoal' : '' ?>"><?= esc($label) ?></span>
+            </label>
+          <?php endforeach; ?>
+        </div>
       </div>
+
+      <!-- 3. Ukuran Dropdown -->
+      <div class="dropdown">
+        <button type="button"
+                id="btn-filter-size"
+                data-dropdown-toggle="size-menu"
+                data-bs-toggle="dropdown"
+                data-bs-auto-close="outside"
+                aria-expanded="false"
+                aria-controls="size-menu"
+                class="btn btn-sm bg-surface border border-charcoal-soft rounded-0 py-2 px-3 text-charcoal text-label-sm text-uppercase fw-bold d-inline-flex align-items-center justify-content-between gap-2">
+          <span class="text-truncate text-start">Ukuran: <strong id="selected-size-label" class="text-charcoal"><?= esc($activeSizeLabel) ?></strong></span>
+          <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
+        </button>
+        <div id="size-menu" role="region" aria-label="Pilihan filter ukuran" class="dropdown-menu rounded-0 border border-charcoal bg-white p-3 font-mono-pt text-body-sm" style="min-width: 190px;">
+          <?php foreach ($sizeOptions as $key => $label): ?>
+            <label class="d-flex align-items-center gap-2 py-1 px-1 cursor-pointer">
+              <input type="radio" name="filter-size" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['size'] === $key ? 'checked' : '' ?> class="form-check-input mt-0 flex-shrink-0">
+              <span class="text-truncate"><?= esc($label) ?></span>
+            </label>
+          <?php endforeach; ?>
+        </div>
+      </div>
+
+      <!-- 4. Tersedia Saja Toggle -->
+      <div class="form-check form-switch bg-surface border border-charcoal-soft px-3 py-2 m-0 d-inline-flex align-items-center gap-2">
+        <input id="toggle-available-only" class="form-check-input m-0" type="checkbox" role="switch" <?= $filters['available'] === '1' ? 'checked' : '' ?>>
+        <label class="form-check-label text-label-sm text-uppercase fw-bold text-charcoal user-select-none text-nowrap" for="toggle-available-only">
+          Tersedia Saja
+        </label>
+      </div>
+
+      <!-- 5. Reset Filter Button -->
+      <button type="button" id="btn-reset-filters" class="btn btn-link font-mono-pt text-label-sm text-uppercase text-gray-pt text-decoration-underline px-2 py-1 ms-sm-auto">
+        Reset Filter
+      </button>
 
     </div>
-
   </div>
 </section>
 
@@ -303,7 +210,7 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
   <div id="active-tag-strip" class="mb-4 d-flex flex-wrap align-items-center gap-2 text-mono-sm">
     <span class="text-gray-pt text-uppercase text-label-sm">Filter Aktif:</span>
     <span id="active-summary-badge" class="badge rounded-0 bg-charcoal text-white px-2 py-1 text-label-sm text-uppercase fw-bold">
-      Semua Koleksi
+      <?= esc($collectionLabels[$activeDepartment] ?? 'Semua Koleksi') ?>
     </span>
     <div id="active-filter-pills" class="d-flex flex-wrap align-items-center gap-2"></div>
     <span id="instant-feedback-note" class="text-gray-pt text-label-sm">
@@ -391,11 +298,18 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
 <?= $this->section('scripts') ?>
 <script>
   (function () {
-    const gridEndpoint = <?= json_encode(site_url('catalog/grid')) ?>;
-    const catalogBaseUrl = <?= json_encode(site_url('catalog')) ?>;
+    const gridEndpoint = new URL(<?= json_encode(site_url('catalog/grid')) ?>, window.location.origin).pathname;
+    const catalogBaseUrl = new URL(<?= json_encode(site_url('catalog')) ?>, window.location.origin).pathname;
+
+    const collectionLabels = <?= json_encode($collectionLabels) ?>;
+    const garmentLabels = <?= json_encode($garmentTypeOptions) ?>;
+    const styleLabels = <?= json_encode($styleOptions) ?>;
+    const priceLabels = <?= json_encode($priceOptions) ?>;
+    const conditionLabels = <?= json_encode($conditionLabels) ?>;
 
     const state = {
-      category: <?= json_encode($filters['category']) ?>,
+      category: <?= json_encode($activeDepartment) ?>,
+      garment_type: <?= json_encode($activeGarmentType) ?>,
       style: <?= json_encode($filters['style']) ?>,
       price: <?= json_encode($filters['price']) ?>,
       size: <?= json_encode($filters['size']) ?>,
@@ -416,10 +330,8 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
     const pillsEl = document.getElementById('active-filter-pills');
     const loadMoreWrap = document.getElementById('load-more-wrap');
     const loadMoreBtn = document.getElementById('btn-load-more');
-    const searchInput = document.getElementById('catalog-search-input');
     const globalSearchInput = document.getElementById('global-search-input');
     const availableToggle = document.getElementById('toggle-available-only');
-    const sortSelect = document.getElementById('catalog-sort');
 
     let abortController = null;
     let searchTimer = null;
@@ -442,6 +354,7 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
     function buildQueryString(includePage) {
       const params = new URLSearchParams();
       if (state.category && state.category !== 'all') params.set('category', state.category);
+      if (state.garment_type && state.garment_type !== 'all') params.set('garment_type', state.garment_type);
       if (state.style && state.style !== 'all') params.set('style', state.style);
       if (state.price && state.price !== 'all') params.set('price', state.price);
       if (state.size && state.size !== 'all') params.set('size', state.size);
@@ -465,16 +378,18 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
         if (availableToggle) availableToggle.checked = false;
       } else if (filterKey === 'q') {
         state.q = '';
-        if (searchInput) searchInput.value = '';
         if (globalSearchInput) globalSearchInput.value = '';
+      } else if (filterKey === 'style') {
+        state.style = 'all';
+        syncQuickStyleButtons();
+      } else if (filterKey === 'condition') {
+        state.condition = 'all';
       } else {
         state[filterKey] = 'all';
         const radioNameMap = {
-          category: ['filter-category', 'selected-category-label', 'Semua Kategori'],
-          style: ['filter-style', 'selected-style-label', 'Semua Gaya'],
+          garment_type: ['filter-garment-type', 'selected-category-label', 'Semua Kategori'],
           price: ['filter-price', 'selected-price-label', 'Semua Harga'],
-          size: ['filter-size', 'selected-size-label', 'Semua Ukuran'],
-          condition: ['filter-condition', 'selected-cond-label', 'Semua Kondisi']
+          size: ['filter-size', 'selected-size-label', 'Semua Ukuran']
         };
         const cfg = radioNameMap[filterKey];
         if (cfg) {
@@ -483,31 +398,31 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
           const lbl = document.getElementById(cfg[1]);
           if (lbl) lbl.textContent = cfg[2];
         }
-        if (filterKey === 'style') syncQuickStyleButtons();
       }
       fetchCatalog(false);
     }
 
     function syncSummaryAndTags() {
-      const parts = ['Semua Koleksi'];
+      const baseCollection = collectionLabels[state.category] || 'Semua Koleksi';
+      const parts = [baseCollection];
       const pills = [];
 
       if (state.available === '1') {
         parts.push('Tersedia Saja');
         pills.push({ key: 'available', text: 'Tersedia Saja' });
       }
-      if (state.category !== 'all') {
-        const label = document.getElementById('selected-category-label').textContent;
+      if (state.garment_type !== 'all') {
+        const label = garmentLabels[state.garment_type] || state.garment_type;
         parts.push(label);
-        pills.push({ key: 'category', text: 'Kategori: ' + label });
+        pills.push({ key: 'garment_type', text: 'Kategori: ' + label });
       }
       if (state.style !== 'all') {
-        const label = document.getElementById('selected-style-label').textContent;
+        const label = styleLabels[state.style] || state.style;
         parts.push(label);
         pills.push({ key: 'style', text: 'Gaya: ' + label });
       }
       if (state.price !== 'all') {
-        const label = document.getElementById('selected-price-label').textContent;
+        const label = priceLabels[state.price] || state.price;
         parts.push(label);
         pills.push({ key: 'price', text: 'Harga: ' + label });
       }
@@ -516,7 +431,7 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
         pills.push({ key: 'size', text: 'Ukuran: ' + state.size });
       }
       if (state.condition !== 'all') {
-        const label = document.getElementById('selected-cond-label').textContent;
+        const label = conditionLabels[state.condition] || state.condition;
         parts.push(label);
         pills.push({ key: 'condition', text: 'Kondisi: ' + label });
       }
@@ -524,20 +439,22 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
         pills.push({ key: 'q', text: 'Cari: "' + state.q.trim() + '"' });
       }
 
-      summaryEl.textContent = parts.join(' · ');
-      pillsEl.innerHTML = '';
-      pills.forEach(function (pill) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'pt-chip is-active py-1 px-2 text-label-sm';
-        btn.setAttribute('aria-label', 'Hapus filter ' + pill.text);
-        btn.innerHTML = '<span></span><span class="material-symbols-outlined" style="font-size: 13px;">close</span>';
-        btn.firstChild.textContent = pill.text;
-        btn.addEventListener('click', function () {
-          clearSingleFilter(pill.key);
+      if (summaryEl) summaryEl.textContent = parts.join(' · ');
+      if (pillsEl) {
+        pillsEl.innerHTML = '';
+        pills.forEach(function (pill) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pt-chip is-active py-1 px-2 text-label-sm';
+          btn.setAttribute('aria-label', 'Hapus filter ' + pill.text);
+          btn.innerHTML = '<span></span><span class="material-symbols-outlined" style="font-size: 13px;">close</span>';
+          btn.firstChild.textContent = pill.text;
+          btn.addEventListener('click', function () {
+            clearSingleFilter(pill.key);
+          });
+          pillsEl.appendChild(btn);
         });
-        pillsEl.appendChild(btn);
-      });
+      }
     }
 
     function syncQuickStyleButtons() {
@@ -567,8 +484,8 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
       if (errorEl) errorEl.classList.add('d-none');
 
       if (!append) {
-        skeletonEl.classList.remove('d-none');
-        gridEl.classList.add('opacity-50');
+        if (skeletonEl) skeletonEl.classList.remove('d-none');
+        if (gridEl) gridEl.classList.add('opacity-50');
       } else if (loadMoreBtn) {
         loadMoreBtn.disabled = true;
       }
@@ -581,29 +498,33 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
         if (!res.ok) throw new Error('Failed to load catalog');
         const data = await res.json();
 
-        if (append) {
-          gridEl.insertAdjacentHTML('beforeend', data.html || '');
-        } else {
-          gridEl.innerHTML = data.html || '';
+        if (gridEl) {
+          if (append) {
+            gridEl.insertAdjacentHTML('beforeend', data.html || '');
+          } else {
+            gridEl.innerHTML = data.html || '';
+          }
         }
 
-        countEl.textContent = String(data.count ?? 0);
+        if (countEl) countEl.textContent = String(data.count ?? 0);
 
         if ((data.count ?? 0) === 0) {
-          gridEl.classList.add('d-none');
-          emptyEl.classList.remove('d-none');
+          if (gridEl) gridEl.classList.add('d-none');
+          if (emptyEl) emptyEl.classList.remove('d-none');
         } else {
-          gridEl.classList.remove('d-none');
-          emptyEl.classList.add('d-none');
+          if (gridEl) gridEl.classList.remove('d-none');
+          if (emptyEl) emptyEl.classList.add('d-none');
         }
 
-        if (data.hasMore) {
-          loadMoreWrap.classList.remove('d-none');
-        } else {
-          loadMoreWrap.classList.add('d-none');
+        if (loadMoreWrap) {
+          if (data.hasMore) {
+            loadMoreWrap.classList.remove('d-none');
+          } else {
+            loadMoreWrap.classList.add('d-none');
+          }
         }
 
-        if (window.syncWishlistButtons) {
+        if (window.syncWishlistButtons && gridEl) {
           window.syncWishlistButtons(gridEl);
         }
       } catch (err) {
@@ -612,8 +533,8 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
           window.showPocketToast && window.showPocketToast('Gagal memperbarui katalog. Coba lagi.');
         }
       } finally {
-        skeletonEl.classList.add('d-none');
-        gridEl.classList.remove('opacity-50');
+        if (skeletonEl) skeletonEl.classList.add('d-none');
+        if (gridEl) gridEl.classList.remove('opacity-50');
         if (loadMoreBtn) loadMoreBtn.disabled = false;
       }
     }
@@ -633,11 +554,9 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
       });
     }
 
-    bindRadioGroup('filter-category', 'category', 'selected-category-label');
-    bindRadioGroup('filter-style', 'style', 'selected-style-label', syncQuickStyleButtons);
+    bindRadioGroup('filter-garment-type', 'garment_type', 'selected-category-label');
     bindRadioGroup('filter-price', 'price', 'selected-price-label');
     bindRadioGroup('filter-size', 'size', 'selected-size-label');
-    bindRadioGroup('filter-condition', 'condition', 'selected-cond-label');
 
     document.querySelectorAll('.quick-style-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -646,11 +565,6 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
         state.style = styleVal;
         state.page = 1;
         syncQuickStyleButtons();
-        const radio = document.querySelector('input[name="filter-style"][value="' + styleVal + '"]');
-        if (radio) {
-          radio.checked = true;
-          document.getElementById('selected-style-label').textContent = radio.getAttribute('data-label') || styleVal;
-        }
         fetchCatalog(false);
       });
     });
@@ -663,30 +577,14 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
       });
     }
 
-    if (sortSelect) {
-      sortSelect.addEventListener('change', function () {
-        state.sort = sortSelect.value;
-        explicitFreshMode = (sortSelect.value === 'featured');
-        state.page = 1;
-        fetchCatalog(false);
-      });
-    }
-
     function onSearchChange(val) {
       if (searchTimer) clearTimeout(searchTimer);
       searchTimer = setTimeout(function () {
         state.q = val;
         state.page = 1;
-        if (searchInput && searchInput.value !== val) searchInput.value = val;
         if (globalSearchInput && globalSearchInput.value !== val) globalSearchInput.value = val;
         fetchCatalog(false);
       }, 300);
-    }
-
-    if (searchInput) {
-      searchInput.addEventListener('input', function () {
-        onSearchChange(searchInput.value);
-      });
     }
 
     if (globalSearchInput) {
@@ -702,9 +600,12 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
       });
     }
 
-    function resetStateValuesOnly() {
+    function resetBarValuesOnly(resetCollection) {
       explicitFreshMode = false;
-      state.category = 'all';
+      if (resetCollection) {
+        state.category = 'all';
+      }
+      state.garment_type = 'all';
       state.style = 'all';
       state.price = 'all';
       state.size = 'all';
@@ -714,18 +615,17 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
       state.q = '';
       state.page = 1;
 
-      if (searchInput) searchInput.value = '';
       if (globalSearchInput) globalSearchInput.value = '';
       if (availableToggle) availableToggle.checked = false;
-      if (sortSelect) sortSelect.value = 'featured';
 
-      document.getElementById('selected-category-label').textContent = 'Semua Kategori';
-      document.getElementById('selected-style-label').textContent = 'Semua Gaya';
-      document.getElementById('selected-price-label').textContent = 'Semua Harga';
-      document.getElementById('selected-size-label').textContent = 'Semua Ukuran';
-      document.getElementById('selected-cond-label').textContent = 'Semua Kondisi';
+      const catLbl = document.getElementById('selected-category-label');
+      const priceLbl = document.getElementById('selected-price-label');
+      const sizeLbl = document.getElementById('selected-size-label');
+      if (catLbl) catLbl.textContent = 'Semua Kategori';
+      if (priceLbl) priceLbl.textContent = 'Semua Harga';
+      if (sizeLbl) sizeLbl.textContent = 'Semua Ukuran';
 
-      ['filter-category', 'filter-style', 'filter-price', 'filter-size', 'filter-condition'].forEach(function (name) {
+      ['filter-garment-type', 'filter-price', 'filter-size'].forEach(function (name) {
         const def = document.querySelector('input[name="' + name + '"][value="all"]');
         if (def) def.checked = true;
       });
@@ -733,39 +633,38 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
       syncQuickStyleButtons();
     }
 
-    function resetAllFilters() {
-      resetStateValuesOnly();
+    function resetBarFilters() {
+      resetBarValuesOnly(false);
       fetchCatalog(false);
     }
 
-    // Intercept header sub-navigation clicks for instant AJAX filtering / dropdown opening on /catalog
+    // Intercept header sub-navigation clicks for instant AJAX filtering on /catalog
     document.addEventListener('pocket:subnav-click', function (e) {
       const key = (e.detail && e.detail.key) ? e.detail.key : '';
       if (!key) return;
 
       if (key === 'all-vault') {
         e.preventDefault();
-        resetAllFilters();
+        resetBarValuesOnly(true);
+        fetchCatalog(false);
       } else if (key === 'women' || key === 'men' || key === 'kids' || key === 'adopted') {
         e.preventDefault();
-        resetStateValuesOnly();
+        resetBarValuesOnly(true);
         state.category = key;
-        const radio = document.querySelector('input[name="filter-category"][value="' + key + '"]');
-        if (radio) {
-          radio.checked = true;
-          document.getElementById('selected-category-label').textContent = radio.getAttribute('data-label') || key;
-        }
         fetchCatalog(false);
       } else if (key === 'fresh') {
         e.preventDefault();
-        resetStateValuesOnly();
+        resetBarValuesOnly(true);
         explicitFreshMode = true;
         state.sort = 'featured';
         fetchCatalog(false);
-      } else if (key === 'style' || key === 'price') {
+      } else if (key === 'style') {
         e.preventDefault();
-        const menuId = key === 'style' ? 'style-menu' : 'price-menu';
-        const toggleBtn = document.querySelector('[data-dropdown-toggle="' + menuId + '"]');
+        const strip = document.getElementById('quick-style-strip');
+        if (strip) strip.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else if (key === 'price') {
+        e.preventDefault();
+        const toggleBtn = document.querySelector('[data-dropdown-toggle="price-menu"]');
         if (toggleBtn && window.bootstrap && window.bootstrap.Dropdown) {
           closeAllDropdowns();
           window.bootstrap.Dropdown.getOrCreateInstance(toggleBtn).show();
@@ -776,8 +675,8 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
 
     const resetBtn = document.getElementById('btn-reset-filters');
     const emptyResetBtn = document.getElementById('btn-empty-reset');
-    if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
-    if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAllFilters);
+    if (resetBtn) resetBtn.addEventListener('click', resetBarFilters);
+    if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetBarFilters);
 
     if (loadMoreBtn) {
       loadMoreBtn.addEventListener('click', function () {

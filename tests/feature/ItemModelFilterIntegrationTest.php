@@ -26,11 +26,19 @@ final class ItemModelFilterIntegrationTest extends CIUnitTestCase
             $this->assertSame('women', $row['category_slug']);
         }
 
-        // Garment type category
+        // Garment type category (legacy category param)
         $outerwear = $model->getCatalogPage(['category' => 'outerwear']);
         $this->assertGreaterThan(0, $outerwear['total']);
         foreach ($outerwear['items'] as $row) {
             $this->assertSame('Outerwear & Shackets', $row['garment_type']);
+        }
+
+        // Department collection + independent garment_type combined (e.g., Wanita + Baju & Atasan)
+        $womenTops = $model->getCatalogPage(['category' => 'women', 'garment_type' => 'tops']);
+        $this->assertGreaterThan(0, $womenTops['total']);
+        foreach ($womenTops['items'] as $row) {
+            $this->assertSame('women', $row['category_slug']);
+            $this->assertSame('Tops & Boleros', $row['garment_type']);
         }
 
         // Adopted archive shortcut

@@ -31,6 +31,15 @@ class ItemModel extends Model
         'bags'      => 'Bags & Accessories',
     ];
 
+    public const GARMENT_TYPE_LABELS = [
+        'tops'      => 'Baju & Atasan',
+        'pants'     => 'Celana & Bawahan',
+        'outerwear' => 'Outerwear & Jaket',
+        'skirts'    => 'Rok & Dress',
+        'bags'      => 'Tas & Aksesoris',
+        'boots'     => 'Sepatu & Boots',
+    ];
+
     public const DEPARTMENT_SLUGS = [
         'women',
         'men',
@@ -160,6 +169,9 @@ class ItemModel extends Model
             }
         }
 
+        $garmentRaw  = trim((string) ($raw['garment_type'] ?? $raw['type'] ?? 'all'));
+        $garmentType = self::normalizeGarmentType($garmentRaw);
+
         $styleRaw = strtolower(trim((string) ($raw['style'] ?? 'all')));
         $styleMap = [
             'girly'         => self::STYLE_GIRLY,
@@ -217,15 +229,16 @@ class ItemModel extends Model
         $page = max(1, (int) ($raw['page'] ?? 1));
 
         return [
-            'category'  => $category,
-            'style'     => $style,
-            'price'     => $price,
-            'size'      => $size,
-            'condition' => $condition,
-            'available' => $availableOnly ? '1' : '0',
-            'sort'      => $sort,
-            'q'         => $q,
-            'page'      => $page,
+            'category'     => $category,
+            'garment_type' => $garmentType,
+            'style'        => $style,
+            'price'        => $price,
+            'size'         => $size,
+            'condition'    => $condition,
+            'available'    => $availableOnly ? '1' : '0',
+            'sort'         => $sort,
+            'q'            => $q,
+            'page'         => $page,
         ];
     }
 
@@ -249,6 +262,11 @@ class ItemModel extends Model
             } else {
                 $this->where('categories.slug', $clean['category']);
             }
+        }
+
+        if ($clean['garment_type'] !== 'all') {
+            $dbGarment = self::GARMENT_TYPES[$clean['garment_type']] ?? $clean['garment_type'];
+            $this->where('items.garment_type', $dbGarment);
         }
 
         if ($clean['style'] !== 'all') {
@@ -420,5 +438,105 @@ class ItemModel extends Model
     public static function conditionLabel(string $grade): string
     {
         return self::CONDITION_LABELS[$grade] ?? ucfirst($grade);
+    }
+
+    /**
+     * Normalize an incoming garment_type query parameter to a canonical key or safe DB garment_type.
+     */
+    public static function normalizeGarmentType(string $raw): string
+    {
+        $trimmed = trim($raw);
+        $lower   = strtolower($trimmed);
+        if ($lower === '' || $lower === 'all') {
+            return 'all';
+        }
+
+        if (array_key_exists($lower, self::GARMENT_TYPES)) {
+            return $lower;
+        }
+
+        foreach (self::GARMENT_TYPES as $slug => $dbLabel) {
+            if (strtolower($dbLabel) === $lower) {
+                return $slug;
+            }
+        }
+
+        foreach (self::GARMENT_TYPE_LABELS as $slug => $idLabel) {
+            if (strtolower($idLabel) === $lower) {
+                return $slug;
+            }
+        }
+
+        $aliasMap = [
+            'baju'      => 'tops',
+            'atasan'    => 'tops',
+            'celana'    => 'pants',
+            'bawahan'   => 'pants',
+            'jaket'     => 'outerwear',
+            'shacket'   => 'outerwear',
+            'rok'       => 'skirts',
+            'dress'     => 'skirts',
+            'tas'       => 'bags',
+            'aksesoris' => 'bags',
+            'aksesori'  => 'bags',
+            'sepatu'    => 'boots',
+        ];
+        if (isset($aliasMap[$lower])) {
+            return $aliasMap[$lower];
+        }
+
+        return 'all';
+    }
+
+    /**
+     * Build Indonesian dropdown options for garment types present in the items table.
+     *
+     * @return array<string, string>
+     */
+    public function getGarmentTypeOptions(): array
+    {
+        $rows = $this->db->table($this->table)
+            ->select('DISTINCT(garment_type) AS garment_type', false)
+            ->where('garment_type IS NOT NULL', null, false)
+            ->where('garment_type !=', '')
+            ->get()
+            ->getResultArray();
+
+        $presentSlugs  = [];
+        $extraRawTypes = [];
+
+        foreach ($rows as $row) {
+            $val  = trim((string) ($row['garment_type'] ?? ''));
+            if ($val === '') {
+                continue;
+            }
+            $slug = self::normalizeGarmentType($val);
+            if ($slug !== 'all') {
+                $presentSlugs[$slug] = true;
+            } else {
+                $extraRawTypes[$val] = $val;
+            }
+        }
+
+        $options = ['all' => 'Semua Kategori'];
+
+        if ($presentSlugs === [] && $extraRawTypes === []) {
+            foreach (self::GARMENT_TYPE_LABELS as $slug => $label) {
+                $options[$slug] = $label;
+            }
+            return $options;
+        }
+
+        foreach (self::GARMENT_TYPE_LABELS as $slug => $label) {
+            if (isset($presentSlugs[$slug])) {
+                $options[$slug] = $label;
+            }
+        }
+
+        foreach ($extraRawTypes as $rawVal) {
+            $options[$rawVal] = $rawVal;
+        }
+
+        return $options;
     }
 }

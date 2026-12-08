@@ -19,16 +19,23 @@ class CatalogController extends BaseController
         $filters   = ItemModel::sanitizeFilters($rawQuery);
         $result    = $itemModel->getCatalogPage($filters, $filters['page'], self::PER_PAGE);
 
+        $viewFilters = $result['filters'];
+        if ($viewFilters['garment_type'] === 'all' && array_key_exists($viewFilters['category'], ItemModel::GARMENT_TYPES)) {
+            $viewFilters['garment_type'] = $viewFilters['category'];
+            $viewFilters['category']     = 'all';
+        }
+
         return view('pages/catalog', [
-            'title'           => 'Semua Katalog — PocketThrift Koleksi 1-of-1 Terkurasi',
-            'metaDescription' => 'Jelajahi seluruh koleksi preloved 1-of-1 pilihan bergaya Acubi, Y2K, oversize, dan sporty casual.',
-            'activeNav'       => 'catalog',
-            'searchTerm'      => $filters['q'],
-            'filters'         => $result['filters'],
-            'items'           => $result['items'],
-            'totalCount'      => $result['total'],
-            'hasMore'         => $result['hasMore'],
-            'statusCounts'    => $itemModel->getStatusCounts(),
+            'title'              => 'Semua Katalog — PocketThrift Koleksi 1-of-1 Terkurasi',
+            'metaDescription'    => 'Jelajahi seluruh koleksi preloved 1-of-1 pilihan bergaya Acubi, Y2K, oversize, dan sporty casual.',
+            'activeNav'          => 'catalog',
+            'searchTerm'         => $filters['q'],
+            'filters'            => $viewFilters,
+            'garmentTypeOptions' => $itemModel->getGarmentTypeOptions(),
+            'items'              => $result['items'],
+            'totalCount'         => $result['total'],
+            'hasMore'            => $result['hasMore'],
+            'statusCounts'       => $itemModel->getStatusCounts(),
         ]);
     }
 
