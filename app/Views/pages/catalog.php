@@ -60,198 +60,230 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
 <?= $this->section('content') ?>
 
 <!-- 1. TITLE BANNER -->
-<section class="bg-pure-white border-b border-charcoal/20 py-8 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4">
-    <div>
-      <div class="flex items-center gap-2 mb-2 font-mono text-mono-sm text-charcoal/70 uppercase">
-        <a href="<?= site_url('/') ?>" class="hover:text-charcoal transition-colors">Beranda</a>
-        <span>/</span>
-        <span class="text-charcoal font-bold">Katalog</span>
-        <span>/</span>
-        <span class="text-accent bg-charcoal px-2 py-0.5 text-label-sm font-bold">Drop 04 Subculture</span>
+<section class="bg-white border-bottom border-charcoal-soft py-4">
+  <div class="container-xl px-3 px-sm-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3">
+      <div>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2 text-mono-sm text-gray-pt text-uppercase">
+          <a href="<?= site_url('/') ?>" class="text-decoration-none text-gray-pt pt-underline">Beranda</a>
+          <span>/</span>
+          <span class="text-charcoal fw-bold">Katalog</span>
+          <span>/</span>
+          <span class="bg-charcoal text-accent px-2 py-1 text-label-sm fw-bold">Drop 04 Subculture</span>
+        </div>
+        <h1 class="text-display-md text-charcoal text-uppercase mb-1">
+          Katalog Koleksi Preloved
+        </h1>
+        <p class="text-body-md text-gray-pt mb-0" style="max-width: 640px;">
+          Temukan seluruh koleksi preloved 1-of-1 pilihan mulai dari gaya Korean Acubi, Y2K cyber, celana kargo taktikal, hingga streetwear vintage. Hanya 1 stok per item — siapa cepat dia dapat.
+        </p>
       </div>
-      <h1 class="font-headline font-extrabold text-display-md-mobile sm:text-display-md text-charcoal uppercase tracking-tight">
-        Katalog Koleksi Preloved
-      </h1>
-      <p class="font-body text-body-md text-charcoal/80 mt-1 max-w-2xl">
-        Temukan seluruh koleksi preloved 1-of-1 pilihan mulai dari gaya Korean Acubi, Y2K cyber, celana kargo taktikal, hingga streetwear vintage. Hanya 1 stok per item — siapa cepat dia dapat.
-      </p>
-    </div>
 
-    <!-- Live Item Count & Stock Rule -->
-    <div class="flex flex-col sm:items-end gap-1 font-mono text-mono-sm">
-      <div class="bg-charcoal text-pure-white px-3 py-1.5 flex items-center gap-2 border border-charcoal">
-        <span class="w-2 h-2 bg-accent rounded-full animate-ping"></span>
-        <span class="font-bold text-accent" id="visible-item-count"><?= esc((string) $totalCount) ?></span>
-        <span class="uppercase tracking-wider">Item Ditemukan</span>
+      <!-- Live Item Count & Stock Rule -->
+      <div class="d-flex flex-column align-items-sm-end gap-1 text-mono-sm flex-shrink-0">
+        <div class="bg-charcoal text-white px-3 py-2 d-inline-flex align-items-center gap-2 border border-charcoal">
+          <span class="pt-ping-dot"></span>
+          <span class="fw-bold text-accent" id="visible-item-count"><?= esc((string) $totalCount) ?></span>
+          <span class="text-uppercase">Item Ditemukan</span>
+        </div>
+        <span class="text-gray-pt text-mono-sm text-uppercase">100% Lolos Kurasi · 1 Item = 1 Stok</span>
       </div>
-      <span class="text-charcoal/70 text-mono-sm uppercase">100% Lolos Kurasi · 1 Item = 1 Stok</span>
     </div>
   </div>
 </section>
 
 <!-- 2. QUICK STYLE CHIPS -->
-<section class="bg-light-surface border-b border-charcoal/20 py-3 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto custom-scrollbar">
-    <span class="font-mono text-label-sm font-bold text-charcoal uppercase tracking-wider flex-shrink-0 mr-1">
-      Gaya Cepat:
-    </span>
-    <?php foreach ($styleOptions as $styleKey => $styleName): ?>
-      <?php $isActiveStyle = ($filters['style'] === $styleKey); ?>
-      <button type="button"
-              data-quick-style="<?= esc($styleKey) ?>"
-              class="quick-style-btn font-headline font-bold text-label-sm uppercase tracking-wider px-3.5 py-1.5 border rounded-full whitespace-nowrap transition-all <?= $isActiveStyle ? 'active bg-accent text-charcoal border-charcoal' : 'bg-pure-white hover:bg-light-gray text-charcoal border-charcoal/30' ?>">
-        <?= esc($styleName) ?>
-      </button>
-    <?php endforeach; ?>
+<section class="bg-surface border-bottom border-charcoal-soft py-2">
+  <div class="container-xl px-3 px-sm-4">
+    <div class="d-flex align-items-center gap-2 overflow-x-auto custom-scrollbar py-1">
+      <span class="text-mono-sm fw-bold text-charcoal text-uppercase flex-shrink-0 me-1">
+        Gaya Cepat:
+      </span>
+      <?php foreach ($styleOptions as $styleKey => $styleName): ?>
+        <?php $isActiveStyle = ($filters['style'] === $styleKey); ?>
+        <button type="button"
+                data-quick-style="<?= esc($styleKey) ?>"
+                class="quick-style-btn pt-chip text-nowrap <?= $isActiveStyle ? 'is-active' : '' ?>">
+          <?= esc($styleName) ?>
+        </button>
+      <?php endforeach; ?>
+    </div>
   </div>
 </section>
 
 <!-- 3. STICKY FILTER BAR -->
-<section class="bg-pure-white border-b border-charcoal/20 py-3.5 px-4 sm:px-6 lg:px-8 sticky top-20 z-30 shadow-sm">
-  <div class="max-w-7xl mx-auto space-y-3 text-body-sm">
+<section class="pt-filter-bar bg-white border-bottom border-charcoal-soft py-3">
+  <div class="container-xl px-3 px-sm-4">
 
-    <!-- ROW 1: SEARCH & PRIMARY FILTERS (12-COL SYMMETRIC GRID ON DESKTOP) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
+    <!-- ROW 1: SEARCH & PRIMARY FILTERS -->
+    <div class="row g-2 align-items-center">
 
       <!-- Catalog Search Input (debounced 300ms) -->
-      <div class="relative sm:col-span-2 lg:col-span-4 w-full min-w-0">
-        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-charcoal/60 text-body-lg pointer-events-none">search</span>
-        <input type="search"
-               id="catalog-search-input"
-               value="<?= esc($filters['q']) ?>"
-               aria-label="Filter katalog berdasarkan kata kunci atau SKU"
-               placeholder="Cari nama item, SKU..."
-               class="h-10 w-full bg-light-surface text-charcoal text-body-sm pl-9 pr-3 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white focus-visible:ring-2 focus-visible:ring-charcoal outline-none rounded-none transition-colors">
-      </div>
-
-      <!-- Category (Garment Type / Department) Filter -->
-      <div class="filter-dropdown w-full min-w-0 lg:col-span-2">
-        <button type="button"
-                aria-expanded="false"
-                aria-controls="category-menu"
-                data-dropdown-toggle="category-menu"
-                class="h-10 w-full bg-light-surface hover:bg-light-gray text-charcoal border border-charcoal/30 px-3 font-headline font-bold text-label-sm uppercase tracking-wider flex items-center justify-between gap-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-charcoal min-w-0">
-          <span class="truncate min-w-0 text-left">Kategori: <strong id="selected-category-label" class="text-charcoal"><?= esc($activeCatLabel) ?></strong></span>
-          <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
-        </button>
-        <div id="category-menu" role="region" aria-label="Category filter options" class="filter-menu bg-pure-white border border-charcoal p-3 w-full sm:w-64 max-w-[calc(100vw-2rem)] shadow-lg space-y-1 max-h-72 overflow-y-auto custom-scrollbar">
-          <?php foreach ($categoryOptions as $key => $label): ?>
-            <label class="flex items-center gap-2 p-1.5 hover:bg-light-surface cursor-pointer text-body-sm">
-              <input type="radio" name="filter-category" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['category'] === $key ? 'checked' : '' ?> class="border-charcoal text-charcoal focus:ring-accent w-4 h-4 flex-shrink-0">
-              <span class="truncate"><?= esc($label) ?></span>
-            </label>
-          <?php endforeach; ?>
+      <div class="col-12 col-lg-4">
+        <div class="input-group input-group-sm">
+          <span class="input-group-text bg-surface border border-end-0 border-charcoal-soft rounded-0 text-gray-pt">
+            <span class="material-symbols-outlined text-body-lg">search</span>
+          </span>
+          <input type="search"
+                 id="catalog-search-input"
+                 value="<?= esc($filters['q']) ?>"
+                 aria-label="Filter katalog berdasarkan kata kunci atau SKU"
+                 placeholder="Cari nama item, SKU..."
+                 class="form-control bg-surface border-start-0 border-charcoal-soft rounded-0 text-body-sm py-2">
         </div>
       </div>
 
-      <!-- Style Filter -->
-      <div class="filter-dropdown w-full min-w-0 lg:col-span-2">
-        <button type="button"
-                aria-expanded="false"
-                aria-controls="style-menu"
-                data-dropdown-toggle="style-menu"
-                class="h-10 w-full bg-light-surface hover:bg-light-gray text-charcoal border border-charcoal/30 px-3 font-headline font-bold text-label-sm uppercase tracking-wider flex items-center justify-between gap-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-charcoal min-w-0">
-          <span class="truncate min-w-0 text-left">Gaya: <strong id="selected-style-label" class="text-charcoal"><?= esc($activeStyleLabel) ?></strong></span>
-          <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
-        </button>
-        <div id="style-menu" role="region" aria-label="Style filter options" class="filter-menu bg-pure-white border border-charcoal p-3 w-full sm:w-52 max-w-[calc(100vw-2rem)] shadow-lg space-y-1">
-          <?php foreach ($styleOptions as $key => $label): ?>
-            <label class="flex items-center gap-2 p-1.5 hover:bg-light-surface cursor-pointer text-body-sm">
-              <input type="radio" name="filter-style" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['style'] === $key ? 'checked' : '' ?> class="border-charcoal text-charcoal focus:ring-accent w-4 h-4 flex-shrink-0">
-              <span class="truncate"><?= esc($label) ?></span>
-            </label>
-          <?php endforeach; ?>
+      <!-- Category Filter Dropdown -->
+      <div class="col-6 col-sm-3 col-lg-2">
+        <div class="dropdown w-100">
+          <button type="button"
+                  id="btn-filter-category"
+                  data-dropdown-toggle="category-menu"
+                  data-bs-toggle="dropdown"
+                  data-bs-auto-close="outside"
+                  aria-expanded="false"
+                  aria-controls="category-menu"
+                  class="btn btn-sm bg-surface border border-charcoal-soft rounded-0 w-100 py-2 px-2 text-charcoal text-label-sm text-uppercase fw-bold d-flex align-items-center justify-content-between gap-1">
+            <span class="text-truncate text-start">Kategori: <strong id="selected-category-label" class="text-charcoal"><?= esc($activeCatLabel) ?></strong></span>
+            <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
+          </button>
+          <div id="category-menu" role="region" aria-label="Category filter options" class="dropdown-menu rounded-0 border border-charcoal bg-white p-3 w-100 custom-scrollbar" style="min-width: 240px; max-height: 280px; overflow-y: auto;">
+            <?php foreach ($categoryOptions as $key => $label): ?>
+              <label class="d-flex align-items-center gap-2 py-1 px-1 text-body-sm cursor-pointer">
+                <input type="radio" name="filter-category" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['category'] === $key ? 'checked' : '' ?> class="form-check-input mt-0 flex-shrink-0">
+                <span class="text-truncate"><?= esc($label) ?></span>
+              </label>
+            <?php endforeach; ?>
+          </div>
         </div>
       </div>
 
-      <!-- Price Range Filter -->
-      <div class="filter-dropdown w-full min-w-0 lg:col-span-2">
-        <button type="button"
-                aria-expanded="false"
-                aria-controls="price-menu"
-                data-dropdown-toggle="price-menu"
-                class="h-10 w-full bg-light-surface hover:bg-light-gray text-charcoal border border-charcoal/30 px-3 font-headline font-bold text-label-sm uppercase tracking-wider flex items-center justify-between gap-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-charcoal min-w-0">
-          <span class="truncate min-w-0 text-left">Harga: <strong id="selected-price-label" class="text-charcoal"><?= esc($activePriceLabel) ?></strong></span>
-          <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
-        </button>
-        <div id="price-menu" role="region" aria-label="Price range filter options" class="filter-menu bg-pure-white border border-charcoal p-3 w-full sm:w-60 max-w-[calc(100vw-2rem)] shadow-lg space-y-1">
-          <?php foreach ($priceOptions as $key => $label): ?>
-            <label class="flex items-center gap-2 p-1.5 hover:bg-light-surface cursor-pointer text-body-sm">
-              <input type="radio" name="filter-price" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['price'] === $key ? 'checked' : '' ?> class="border-charcoal text-charcoal focus:ring-accent w-4 h-4 flex-shrink-0">
-              <span class="truncate <?= $key === 'under100' ? 'font-bold text-charcoal' : '' ?>"><?= esc($label) ?></span>
-            </label>
-          <?php endforeach; ?>
+      <!-- Style Filter Dropdown -->
+      <div class="col-6 col-sm-3 col-lg-2">
+        <div class="dropdown w-100">
+          <button type="button"
+                  id="btn-filter-style"
+                  data-dropdown-toggle="style-menu"
+                  data-bs-toggle="dropdown"
+                  data-bs-auto-close="outside"
+                  aria-expanded="false"
+                  aria-controls="style-menu"
+                  class="btn btn-sm bg-surface border border-charcoal-soft rounded-0 w-100 py-2 px-2 text-charcoal text-label-sm text-uppercase fw-bold d-flex align-items-center justify-content-between gap-1">
+            <span class="text-truncate text-start">Gaya: <strong id="selected-style-label" class="text-charcoal"><?= esc($activeStyleLabel) ?></strong></span>
+            <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
+          </button>
+          <div id="style-menu" role="region" aria-label="Style filter options" class="dropdown-menu rounded-0 border border-charcoal bg-white p-3" style="min-width: 210px;">
+            <?php foreach ($styleOptions as $key => $label): ?>
+              <label class="d-flex align-items-center gap-2 py-1 px-1 text-body-sm cursor-pointer">
+                <input type="radio" name="filter-style" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['style'] === $key ? 'checked' : '' ?> class="form-check-input mt-0 flex-shrink-0">
+                <span class="text-truncate"><?= esc($label) ?></span>
+              </label>
+            <?php endforeach; ?>
+          </div>
         </div>
       </div>
 
-      <!-- Size Filter -->
-      <div class="filter-dropdown w-full min-w-0 lg:col-span-2">
-        <button type="button"
-                aria-expanded="false"
-                aria-controls="size-menu"
-                data-dropdown-toggle="size-menu"
-                class="h-10 w-full bg-light-surface hover:bg-light-gray text-charcoal border border-charcoal/30 px-3 font-headline font-bold text-label-sm uppercase tracking-wider flex items-center justify-between gap-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-charcoal min-w-0">
-          <span class="truncate min-w-0 text-left">Ukuran: <strong id="selected-size-label" class="text-charcoal"><?= esc($activeSizeLabel) ?></strong></span>
-          <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
-        </button>
-        <div id="size-menu" role="region" aria-label="Size filter options" class="filter-menu lg:!left-auto lg:!right-0 bg-pure-white border border-charcoal p-3 w-full sm:w-48 max-w-[calc(100vw-2rem)] shadow-lg space-y-1 font-mono text-body-sm">
-          <?php foreach ($sizeOptions as $key => $label): ?>
-            <label class="flex items-center gap-2 p-1.5 hover:bg-light-surface cursor-pointer">
-              <input type="radio" name="filter-size" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['size'] === $key ? 'checked' : '' ?> class="border-charcoal text-charcoal focus:ring-accent w-4 h-4 flex-shrink-0">
-              <span class="truncate"><?= esc($label) ?></span>
-            </label>
-          <?php endforeach; ?>
+      <!-- Price Filter Dropdown -->
+      <div class="col-6 col-sm-3 col-lg-2">
+        <div class="dropdown w-100">
+          <button type="button"
+                  id="btn-filter-price"
+                  data-dropdown-toggle="price-menu"
+                  data-bs-toggle="dropdown"
+                  data-bs-auto-close="outside"
+                  aria-expanded="false"
+                  aria-controls="price-menu"
+                  class="btn btn-sm bg-surface border border-charcoal-soft rounded-0 w-100 py-2 px-2 text-charcoal text-label-sm text-uppercase fw-bold d-flex align-items-center justify-content-between gap-1">
+            <span class="text-truncate text-start">Harga: <strong id="selected-price-label" class="text-charcoal"><?= esc($activePriceLabel) ?></strong></span>
+            <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
+          </button>
+          <div id="price-menu" role="region" aria-label="Price range filter options" class="dropdown-menu rounded-0 border border-charcoal bg-white p-3" style="min-width: 230px;">
+            <?php foreach ($priceOptions as $key => $label): ?>
+              <label class="d-flex align-items-center gap-2 py-1 px-1 text-body-sm cursor-pointer">
+                <input type="radio" name="filter-price" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['price'] === $key ? 'checked' : '' ?> class="form-check-input mt-0 flex-shrink-0">
+                <span class="text-truncate <?= $key === 'under100' ? 'fw-bold text-charcoal' : '' ?>"><?= esc($label) ?></span>
+              </label>
+            <?php endforeach; ?>
+          </div>
+        </div>
+      </div>
+
+      <!-- Size Filter Dropdown -->
+      <div class="col-6 col-sm-3 col-lg-2">
+        <div class="dropdown w-100">
+          <button type="button"
+                  id="btn-filter-size"
+                  data-dropdown-toggle="size-menu"
+                  data-bs-toggle="dropdown"
+                  data-bs-auto-close="outside"
+                  aria-expanded="false"
+                  aria-controls="size-menu"
+                  class="btn btn-sm bg-surface border border-charcoal-soft rounded-0 w-100 py-2 px-2 text-charcoal text-label-sm text-uppercase fw-bold d-flex align-items-center justify-content-between gap-1">
+            <span class="text-truncate text-start">Ukuran: <strong id="selected-size-label" class="text-charcoal"><?= esc($activeSizeLabel) ?></strong></span>
+            <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
+          </button>
+          <div id="size-menu" role="region" aria-label="Size filter options" class="dropdown-menu dropdown-menu-lg-end rounded-0 border border-charcoal bg-white p-3 font-mono-pt text-body-sm" style="min-width: 190px;">
+            <?php foreach ($sizeOptions as $key => $label): ?>
+              <label class="d-flex align-items-center gap-2 py-1 px-1 cursor-pointer">
+                <input type="radio" name="filter-size" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['size'] === $key ? 'checked' : '' ?> class="form-check-input mt-0 flex-shrink-0">
+                <span class="text-truncate"><?= esc($label) ?></span>
+              </label>
+            <?php endforeach; ?>
+          </div>
         </div>
       </div>
 
     </div>
 
-    <!-- ROW 2: SECONDARY FILTERS, ACTIONS & SORT -->
-    <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-neutral-200/70">
+    <!-- ROW 2: SECONDARY FILTERS, AVAILABLE TOGGLE, RESET & SORT -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 mt-2 border-top border-charcoal-soft">
 
-      <!-- Left Group: Condition, Available Only, Reset Filters -->
-      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0">
+      <!-- Left Group: Condition, Available Only Switch, Reset -->
+      <div class="d-flex flex-wrap align-items-center gap-2">
 
-        <!-- Condition Filter -->
-        <div class="filter-dropdown w-full sm:w-auto min-w-0">
+        <!-- Condition Filter Dropdown -->
+        <div class="dropdown">
           <button type="button"
+                  id="btn-filter-condition"
+                  data-dropdown-toggle="condition-menu"
+                  data-bs-toggle="dropdown"
+                  data-bs-auto-close="outside"
                   aria-expanded="false"
                   aria-controls="condition-menu"
-                  data-dropdown-toggle="condition-menu"
-                  class="h-10 w-full sm:w-56 bg-light-surface hover:bg-light-gray text-charcoal border border-charcoal/30 px-3 font-headline font-bold text-label-sm uppercase tracking-wider flex items-center justify-between gap-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-charcoal min-w-0">
-            <span class="truncate min-w-0 text-left">Kondisi: <strong id="selected-cond-label" class="text-charcoal"><?= esc($activeCondLabel) ?></strong></span>
+                  class="btn btn-sm bg-surface border border-charcoal-soft rounded-0 py-2 px-3 text-charcoal text-label-sm text-uppercase fw-bold d-inline-flex align-items-center justify-content-between gap-2"
+                  style="min-width: 200px;">
+            <span class="text-truncate text-start">Kondisi: <strong id="selected-cond-label" class="text-charcoal"><?= esc($activeCondLabel) ?></strong></span>
             <span class="material-symbols-outlined text-body-sm flex-shrink-0">expand_more</span>
           </button>
-          <div id="condition-menu" role="region" aria-label="Condition filter options" class="filter-menu bg-pure-white border border-charcoal p-3 w-full sm:w-60 max-w-[calc(100vw-2rem)] shadow-lg space-y-1">
+          <div id="condition-menu" role="region" aria-label="Condition filter options" class="dropdown-menu rounded-0 border border-charcoal bg-white p-3" style="min-width: 220px;">
             <?php foreach ($conditionOptions as $key => $label): ?>
-              <label class="flex items-center gap-2 p-1.5 hover:bg-light-surface cursor-pointer text-body-sm">
-                <input type="radio" name="filter-condition" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['condition'] === $key ? 'checked' : '' ?> class="border-charcoal text-charcoal focus:ring-accent w-4 h-4 flex-shrink-0">
-                <span class="truncate"><?= esc($label) ?></span>
+              <label class="d-flex align-items-center gap-2 py-1 px-1 text-body-sm cursor-pointer">
+                <input type="radio" name="filter-condition" value="<?= esc($key) ?>" data-label="<?= esc($label) ?>" <?= $filters['condition'] === $key ? 'checked' : '' ?> class="form-check-input mt-0 flex-shrink-0">
+                <span class="text-truncate"><?= esc($label) ?></span>
               </label>
             <?php endforeach; ?>
           </div>
         </div>
 
-        <!-- Available Only Instant Toggle -->
-        <label class="h-10 w-full sm:w-auto inline-flex items-center gap-2.5 bg-light-surface border border-charcoal/30 px-3.5 cursor-pointer hover:border-charcoal transition-colors">
-          <input id="toggle-available-only" type="checkbox" <?= $filters['available'] === '1' ? 'checked' : '' ?> class="rounded-none border-charcoal text-charcoal focus:ring-accent focus:ring-offset-0 w-4 h-4 flex-shrink-0">
-          <span class="font-headline font-bold text-label-sm uppercase tracking-wider text-charcoal select-none whitespace-nowrap">
+        <!-- Available Only Instant Switch -->
+        <div class="form-check form-switch bg-surface border border-charcoal-soft px-3 py-2 m-0 d-inline-flex align-items-center gap-2">
+          <input id="toggle-available-only" class="form-check-input m-0" type="checkbox" role="switch" <?= $filters['available'] === '1' ? 'checked' : '' ?>>
+          <label class="form-check-label text-label-sm text-uppercase fw-bold text-charcoal user-select-none text-nowrap" for="toggle-available-only">
             Tersedia Saja
-          </span>
-        </label>
+          </label>
+        </div>
 
         <!-- Reset Button -->
-        <button type="button" id="btn-reset-filters" class="h-10 inline-flex items-center px-2 font-mono text-label-sm uppercase tracking-wider text-charcoal/70 hover:text-charcoal underline whitespace-nowrap transition-colors">
+        <button type="button" id="btn-reset-filters" class="btn btn-link font-mono-pt text-label-sm text-uppercase text-gray-pt text-decoration-underline px-2 py-1">
           Reset Filter
         </button>
 
       </div>
 
       <!-- Right Group: Sort Selection -->
-      <div class="flex items-center justify-between sm:justify-end gap-2.5 font-mono text-mono-sm w-full sm:w-auto sm:ml-auto min-w-0">
-        <label for="catalog-sort" class="text-charcoal/70 uppercase text-label-sm font-semibold whitespace-nowrap flex-shrink-0">Urutkan:</label>
-        <select id="catalog-sort" class="h-10 w-full sm:w-56 bg-light-surface text-charcoal text-body-sm border border-charcoal/40 pl-3 pr-8 font-mono focus:border-charcoal outline-none rounded-none cursor-pointer truncate">
+      <div class="d-flex align-items-center gap-2 text-mono-sm ms-auto">
+        <label for="catalog-sort" class="text-gray-pt text-uppercase text-label-sm fw-semibold text-nowrap">Urutkan:</label>
+        <select id="catalog-sort" class="form-select form-select-sm bg-surface text-charcoal border border-charcoal-soft rounded-0 font-mono-pt" style="min-width: 210px;">
           <option value="featured" <?= $filters['sort'] === 'featured' ? 'selected' : '' ?>>Terbaru (Koleksi Baru)</option>
           <option value="price-asc" <?= $filters['sort'] === 'price-asc' ? 'selected' : '' ?>>Harga: Terendah ke Tertinggi</option>
           <option value="price-desc" <?= $filters['sort'] === 'price-desc' ? 'selected' : '' ?>>Harga: Tertinggi ke Terendah</option>
@@ -265,88 +297,90 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
 </section>
 
 <!-- 4. MAIN PRODUCT GRID -->
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+<div class="container-xl px-3 px-sm-4 py-4">
 
   <!-- Active Filter Tags Strip -->
-  <div id="active-tag-strip" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-mono-sm">
-    <span class="text-charcoal/70 uppercase text-label-sm">Filter Aktif:</span>
-    <span id="active-summary-badge" class="bg-charcoal text-pure-white px-2.5 py-0.5 font-headline font-bold text-label-sm uppercase">
+  <div id="active-tag-strip" class="mb-4 d-flex flex-wrap align-items-center gap-2 text-mono-sm">
+    <span class="text-gray-pt text-uppercase text-label-sm">Filter Aktif:</span>
+    <span id="active-summary-badge" class="badge rounded-0 bg-charcoal text-white px-2 py-1 text-label-sm text-uppercase fw-bold">
       Semua Koleksi
     </span>
-    <div id="active-filter-pills" class="flex flex-wrap items-center gap-1.5"></div>
-    <span id="instant-feedback-note" class="text-charcoal/70 text-label-sm">
+    <div id="active-filter-pills" class="d-flex flex-wrap align-items-center gap-2"></div>
+    <span id="instant-feedback-note" class="text-gray-pt text-label-sm">
       · Filter instan tanpa muat ulang halaman
     </span>
   </div>
 
   <!-- Skeleton Loader (Hidden unless fetching) -->
-  <div id="catalog-skeleton" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-6" aria-hidden="true">
+  <div id="catalog-skeleton" class="d-none row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 mb-4 placeholder-glow" aria-hidden="true">
     <?php for ($s = 0; $s < 4; $s++): ?>
-      <div class="bg-pure-white border border-charcoal/15 flex flex-col animate-pulse">
-        <div class="w-full aspect-[3/4] bg-light-surface border-b border-charcoal/10"></div>
-        <div class="p-4 space-y-3">
-          <div class="h-3 bg-light-surface w-2/3"></div>
-          <div class="h-4 bg-light-surface w-5/6"></div>
-          <div class="h-4 bg-light-surface w-1/2"></div>
+      <div class="col">
+        <div class="pt-card d-flex flex-column h-100">
+          <div class="pt-photo pt-skeleton border-bottom border-charcoal-soft"></div>
+          <div class="p-3 d-flex flex-column gap-2">
+            <span class="placeholder col-8 bg-secondary opacity-25"></span>
+            <span class="placeholder col-10 bg-secondary opacity-25"></span>
+            <span class="placeholder col-6 bg-secondary opacity-25"></span>
+          </div>
         </div>
       </div>
     <?php endfor; ?>
   </div>
 
   <!-- Product Grid Container -->
-  <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 <?= empty($items) ? 'hidden' : '' ?>">
+  <div id="product-grid" class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 <?= empty($items) ? 'd-none' : '' ?>">
     <?= view('partials/catalog_grid', ['items' => $items]) ?>
   </div>
 
   <!-- AJAX Error Retry State -->
-  <div id="catalog-error-state" role="alert" class="hidden py-10 text-center bg-pure-white border-2 border-charcoal p-6 my-6">
-    <span class="material-symbols-outlined text-3xl text-charcoal mb-2">wifi_off</span>
-    <h3 class="font-headline font-extrabold text-headline-sm uppercase text-charcoal tracking-wide mb-1">
+  <div id="catalog-error-state" role="alert" class="d-none py-5 text-center bg-white border border-2 border-charcoal p-4 my-4">
+    <span class="material-symbols-outlined fs-1 text-charcoal mb-2">wifi_off</span>
+    <h3 class="text-headline-sm text-uppercase text-charcoal mb-1">
       Gagal Memuat Katalog
     </h3>
-    <p class="font-body text-body-sm text-charcoal/75 max-w-md mx-auto mb-4">
+    <p class="text-body-sm text-gray-pt mx-auto mb-3" style="max-width: 440px;">
       Koneksi terputus saat memperbarui katalog. Silakan coba muat ulang di bawah ini.
     </p>
-    <button type="button" id="btn-retry-catalog" class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal px-6 py-2.5 font-headline font-bold text-label-sm uppercase tracking-wider transition-colors">
+    <button type="button" id="btn-retry-catalog" class="btn btn-pt btn-pt-primary px-4 py-2 text-label-sm">
       Coba Muat Ulang
     </button>
   </div>
 
   <!-- Empty State for Filters -->
-  <div id="no-results-state" class="<?= empty($items) ? '' : 'hidden' ?> py-16 text-center bg-pure-white border border-charcoal/20 p-8 my-6">
-    <span class="material-symbols-outlined text-4xl text-charcoal/40 mb-2">filter_alt_off</span>
-    <h3 class="font-headline font-extrabold text-headline-sm uppercase text-charcoal tracking-wide mb-1">
+  <div id="no-results-state" class="<?= empty($items) ? '' : 'd-none' ?> py-5 text-center bg-white border border-charcoal-soft p-4 my-4">
+    <span class="material-symbols-outlined fs-1 text-gray-pt mb-2">filter_alt_off</span>
+    <h3 class="text-headline-sm text-uppercase text-charcoal mb-1">
       Belum Ada Koleksi yang Cocok
     </h3>
-    <p class="font-body text-body-sm text-charcoal/70 max-w-md mx-auto mb-4">
+    <p class="text-body-sm text-gray-pt mx-auto mb-3" style="max-width: 460px;">
       Coba sesuaikan pilihan filter, ubah rentang harga, atau matikan opsi &#34;Tersedia Saja&#34; untuk melihat arsip item yang sudah terjual.
     </p>
-    <button type="button" id="btn-empty-reset" class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal px-6 py-2.5 font-headline font-bold text-label-sm uppercase tracking-wider transition-colors">
+    <button type="button" id="btn-empty-reset" class="btn btn-pt btn-pt-primary px-4 py-2 text-label-sm">
       Reset Semua Filter
     </button>
   </div>
 
   <!-- Load More Pagination -->
-  <div id="load-more-wrap" class="mt-10 text-center <?= $hasMore ? '' : 'hidden' ?>">
-    <button type="button" id="btn-load-more" class="inline-flex items-center gap-2 bg-pure-white hover:bg-charcoal text-charcoal hover:text-pure-white border-2 border-charcoal px-8 py-3 font-headline font-extrabold uppercase text-label-md tracking-wider transition-colors">
+  <div id="load-more-wrap" class="mt-5 text-center <?= $hasMore ? '' : 'd-none' ?>">
+    <button type="button" id="btn-load-more" class="btn btn-pt btn-pt-outline px-4 py-3 text-label-md fw-bold d-inline-flex align-items-center gap-2">
       <span>Muat koleksi lainnya</span>
       <span class="material-symbols-outlined text-body-sm">expand_more</span>
     </button>
   </div>
 
   <!-- REAL-TIME STOCK PROTOCOL NOTICE -->
-  <div class="mt-12 bg-light-surface border border-charcoal/20 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 font-mono text-mono-sm">
-    <div class="flex items-center gap-3">
-      <span class="w-2.5 h-2.5 bg-accent rounded-full animate-ping"></span>
-      <span class="text-charcoal font-bold uppercase">Status Stok Katalog:</span>
-      <span class="text-charcoal/70">1 Item = 1 Stok · Sinkronisasi real-time · Siapa Cepat Dia Dapat</span>
+  <div class="mt-5 bg-surface border border-charcoal-soft p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 text-mono-sm">
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <span class="pt-ping-dot"></span>
+      <span class="text-charcoal fw-bold text-uppercase">Status Stok Katalog:</span>
+      <span class="text-gray-pt">1 Item = 1 Stok · Sinkronisasi real-time · Siapa Cepat Dia Dapat</span>
     </div>
-    <div class="flex items-center gap-4 text-label-sm text-charcoal/80">
-      <span>Tersedia: <strong class="text-charcoal font-bold"><?= esc((string) ($statusCounts['available'] ?? 0)) ?></strong></span>
+    <div class="d-flex align-items-center gap-3 text-label-sm text-gray-pt">
+      <span>Tersedia: <strong class="text-charcoal fw-bold"><?= esc((string) ($statusCounts['available'] ?? 0)) ?></strong></span>
       <span>·</span>
-      <span>Dibooking: <strong class="text-charcoal font-bold"><?= esc((string) ($statusCounts['booked'] ?? 0)) ?></strong></span>
+      <span>Dibooking: <strong class="text-charcoal fw-bold"><?= esc((string) ($statusCounts['booked'] ?? 0)) ?></strong></span>
       <span>·</span>
-      <span>Terjual: <strong class="text-charcoal font-bold"><?= esc((string) ($statusCounts['sold'] ?? 0)) ?></strong></span>
+      <span>Terjual: <strong class="text-charcoal fw-bold"><?= esc((string) ($statusCounts['sold'] ?? 0)) ?></strong></span>
     </div>
   </div>
 
@@ -398,37 +432,12 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
     })();
 
     function closeAllDropdowns() {
-      document.querySelectorAll('.filter-dropdown').forEach(function (dd) {
-        dd.classList.remove('active');
-        const btn = dd.querySelector('[data-dropdown-toggle]');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (!window.bootstrap || !window.bootstrap.Dropdown) return;
+      document.querySelectorAll('[data-dropdown-toggle]').forEach(function (btn) {
+        const inst = window.bootstrap.Dropdown.getInstance(btn);
+        if (inst) inst.hide();
       });
     }
-
-    document.querySelectorAll('[data-dropdown-toggle]').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        const dd = btn.closest('.filter-dropdown');
-        const isOpen = dd.classList.contains('active');
-        closeAllDropdowns();
-        if (!isOpen) {
-          dd.classList.add('active');
-          btn.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
-
-    document.addEventListener('click', function (e) {
-      if (!e.target.closest('.filter-dropdown')) {
-        closeAllDropdowns();
-      }
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        closeAllDropdowns();
-      }
-    });
 
     function buildQueryString(includePage) {
       const params = new URLSearchParams();
@@ -448,60 +457,93 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
       return params.toString();
     }
 
+    function clearSingleFilter(filterKey) {
+      explicitFreshMode = false;
+      state.page = 1;
+      if (filterKey === 'available') {
+        state.available = '0';
+        if (availableToggle) availableToggle.checked = false;
+      } else if (filterKey === 'q') {
+        state.q = '';
+        if (searchInput) searchInput.value = '';
+        if (globalSearchInput) globalSearchInput.value = '';
+      } else {
+        state[filterKey] = 'all';
+        const radioNameMap = {
+          category: ['filter-category', 'selected-category-label', 'Semua Kategori'],
+          style: ['filter-style', 'selected-style-label', 'Semua Gaya'],
+          price: ['filter-price', 'selected-price-label', 'Semua Harga'],
+          size: ['filter-size', 'selected-size-label', 'Semua Ukuran'],
+          condition: ['filter-condition', 'selected-cond-label', 'Semua Kondisi']
+        };
+        const cfg = radioNameMap[filterKey];
+        if (cfg) {
+          const def = document.querySelector('input[name="' + cfg[0] + '"][value="all"]');
+          if (def) def.checked = true;
+          const lbl = document.getElementById(cfg[1]);
+          if (lbl) lbl.textContent = cfg[2];
+        }
+        if (filterKey === 'style') syncQuickStyleButtons();
+      }
+      fetchCatalog(false);
+    }
+
     function syncSummaryAndTags() {
       const parts = ['Semua Koleksi'];
       const pills = [];
 
       if (state.available === '1') {
         parts.push('Tersedia Saja');
-        pills.push('Tersedia Saja');
+        pills.push({ key: 'available', text: 'Tersedia Saja' });
       }
       if (state.category !== 'all') {
         const label = document.getElementById('selected-category-label').textContent;
         parts.push(label);
-        pills.push('Kategori: ' + label);
+        pills.push({ key: 'category', text: 'Kategori: ' + label });
       }
       if (state.style !== 'all') {
         const label = document.getElementById('selected-style-label').textContent;
         parts.push(label);
-        pills.push('Gaya: ' + label);
+        pills.push({ key: 'style', text: 'Gaya: ' + label });
       }
       if (state.price !== 'all') {
         const label = document.getElementById('selected-price-label').textContent;
         parts.push(label);
-        pills.push('Harga: ' + label);
+        pills.push({ key: 'price', text: 'Harga: ' + label });
       }
       if (state.size !== 'all') {
         parts.push('Ukuran ' + state.size);
-        pills.push('Ukuran: ' + state.size);
+        pills.push({ key: 'size', text: 'Ukuran: ' + state.size });
       }
       if (state.condition !== 'all') {
         const label = document.getElementById('selected-cond-label').textContent;
         parts.push(label);
-        pills.push('Kondisi: ' + label);
+        pills.push({ key: 'condition', text: 'Kondisi: ' + label });
       }
       if (state.q.trim() !== '') {
-        pills.push('Cari: "' + state.q.trim() + '"');
+        pills.push({ key: 'q', text: 'Cari: "' + state.q.trim() + '"' });
       }
 
       summaryEl.textContent = parts.join(' · ');
       pillsEl.innerHTML = '';
-      pills.forEach(function (text) {
-        const span = document.createElement('span');
-        span.className = 'bg-accent/30 text-charcoal border border-charcoal/40 px-2 py-0.5 text-label-sm font-bold uppercase';
-        span.textContent = text;
-        pillsEl.appendChild(span);
+      pills.forEach(function (pill) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pt-chip is-active py-1 px-2 text-label-sm';
+        btn.setAttribute('aria-label', 'Hapus filter ' + pill.text);
+        btn.innerHTML = '<span></span><span class="material-symbols-outlined" style="font-size: 13px;">close</span>';
+        btn.firstChild.textContent = pill.text;
+        btn.addEventListener('click', function () {
+          clearSingleFilter(pill.key);
+        });
+        pillsEl.appendChild(btn);
       });
     }
 
     function syncQuickStyleButtons() {
       document.querySelectorAll('.quick-style-btn').forEach(function (btn) {
         const isCurrent = btn.getAttribute('data-quick-style') === state.style;
-        btn.classList.toggle('active', isCurrent);
-        btn.classList.toggle('bg-accent', isCurrent);
-        btn.classList.toggle('border-charcoal', isCurrent);
-        btn.classList.toggle('bg-pure-white', !isCurrent);
-        btn.classList.toggle('border-charcoal/30', !isCurrent);
+        btn.classList.toggle('is-active', isCurrent);
       });
     }
 
@@ -522,10 +564,10 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
       }
 
       lastAppendMode = Boolean(append);
-      if (errorEl) errorEl.classList.add('hidden');
+      if (errorEl) errorEl.classList.add('d-none');
 
       if (!append) {
-        skeletonEl.classList.remove('hidden');
+        skeletonEl.classList.remove('d-none');
         gridEl.classList.add('opacity-50');
       } else if (loadMoreBtn) {
         loadMoreBtn.disabled = true;
@@ -548,17 +590,17 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
         countEl.textContent = String(data.count ?? 0);
 
         if ((data.count ?? 0) === 0) {
-          gridEl.classList.add('hidden');
-          emptyEl.classList.remove('hidden');
+          gridEl.classList.add('d-none');
+          emptyEl.classList.remove('d-none');
         } else {
-          gridEl.classList.remove('hidden');
-          emptyEl.classList.add('hidden');
+          gridEl.classList.remove('d-none');
+          emptyEl.classList.add('d-none');
         }
 
         if (data.hasMore) {
-          loadMoreWrap.classList.remove('hidden');
+          loadMoreWrap.classList.remove('d-none');
         } else {
-          loadMoreWrap.classList.add('hidden');
+          loadMoreWrap.classList.add('d-none');
         }
 
         if (window.syncWishlistButtons) {
@@ -566,11 +608,11 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
         }
       } catch (err) {
         if (err.name !== 'AbortError') {
-          if (errorEl) errorEl.classList.remove('hidden');
+          if (errorEl) errorEl.classList.remove('d-none');
           window.showPocketToast && window.showPocketToast('Gagal memperbarui katalog. Coba lagi.');
         }
       } finally {
-        skeletonEl.classList.add('hidden');
+        skeletonEl.classList.add('d-none');
         gridEl.classList.remove('opacity-50');
         if (loadMoreBtn) loadMoreBtn.disabled = false;
       }
@@ -724,14 +766,10 @@ $activeCondLabel  = $conditionOptions[$filters['condition']] ?? 'Semua Kondisi';
         e.preventDefault();
         const menuId = key === 'style' ? 'style-menu' : 'price-menu';
         const toggleBtn = document.querySelector('[data-dropdown-toggle="' + menuId + '"]');
-        if (toggleBtn) {
+        if (toggleBtn && window.bootstrap && window.bootstrap.Dropdown) {
           closeAllDropdowns();
-          const dd = toggleBtn.closest('.filter-dropdown');
-          if (dd) {
-            dd.classList.add('active');
-            toggleBtn.setAttribute('aria-expanded', 'true');
-            dd.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }
+          window.bootstrap.Dropdown.getOrCreateInstance(toggleBtn).show();
+          toggleBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       }
     });

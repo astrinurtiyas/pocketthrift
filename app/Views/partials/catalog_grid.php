@@ -1,3 +1,5 @@
 <?php foreach ($items as $item): ?>
-  <?= view('partials/product_card', ['item' => $item]) ?>
+  <div class="col">
+    <?= view('partials/product_card', ['item' => $item]) ?>
+  </div>
 <?php endforeach; ?>

@@ -689,6 +689,67 @@
   filter: grayscale(35%);
 }
 
+/* Scroll-snap horizontal carousel (Home Fresh Drops) */
+.pt-carousel {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.5rem;
+}
+
+.pt-carousel-item {
+  flex: 0 0 82%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 576px) {
+  .pt-carousel-item {
+    flex: 0 0 calc(50% - 0.75rem);
+  }
+}
+
+@media (min-width: 992px) {
+  .pt-carousel-item {
+    flex: 0 0 calc(25% - 1.125rem);
+  }
+}
+
+/* Subtle zoom-on-hover for editorial category & style tiles */
+.pt-zoom-img {
+  transition: transform 300ms var(--pt-ease-out);
+}
+
+.pt-group:hover .pt-zoom-img {
+  transform: scale(1.04);
+}
+
+/* Highlighted Under-Rp100k price card */
+.pt-price-steal {
+  background-color: rgba(137, 207, 240, 0.18);
+  border: 2px solid var(--pt-accent);
+  transition: background-color 200ms var(--pt-ease-out), border-color 200ms var(--pt-ease-out);
+}
+
+.pt-price-steal:hover {
+  background-color: rgba(137, 207, 240, 0.28);
+  border-color: var(--pt-charcoal);
+}
+
+/* Sticky catalog filter bar */
+.pt-filter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1010;
+}
+
+@media (min-width: 992px) {
+  .pt-filter-bar {
+    top: 108px;
+  }
+}
+
 /* --------------------------------------------------------------------------
    7. Material Symbols & Scrollbar Helper Rules
    -------------------------------------------------------------------------- */
