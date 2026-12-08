@@ -701,16 +701,121 @@
   transform: scale(1.04);
 }
 
-/* Highlighted Under-Rp100k price card */
-.pt-price-steal {
-  background-color: rgba(137, 207, 240, 0.18);
-  border: 2px solid var(--pt-accent);
-  transition: background-color 200ms var(--pt-ease-out), border-color 200ms var(--pt-ease-out);
+/* Shop by Category cards & dynamic blue highlight on hover/focus-visible */
+.pt-category-card {
+  transition: background-color 180ms ease,
+              border-color 180ms ease,
+              box-shadow 180ms ease,
+              color 180ms ease;
 }
 
-.pt-price-steal:hover {
-  background-color: rgba(137, 207, 240, 0.28);
+.pt-category-badge {
+  background-color: var(--pt-charcoal);
+  color: var(--pt-white);
+  border: 1px solid var(--pt-charcoal);
+  transition: background-color 180ms ease,
+              border-color 180ms ease,
+              box-shadow 180ms ease,
+              color 180ms ease;
+}
+
+.pt-category-arrow {
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.pt-category-card:hover,
+.pt-category-card:focus-visible {
+  background-color: rgba(137, 207, 240, 0.16);
+  border-color: var(--pt-accent);
+  box-shadow: inset 0 0 0 1px var(--pt-accent);
+}
+
+.pt-category-card:hover .pt-category-badge,
+.pt-category-card:focus-visible .pt-category-badge {
+  background-color: var(--pt-accent);
+  color: var(--pt-charcoal);
   border-color: var(--pt-charcoal);
+}
+
+.pt-category-card:hover .pt-category-arrow,
+.pt-category-card:focus-visible .pt-category-arrow {
+  color: var(--pt-charcoal);
+  transform: translateX(4px);
+}
+
+/* Shop by Style cards & dynamic hover/focus-visible badge */
+.pt-style-card:hover,
+.pt-style-card:focus-visible {
+  border-color: var(--pt-charcoal);
+}
+
+.pt-style-badge {
+  background-color: var(--pt-charcoal);
+  color: var(--pt-white);
+  border: 1px solid var(--pt-charcoal);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.pt-style-card:hover .pt-style-badge,
+.pt-style-card:focus-visible .pt-style-badge {
+  background-color: var(--pt-accent);
+  color: var(--pt-charcoal);
+  border-color: var(--pt-charcoal);
+}
+
+/* Shop by Price cards & dynamic blue highlight on hover/focus-visible */
+.pt-price-card {
+  transition: background-color 180ms ease,
+              border-color 180ms ease,
+              box-shadow 180ms ease,
+              color 180ms ease;
+}
+
+.pt-price-badge {
+  background-color: var(--pt-surface);
+  color: var(--pt-charcoal);
+  border: 1px solid var(--pt-charcoal-soft);
+  transition: background-color 180ms ease,
+              border-color 180ms ease,
+              box-shadow 180ms ease,
+              color 180ms ease;
+}
+
+.pt-price-arrow {
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.pt-price-card:hover,
+.pt-price-card:focus-visible {
+  background-color: rgba(137, 207, 240, 0.16);
+  border-color: var(--pt-accent);
+  box-shadow: inset 0 0 0 1px var(--pt-accent);
+}
+
+.pt-price-card:hover .pt-price-badge,
+.pt-price-card:focus-visible .pt-price-badge {
+  background-color: var(--pt-accent);
+  color: var(--pt-charcoal);
+  border-color: var(--pt-charcoal);
+}
+
+.pt-price-card:hover .pt-price-footer,
+.pt-price-card:focus-visible .pt-price-footer {
+  border-top-color: var(--pt-accent) !important;
+}
+
+.pt-price-card:hover .pt-price-count,
+.pt-price-card:focus-visible .pt-price-count,
+.pt-price-card:hover .pt-price-cta,
+.pt-price-card:focus-visible .pt-price-cta {
+  color: var(--pt-charcoal);
+  font-weight: 700;
+}
+
+.pt-price-card:hover .pt-price-arrow,
+.pt-price-card:focus-visible .pt-price-arrow {
+  color: var(--pt-charcoal);
+  transform: translateX(4px);
 }
 
 /* Sticky catalog filter bar */
