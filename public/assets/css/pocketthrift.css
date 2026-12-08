@@ -658,6 +658,37 @@
   z-index: 1020;
 }
 
+.pt-subnav-link {
+  text-decoration: none;
+  transition: color 200ms var(--pt-ease-out);
+}
+
+.pt-subnav-link:hover {
+  color: var(--pt-charcoal);
+}
+
+.pt-subnav-link.is-active:hover {
+  color: var(--pt-accent);
+}
+
+.pt-footer-link {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: color 200ms var(--pt-ease-out);
+}
+
+.pt-footer-link:hover {
+  color: var(--pt-accent);
+}
+
+.pt-card-sold {
+  opacity: 0.72;
+}
+
+.pt-card-sold .pt-photo > img {
+  filter: grayscale(35%);
+}
+
 /* --------------------------------------------------------------------------
    7. Material Symbols & Scrollbar Helper Rules
    -------------------------------------------------------------------------- */

@@ -58,8 +58,8 @@ final class HeaderSubNavTest extends CIUnitTestCase
         /** @var DOMElement $activeEl */
         $activeEl = $activeLinks->item(0);
         $this->assertSame($expectedKey, $activeEl->getAttribute('data-subnav'));
-        $this->assertStringContainsString('font-bold', $activeEl->getAttribute('class'));
-        $this->assertStringContainsString('text-[#141414]', $activeEl->getAttribute('class'));
+        $this->assertStringContainsString('fw-bold', $activeEl->getAttribute('class'));
+        $this->assertStringContainsString('text-charcoal', $activeEl->getAttribute('class'));
 
         $dotsInsideActive = $xpath->query('.//span[@data-subnav-dot]', $activeEl);
         $this->assertNotFalse($dotsInsideActive);

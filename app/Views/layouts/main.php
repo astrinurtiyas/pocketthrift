@@ -127,35 +127,26 @@
           if (priceEl) priceEl.textContent = previewItem.price_formatted || ('Rp ' + Number(previewItem.price || 0).toLocaleString('id-ID'));
           previewWrap.classList.remove('d-none');
         }
-        modal.classList.remove('d-none');
+        if (window.bootstrap && window.bootstrap.Modal) {
+          window.bootstrap.Modal.getOrCreateInstance(modal).show();
+        }
       };
 
       window.closeLoginModal = function () {
         const modal = document.getElementById('google-login-modal');
-        if (modal) modal.classList.add('d-none');
+        if (modal && window.bootstrap && window.bootstrap.Modal) {
+          window.bootstrap.Modal.getOrCreateInstance(modal).hide();
+        }
       };
-
-      ['btn-close-login-modal', 'btn-cancel-login-modal'].forEach(function (id) {
-        const btn = document.getElementById(id);
-        if (btn) btn.addEventListener('click', window.closeLoginModal);
-      });
-
-      const loginModalEl = document.getElementById('google-login-modal');
-      if (loginModalEl) {
-        loginModalEl.addEventListener('click', function (e) {
-          if (e.target === loginModalEl) window.closeLoginModal();
-        });
-      }
 
       window.showPocketToast = function (message) {
         const toast = document.getElementById('global-toast');
         if (!toast) return;
-        toast.textContent = message;
-        toast.classList.add('is-visible');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.remove('is-visible');
-        }, 2400);
+        const body = document.getElementById('global-toast-body') || toast;
+        body.textContent = message;
+        if (window.bootstrap && window.bootstrap.Toast) {
+          window.bootstrap.Toast.getOrCreateInstance(toast, { delay: 2400 }).show();
+        }
       };
 
       function getWishlist() {
@@ -228,6 +219,10 @@
 
       document.addEventListener('DOMContentLoaded', function () {
         window.syncWishlistButtons();
+        const autoModal = document.getElementById('google-login-modal');
+        if (autoModal && autoModal.getAttribute('data-auto-open') === '1' && window.bootstrap && window.bootstrap.Modal) {
+          window.bootstrap.Modal.getOrCreateInstance(autoModal).show();
+        }
       });
     })();
   </script>
