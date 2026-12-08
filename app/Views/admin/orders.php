@@ -8,42 +8,42 @@ $needsRefundCount = (int) ($stats['needsRefundOrders'] ?? 0);
 <?= $this->section('content') ?>
 
 <?php if ($needsRefundCount > 0): ?>
-  <div class="bg-charcoal text-pure-white border-2 border-charcoal p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-    <div class="flex items-start sm:items-center gap-3">
-      <span class="bg-accent text-charcoal font-mono text-mono-sm font-bold px-2.5 py-0.5 uppercase flex-shrink-0">
+  <div class="bg-charcoal text-white border border-2 border-charcoal p-3 p-sm-4 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+    <div class="d-flex align-items-start align-items-sm-center gap-3">
+      <span class="badge rounded-0 bg-accent text-charcoal font-mono-pt text-mono-sm fw-bold px-2 py-1 text-uppercase flex-shrink-0">
         Needs Refund: <?= esc((string) $needsRefundCount) ?>
       </span>
-      <p class="font-body text-body-sm text-pure-white/90">
+      <p class="text-body-sm text-white mb-0">
         Refund flagged transactions manually inside the <strong>Midtrans Dashboard (Transactions → Refund)</strong> using the Transaction ID in Payment Details.
       </p>
     </div>
     <?php if ($statusFilter !== 'needs_refund'): ?>
-      <a href="<?= site_url('admin/orders?status=needs_refund') ?>" class="bg-accent text-charcoal hover:bg-pure-white font-headline font-bold text-label-sm uppercase px-3 py-1.5 border border-accent transition-colors whitespace-nowrap text-center">
+      <a href="<?= site_url('admin/orders?status=needs_refund') ?>" class="btn btn-pt btn-pt-accent btn-sm px-3 py-2 text-label-sm text-nowrap text-decoration-none">
         View Refund Queue
       </a>
     <?php endif; ?>
   </div>
 <?php endif; ?>
 
-<section class="bg-pure-white border-2 border-charcoal">
+<section class="bg-white border border-2 border-charcoal">
 
   <!-- TABLE HEADER CONTROLS -->
-  <div class="p-6 border-b border-charcoal/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
+  <div class="p-4 border-bottom border-charcoal-soft d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
     <div>
-      <div class="flex items-center gap-3">
-        <span class="w-3 h-3 bg-accent border border-charcoal"></span>
-        <h1 class="font-headline font-bold text-headline-sm uppercase text-charcoal">
+      <div class="d-flex align-items-center gap-2">
+        <span class="d-inline-block bg-accent border border-charcoal" style="width: 12px; height: 12px;"></span>
+        <h1 class="text-headline-sm text-uppercase text-charcoal mb-0">
           Orders Fulfillment &amp; Shipped Dispatch
         </h1>
       </div>
-      <p class="font-body text-body-sm text-charcoal/70 mt-1">
+      <p class="text-body-sm text-gray-pt mt-1 mb-0">
         Payments settle automatically via Midtrans. Inspect payment details, assign courier tracking numbers, and mark delivered orders completed.
       </p>
     </div>
 
-    <form action="<?= site_url('admin/orders') ?>" method="GET" class="flex items-center gap-2">
-      <label for="admin-order-status-filter" class="font-mono text-mono-sm text-charcoal/70 uppercase">Filter Status:</label>
-      <select id="admin-order-status-filter" name="status" onchange="this.form.submit()" class="bg-light-surface text-charcoal text-body-sm px-3 py-1.5 border border-charcoal/30 focus:border-charcoal outline-none rounded-none font-mono">
+    <form action="<?= site_url('admin/orders') ?>" method="GET" class="d-flex align-items-center gap-2 flex-shrink-0">
+      <label for="admin-order-status-filter" class="text-mono-sm text-gray-pt text-uppercase text-nowrap">Filter Status:</label>
+      <select id="admin-order-status-filter" name="status" onchange="this.form.submit()" class="form-select form-select-sm bg-surface text-charcoal border-charcoal-soft rounded-0 font-mono-pt w-auto">
         <option value="all" <?= $statusFilter === 'all' ? 'selected' : '' ?>>All Orders</option>
         <option value="<?= esc(OrderModel::STATUS_ORDER_CREATED) ?>" <?= $statusFilter === OrderModel::STATUS_ORDER_CREATED ? 'selected' : '' ?>>Need Shipping (Pesanan Dibuat)</option>
         <option value="<?= esc(OrderModel::STATUS_AWAITING_PAYMENT) ?>" <?= $statusFilter === OrderModel::STATUS_AWAITING_PAYMENT ? 'selected' : '' ?>>Awaiting Payment (Active Lock)</option>
@@ -57,22 +57,22 @@ $needsRefundCount = (int) ($stats['needsRefundOrders'] ?? 0);
   </div>
 
   <!-- ORDERS TABLE -->
-  <div class="overflow-x-auto">
-    <table class="w-full text-left border-collapse">
-      <thead>
-        <tr class="bg-light-surface border-b border-charcoal/20 font-mono text-mono-sm uppercase text-charcoal/80">
-          <th class="py-3 px-4">Order ID &amp; Timestamp</th>
-          <th class="py-3 px-4">Customer &amp; Address</th>
-          <th class="py-3 px-4">1-of-1 Items Adopted</th>
-          <th class="py-3 px-4">Payment Details</th>
-          <th class="py-3 px-4">Courier &amp; Tracking Action</th>
-          <th class="py-3 px-4">Status</th>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 text-body-sm">
+      <thead class="bg-surface text-mono-sm text-uppercase text-charcoal">
+        <tr>
+          <th class="py-3 px-3">Order ID &amp; Timestamp</th>
+          <th class="py-3 px-3">Customer &amp; Address</th>
+          <th class="py-3 px-3">1-of-1 Items Adopted</th>
+          <th class="py-3 px-3">Payment Details</th>
+          <th class="py-3 px-3">Courier &amp; Tracking Action</th>
+          <th class="py-3 px-3">Status</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-charcoal/10 font-body text-body-sm">
+      <tbody>
         <?php if (empty($orders)): ?>
           <tr>
-            <td colspan="6" class="py-10 px-4 text-center font-mono text-mono-sm text-charcoal/70">
+            <td colspan="6" class="py-5 px-3 text-center text-mono-sm text-gray-pt">
               No orders found for this filter.
             </td>
           </tr>
@@ -80,57 +80,63 @@ $needsRefundCount = (int) ($stats['needsRefundOrders'] ?? 0);
 
         <?php foreach ($orders as $order): ?>
           <?php
-          $ordId       = (int) $order['id'];
-          $ordItems    = $order['items'] ?? [];
-          $status      = (string) $order['status'];
-          $hasProof    = ! empty($order['payment_proof_path']);
-          $proofUrl    = $hasProof ? site_url('orders/' . urlencode($order['order_number']) . '/proof') : '';
-          $proofName   = $hasProof ? basename((string) $order['payment_proof_path']) : '';
-          $isPdfProof  = $hasProof && str_ends_with(strtolower($proofName), '.pdf');
-          $buyerName   = $order['recipient_name'] ?: ($order['user_name'] ?? 'Buyer');
-          $methodLabel = OrderModel::paymentLabel($order['payment_type'] ?? null, $order['payment_method'] ?? null);
-          $txId        = trim((string) ($order['transaction_id'] ?? ''));
-          $txStatusRaw = trim((string) ($order['transaction_status'] ?? ''));
-          $txStatusLbl = $txStatusRaw !== ''
+          $ordId          = (int) $order['id'];
+          $ordItems       = $order['items'] ?? [];
+          $status         = (string) $order['status'];
+          $hasProof       = ! empty($order['payment_proof_path']);
+          $proofUrl       = $hasProof ? site_url('orders/' . urlencode($order['order_number']) . '/proof') : '';
+          $proofName      = $hasProof ? basename((string) $order['payment_proof_path']) : '';
+          $isPdfProof     = $hasProof && str_ends_with(strtolower($proofName), '.pdf');
+          $buyerName      = $order['recipient_name'] ?: ($order['user_name'] ?? 'Buyer');
+          $methodLabel    = OrderModel::paymentLabel($order['payment_type'] ?? null, $order['payment_method'] ?? null);
+          $txId           = trim((string) ($order['transaction_id'] ?? ''));
+          $txStatusRaw    = trim((string) ($order['transaction_status'] ?? ''));
+          $txStatusLbl    = $txStatusRaw !== ''
               ? OrderModel::transactionStatusLabel($txStatusRaw) . ' (' . $txStatusRaw . ')'
               : '—';
-          $paidAtLabel = ! empty($order['paid_at'])
+          $paidAtLabel    = ! empty($order['paid_at'])
               ? date('d M Y, H:i', strtotime((string) $order['paid_at'])) . ' WIB'
               : '—';
-          $needsRefund = (int) ($order['needs_refund'] ?? 0) === 1;
+          $needsRefund    = (int) ($order['needs_refund'] ?? 0) === 1;
           $hasPaymentMeta = $hasProof || $txId !== '' || $txStatusRaw !== '' || ! empty($order['paid_at']) || ! empty($order['midtrans_order_id']);
+          $statusBadgeCls = match ($status) {
+              OrderModel::STATUS_SHIPPED       => 'bg-charcoal text-accent border-charcoal fw-bold',
+              OrderModel::STATUS_COMPLETED     => 'bg-charcoal text-white border-charcoal',
+              OrderModel::STATUS_ORDER_CREATED => 'bg-accent text-charcoal border-charcoal fw-bold',
+              default                          => 'bg-surface text-charcoal border-charcoal-soft',
+          };
           ?>
-          <tr class="hover:bg-light-surface/60 transition-colors">
-            <td class="py-3 px-4">
-              <div class="font-mono font-bold text-mono-sm text-charcoal">#<?= esc($order['order_number']) ?></div>
-              <div class="font-mono text-mono-sm text-charcoal/70"><?= esc(date('d M, H:i', strtotime((string) $order['created_at']))) ?> WIB</div>
-              <span class="inline-block mt-1 bg-charcoal text-accent font-mono text-mono-sm px-1.5 py-0.2 font-bold uppercase">
+          <tr>
+            <td class="py-3 px-3 text-nowrap">
+              <div class="font-mono-pt fw-bold text-mono-sm text-charcoal">#<?= esc($order['order_number']) ?></div>
+              <div class="text-mono-sm text-gray-pt"><?= esc(date('d M, H:i', strtotime((string) $order['created_at']))) ?> WIB</div>
+              <span class="badge rounded-0 bg-charcoal text-accent font-mono-pt text-mono-sm fw-bold mt-1">
                 <?= esc(rupiah((int) $order['total'])) ?>
               </span>
             </td>
 
-            <td class="py-3 px-4">
-              <div class="font-headline font-bold text-label-md text-charcoal"><?= esc($buyerName) ?></div>
-              <div class="font-mono text-mono-sm text-charcoal/70"><?= esc($order['recipient_phone'] ?: ($order['user_email'] ?? '-')) ?></div>
+            <td class="py-3 px-3">
+              <div class="text-label-md fw-bold text-charcoal"><?= esc($buyerName) ?></div>
+              <div class="text-mono-sm text-gray-pt"><?= esc($order['recipient_phone'] ?: ($order['user_email'] ?? '-')) ?></div>
               <?php if (! empty($order['address'])): ?>
-                <p class="text-charcoal/80 text-body-sm truncate max-w-xs mt-0.5">
+                <p class="text-gray-pt text-body-sm text-truncate mb-0 mt-1" style="max-width: 240px;">
                   <?= esc($order['address']) ?>, <?= esc($order['city']) ?>
                 </p>
               <?php endif; ?>
             </td>
 
-            <td class="py-3 px-4">
+            <td class="py-3 px-3">
               <?php if (! empty($ordItems)): ?>
-                <div class="font-headline font-bold text-label-md text-charcoal uppercase truncate max-w-[200px]">
+                <div class="text-label-md fw-bold text-charcoal text-uppercase text-truncate" style="max-width: 200px;">
                   <?= esc($ordItems[0]['item_name']) ?>
                 </div>
                 <?php if (count($ordItems) > 1): ?>
-                  <div class="text-charcoal/70 font-mono text-mono-sm">+<?= esc((string) (count($ordItems) - 1)) ?> more item(s)</div>
+                  <div class="text-mono-sm text-gray-pt">+<?= esc((string) (count($ordItems) - 1)) ?> more item(s)</div>
                 <?php endif; ?>
               <?php endif; ?>
             </td>
 
-            <td class="py-3 px-4">
+            <td class="py-3 px-3 text-nowrap">
               <?php if ($hasPaymentMeta): ?>
                 <button type="button"
                         data-view-payment
@@ -146,63 +152,63 @@ $needsRefundCount = (int) ($stats['needsRefundOrders'] ?? 0);
                         data-proof-url="<?= esc($proofUrl) ?>"
                         data-proof-filename="<?= esc($proofName) ?>"
                         data-proof-pdf="<?= $isPdfProof ? '1' : '0' ?>"
-                        class="flex items-center gap-1.5 bg-light-surface hover:bg-pure-white border border-charcoal/30 px-2.5 py-1 text-label-sm font-mono transition-colors">
+                        class="btn btn-sm bg-surface border border-charcoal-soft rounded-0 d-inline-flex align-items-center gap-1 font-mono-pt text-label-sm text-charcoal">
                   <span class="material-symbols-outlined text-body-md text-charcoal"><?= $hasProof ? 'receipt_long' : 'payments' ?></span>
-                  <span class="underline"><?= $hasProof ? 'Legacy Receipt' : 'Payment Details' ?></span>
+                  <span class="text-decoration-underline"><?= $hasProof ? 'Legacy Receipt' : 'Payment Details' ?></span>
                 </button>
-                <div class="font-mono text-mono-sm text-charcoal/70 mt-1">
+                <div class="text-mono-sm text-gray-pt mt-1">
                   <?= esc($methodLabel) ?>
                 </div>
               <?php else: ?>
-                <span class="font-mono text-mono-sm text-charcoal/60">Unpaid (Awaiting Snap)</span>
+                <span class="text-mono-sm text-gray-pt">Unpaid (Awaiting Snap)</span>
               <?php endif; ?>
             </td>
 
-            <td class="py-3 px-4">
+            <td class="py-3 px-3">
               <?php if ($status === OrderModel::STATUS_ORDER_CREATED): ?>
-                <form action="<?= site_url('admin/orders/' . $ordId . '/ship') ?>" method="POST" class="flex flex-wrap items-center gap-2">
+                <form action="<?= site_url('admin/orders/' . $ordId . '/ship') ?>" method="POST" class="d-flex flex-wrap align-items-center gap-2">
                   <?= csrf_field() ?>
-                  <select name="courier" required class="bg-light-surface text-charcoal font-mono text-mono-sm px-2 py-1 border border-charcoal/30 focus:border-charcoal outline-none rounded-none">
+                  <select name="courier" required class="form-select form-select-sm bg-surface text-charcoal font-mono-pt text-mono-sm border-charcoal-soft rounded-0 w-auto">
                     <?php foreach ($couriers as $c): ?>
                       <option value="<?= esc($c) ?>" <?= ($order['courier'] ?? '') === $c ? 'selected' : '' ?>><?= esc($c) ?></option>
                     <?php endforeach; ?>
                   </select>
-                  <input type="text" name="tracking_number" value="<?= esc($order['tracking_number'] ?? '') ?>" placeholder="Input Resi..." required class="bg-light-surface text-charcoal font-mono text-mono-sm px-2.5 py-1 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white outline-none rounded-none w-32 uppercase">
-                  <button type="submit" class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline text-label-sm uppercase font-bold px-3 py-1 border border-charcoal transition-colors whitespace-nowrap">
+                  <input id="tracking-input-<?= $ordId ?>" type="text" name="tracking_number" value="<?= esc($order['tracking_number'] ?? '') ?>" placeholder="Input Resi..." required class="form-control form-control-sm bg-surface text-charcoal font-mono-pt text-mono-sm border-charcoal-soft rounded-0 text-uppercase" style="width: 135px;">
+                  <button id="ship-btn-<?= $ordId ?>" type="submit" class="btn btn-pt btn-pt-primary btn-sm py-1 px-2 text-label-sm text-nowrap">
                     Mark as Shipped
                   </button>
                 </form>
               <?php elseif ($status === OrderModel::STATUS_SHIPPED): ?>
-                <div class="font-mono text-mono-sm text-charcoal space-y-1">
+                <div class="text-mono-sm text-charcoal d-flex flex-column gap-1">
                   <div><strong><?= esc($order['courier']) ?></strong> · <?= esc($order['tracking_number']) ?></div>
-                  <form action="<?= site_url('admin/orders/' . $ordId . '/complete') ?>" method="POST" class="inline">
+                  <form action="<?= site_url('admin/orders/' . $ordId . '/complete') ?>" method="POST" class="d-inline">
                     <?= csrf_field() ?>
-                    <button type="submit" class="bg-pure-white hover:bg-accent text-charcoal border border-charcoal px-2.5 py-0.5 font-headline font-bold text-label-sm uppercase transition-colors">
+                    <button type="submit" class="btn btn-pt btn-pt-outline btn-sm py-1 px-2 text-label-sm">
                       Mark Completed
                     </button>
                   </form>
                 </div>
               <?php elseif (! empty($order['tracking_number'])): ?>
-                <div class="font-mono text-mono-sm text-charcoal">
+                <div class="text-mono-sm text-charcoal text-nowrap">
                   <strong><?= esc($order['courier']) ?></strong> · <?= esc($order['tracking_number']) ?>
                 </div>
               <?php else: ?>
-                <span class="font-mono text-mono-sm text-charcoal/60">—</span>
+                <span class="text-mono-sm text-gray-pt">—</span>
               <?php endif; ?>
             </td>
 
-            <td class="py-3 px-4">
-              <div class="flex flex-col items-start gap-1">
-                <span class="inline-block font-mono text-mono-sm px-2 py-0.5 border uppercase <?= $status === OrderModel::STATUS_SHIPPED ? 'bg-charcoal text-accent border-charcoal font-bold' : ($status === OrderModel::STATUS_COMPLETED ? 'bg-charcoal text-pure-white border-charcoal' : ($status === OrderModel::STATUS_ORDER_CREATED ? 'bg-accent text-charcoal border-charcoal font-bold' : 'bg-light-surface text-charcoal border-charcoal/30')) ?>">
+            <td class="py-3 px-3 text-nowrap">
+              <div class="d-flex flex-column align-items-start gap-1">
+                <span id="ship-badge-<?= $ordId ?>" class="badge rounded-0 font-mono-pt text-mono-sm px-2 py-1 border text-uppercase <?= $statusBadgeCls ?>">
                   <?= esc(OrderModel::statusLabel($status)) ?>
                 </span>
                 <?php if ($needsRefund): ?>
-                  <span class="inline-block font-mono text-mono-sm px-2 py-0.5 border-2 border-charcoal bg-accent text-charcoal font-extrabold uppercase">
+                  <span class="badge rounded-0 font-mono-pt text-mono-sm px-2 py-1 border border-2 border-charcoal bg-accent text-charcoal fw-bold text-uppercase">
                     Needs Refund
                   </span>
                 <?php endif; ?>
                 <?php if (! empty($order['cancel_reason'])): ?>
-                  <div class="font-mono text-mono-sm text-charcoal/70 mt-0.5">Reason: <?= esc($order['cancel_reason']) ?></div>
+                  <div class="text-mono-sm text-gray-pt mt-1">Reason: <?= esc($order['cancel_reason']) ?></div>
                 <?php endif; ?>
               </div>
             </td>
@@ -215,72 +221,74 @@ $needsRefundCount = (int) ($stats['needsRefundOrders'] ?? 0);
 </section>
 
 <!-- READ-ONLY MODAL: PAYMENT DETAILS (+ LEGACY RECEIPT WHEN PRESENT) -->
-<div id="payment-details-modal" role="dialog" aria-modal="true" aria-labelledby="modal-payment-title" class="fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
-  <div class="bg-pure-white border-2 border-charcoal max-w-lg w-full p-6 text-center shadow-2xl relative my-8">
+<div class="modal fade" id="payment-details-modal" tabindex="-1" aria-labelledby="modal-payment-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-0 border border-2 border-charcoal bg-white p-4 text-center position-relative">
 
-    <button type="button" id="btn-close-payment-modal" class="absolute top-4 right-4 text-charcoal hover:text-accent font-mono text-mono-sm p-1" aria-label="Close payment details">
-      <span class="material-symbols-outlined text-headline-sm">close</span>
-    </button>
-
-    <div class="font-mono text-mono-sm text-charcoal/70 uppercase">Read-Only Gateway Ledger</div>
-    <h2 id="modal-payment-title" class="font-headline font-extrabold text-headline-sm uppercase text-charcoal mt-1">
-      Payment Details
-    </h2>
-
-    <div class="mt-4 p-4 bg-light-surface border border-charcoal/20 text-left font-mono text-mono-sm space-y-2">
-      <div class="flex justify-between gap-2">
-        <span class="text-charcoal/70">Order:</span>
-        <strong id="modal-pay-order" class="text-charcoal"></strong>
-      </div>
-      <div class="flex justify-between gap-2">
-        <span class="text-charcoal/70">Buyer:</span>
-        <strong id="modal-pay-buyer" class="text-charcoal"></strong>
-      </div>
-      <div class="flex justify-between gap-2">
-        <span class="text-charcoal/70">Method:</span>
-        <span id="modal-pay-method" class="bg-charcoal text-accent font-bold px-1.5 py-0.5"></span>
-      </div>
-      <div class="flex justify-between gap-2">
-        <span class="text-charcoal/70">Transaction ID:</span>
-        <strong id="modal-pay-txid" class="text-charcoal truncate max-w-[230px]"></strong>
-      </div>
-      <div class="flex justify-between gap-2">
-        <span class="text-charcoal/70">Transaction Status:</span>
-        <strong id="modal-pay-txstatus" class="text-charcoal"></strong>
-      </div>
-      <div class="flex justify-between gap-2">
-        <span class="text-charcoal/70">Paid At:</span>
-        <strong id="modal-pay-paidat" class="text-charcoal"></strong>
-      </div>
-      <div class="flex justify-between gap-2 pt-2 border-t border-charcoal/15">
-        <span class="text-charcoal/70">Total:</span>
-        <strong id="modal-pay-amount" class="text-charcoal"></strong>
-      </div>
-    </div>
-
-    <!-- NEEDS REFUND INSTRUCTION (SHOWN ONLY WHEN NEEDS_REFUND=1) -->
-    <div id="modal-refund-notice" class="hidden mt-4 p-3 bg-accent/30 border-2 border-charcoal text-left font-body text-body-sm text-charcoal">
-      <div class="font-headline font-bold uppercase text-label-sm">Needs Refund — Action in Midtrans Dashboard</div>
-      <p class="mt-1">
-        This order is flagged for manual refund (late settlement conflict or amount mismatch). Open <strong>Midtrans Dashboard → Transactions</strong>, look up the Transaction ID above, and issue the refund there.
-      </p>
-    </div>
-
-    <!-- LEGACY RECEIPT PREVIEW (SHOWN READ-ONLY ONLY FOR LEGACY ORDERS WITH PAYMENT_PROOF_PATH) -->
-    <div id="modal-legacy-proof-wrap" class="hidden mt-4 text-left">
-      <div class="flex items-center justify-between font-mono text-mono-sm text-charcoal/70 mb-1.5">
-        <span class="uppercase">Legacy Payment Proof (Read-Only)</span>
-        <span id="modal-proof-filename" class="truncate max-w-[200px]"></span>
-      </div>
-      <div id="modal-proof-preview" class="p-2 bg-light-surface border border-charcoal/20 flex items-center justify-center min-h-[160px]"></div>
-    </div>
-
-    <div class="mt-5">
-      <button type="button" id="btn-close-payment-footer" class="w-full bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-md uppercase py-2.5 border-2 border-charcoal transition-colors">
-        Close
+      <button type="button" id="btn-close-payment-modal" data-bs-dismiss="modal" class="btn btn-pt btn-pt-icon bg-surface position-absolute top-0 end-0 m-3" aria-label="Close payment details">
+        <span class="material-symbols-outlined text-body-lg">close</span>
       </button>
-    </div>
 
+      <div class="text-mono-sm text-gray-pt text-uppercase">Read-Only Gateway Ledger</div>
+      <h2 id="modal-payment-title" class="text-headline-sm text-uppercase text-charcoal mt-1">
+        Payment Details
+      </h2>
+
+      <div class="mt-3 p-3 bg-surface border border-charcoal-soft text-start font-mono-pt text-mono-sm d-flex flex-column gap-2">
+        <div class="d-flex justify-content-between gap-2">
+          <span class="text-gray-pt">Order:</span>
+          <strong id="modal-pay-order" class="text-charcoal"></strong>
+        </div>
+        <div class="d-flex justify-content-between gap-2">
+          <span class="text-gray-pt">Buyer:</span>
+          <strong id="modal-pay-buyer" class="text-charcoal"></strong>
+        </div>
+        <div class="d-flex justify-content-between gap-2">
+          <span class="text-gray-pt">Method:</span>
+          <span id="modal-pay-method" class="badge rounded-0 bg-charcoal text-accent fw-bold"></span>
+        </div>
+        <div class="d-flex justify-content-between gap-2">
+          <span class="text-gray-pt">Transaction ID:</span>
+          <strong id="modal-pay-txid" class="text-charcoal text-truncate" style="max-width: 230px;"></strong>
+        </div>
+        <div class="d-flex justify-content-between gap-2">
+          <span class="text-gray-pt">Transaction Status:</span>
+          <strong id="modal-pay-txstatus" class="text-charcoal"></strong>
+        </div>
+        <div class="d-flex justify-content-between gap-2">
+          <span class="text-gray-pt">Paid At:</span>
+          <strong id="modal-pay-paidat" class="text-charcoal"></strong>
+        </div>
+        <div class="d-flex justify-content-between gap-2 pt-2 border-top border-charcoal-soft">
+          <span class="text-gray-pt">Total:</span>
+          <strong id="modal-pay-amount" class="text-charcoal"></strong>
+        </div>
+      </div>
+
+      <!-- NEEDS REFUND INSTRUCTION (SHOWN ONLY WHEN NEEDS_REFUND=1) -->
+      <div id="modal-refund-notice" class="d-none mt-3 p-3 bg-accent bg-opacity-25 border border-2 border-charcoal text-start text-body-sm text-charcoal">
+        <div class="fw-bold text-uppercase text-label-sm">Needs Refund — Action in Midtrans Dashboard</div>
+        <p class="mt-1 mb-0">
+          This order is flagged for manual refund (late settlement conflict or amount mismatch). Open <strong>Midtrans Dashboard → Transactions</strong>, look up the Transaction ID above, and issue the refund there.
+        </p>
+      </div>
+
+      <!-- LEGACY RECEIPT PREVIEW (SHOWN READ-ONLY ONLY FOR LEGACY ORDERS WITH PAYMENT_PROOF_PATH) -->
+      <div id="modal-legacy-proof-wrap" class="d-none mt-3 text-start">
+        <div class="d-flex align-items-center justify-content-between text-mono-sm text-gray-pt mb-1">
+          <span class="text-uppercase">Legacy Payment Proof (Read-Only)</span>
+          <span id="modal-proof-filename" class="text-truncate" style="max-width: 200px;"></span>
+        </div>
+        <div id="modal-proof-preview" class="p-2 bg-surface border border-charcoal-soft d-flex align-items-center justify-content-center" style="min-height: 160px;"></div>
+      </div>
+
+      <div class="mt-4">
+        <button type="button" id="btn-close-payment-footer" data-bs-dismiss="modal" class="btn btn-pt btn-pt-primary w-100 py-2 text-label-md">
+          Close
+        </button>
+      </div>
+
+    </div>
   </div>
 </div>
 
@@ -293,10 +301,6 @@ $needsRefundCount = (int) ($stats['needsRefundOrders'] ?? 0);
     const refundNotice = document.getElementById('modal-refund-notice');
     const legacyWrap = document.getElementById('modal-legacy-proof-wrap');
     const previewBox = document.getElementById('modal-proof-preview');
-
-    function closePaymentModal() {
-      if (modal) modal.classList.add('hidden');
-    }
 
     document.querySelectorAll('[data-view-payment]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -315,7 +319,7 @@ $needsRefundCount = (int) ($stats['needsRefundOrders'] ?? 0);
         document.getElementById('modal-pay-amount').textContent = btn.getAttribute('data-amount') || '';
 
         if (refundNotice) {
-          refundNotice.classList.toggle('hidden', !needsRefund);
+          refundNotice.classList.toggle('d-none', !needsRefund);
         }
 
         if (legacyWrap && previewBox) {
@@ -327,29 +331,27 @@ $needsRefundCount = (int) ($stats['needsRefundOrders'] ?? 0);
               link.href = proofUrl;
               link.target = '_blank';
               link.rel = 'noopener noreferrer';
-              link.className = 'bg-charcoal text-pure-white px-4 py-2 font-mono text-mono-sm uppercase underline';
+              link.className = 'btn btn-pt btn-pt-primary text-mono-sm text-decoration-none';
               link.textContent = 'Open Legacy PDF Proof in New Tab';
               previewBox.appendChild(link);
             } else {
               const img = document.createElement('img');
               img.src = proofUrl;
               img.alt = 'Legacy payment receipt for ' + orderNum;
-              img.className = 'max-h-[45vh] w-auto object-contain mx-auto';
+              img.className = 'img-fluid mx-auto object-fit-contain';
+              img.style.maxHeight = '45vh';
               previewBox.appendChild(img);
             }
-            legacyWrap.classList.remove('hidden');
+            legacyWrap.classList.remove('d-none');
           } else {
-            legacyWrap.classList.add('hidden');
+            legacyWrap.classList.add('d-none');
           }
         }
 
-        if (modal) modal.classList.remove('hidden');
+        if (modal && window.bootstrap && window.bootstrap.Modal) {
+          window.bootstrap.Modal.getOrCreateInstance(modal).show();
+        }
       });
-    });
-
-    ['btn-close-payment-modal', 'btn-close-payment-footer'].forEach(function (id) {
-      const btn = document.getElementById(id);
-      if (btn) btn.addEventListener('click', closePaymentModal);
     });
   })();
 </script>

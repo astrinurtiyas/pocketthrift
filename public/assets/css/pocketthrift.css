@@ -583,20 +583,20 @@
   transform: translateY(0);
 }
 
-/* Admin shell sidebar layout helpers */
+/* Admin shell sidebar layout helpers (offcanvas below lg, fixed sidebar lg+) */
 .pt-admin-sidebar {
-  width: 100%;
-  flex-shrink: 0;
+  --bs-offcanvas-width: 16rem;
+  --bs-offcanvas-bg: var(--pt-charcoal);
+  --bs-offcanvas-color: var(--pt-white);
   background-color: var(--pt-charcoal);
   color: var(--pt-white);
-  border-bottom: 1px solid var(--pt-charcoal);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 992px) {
   .pt-admin-sidebar {
     width: 16rem;
     min-height: 100vh;
-    border-bottom: 0;
+    flex-shrink: 0;
     border-right: 1px solid var(--pt-charcoal);
   }
 }

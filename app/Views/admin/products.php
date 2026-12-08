@@ -5,37 +5,39 @@ use App\Models\ItemModel;
 
 <?= $this->section('content') ?>
 
-<section class="bg-pure-white border-2 border-charcoal">
+<section class="bg-white border border-2 border-charcoal">
 
   <!-- TABLE HEADER CONTROLS -->
-  <div class="p-6 border-b border-charcoal/20 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+  <div class="p-4 border-bottom border-charcoal-soft d-flex flex-column flex-xl-row align-items-xl-center justify-content-between gap-3">
     <div>
-      <div class="flex items-center gap-3">
-        <span class="w-3 h-3 bg-charcoal"></span>
-        <h1 class="font-headline font-bold text-headline-sm uppercase text-charcoal">
+      <div class="d-flex align-items-center gap-2">
+        <span class="d-inline-block bg-charcoal" style="width: 12px; height: 12px;"></span>
+        <h1 class="text-headline-sm text-uppercase text-charcoal mb-0">
           1-of-1 Vault Inventory Management
         </h1>
       </div>
-      <p class="font-body text-body-sm text-charcoal/70 mt-1">
+      <p class="text-body-sm text-gray-pt mt-1 mb-0">
         Every row is strictly 1 unit in stock. Booked &amp; Adopted statuses are managed automatically by checkout and order verification.
       </p>
     </div>
 
-    <div class="flex flex-wrap items-center gap-2">
-      <form action="<?= site_url('admin/products') ?>" method="GET" class="flex flex-wrap items-center gap-2">
-        <div class="relative">
-          <span class="material-symbols-outlined absolute left-2.5 top-2 text-charcoal/60 text-body-md pointer-events-none">search</span>
-          <input type="search" name="q" value="<?= esc($filters['q']) ?>" placeholder="Search SKU or name..." class="bg-light-surface text-charcoal text-body-sm pl-8 pr-3 py-1.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white outline-none rounded-none w-48">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <form action="<?= site_url('admin/products') ?>" method="GET" class="d-flex flex-wrap align-items-center gap-2">
+        <div class="input-group input-group-sm" style="width: 210px;">
+          <span class="input-group-text bg-surface border border-end-0 border-charcoal-soft rounded-0 text-gray-pt">
+            <span class="material-symbols-outlined text-body-md">search</span>
+          </span>
+          <input id="product-search-input" type="search" name="q" value="<?= esc($filters['q']) ?>" placeholder="Search SKU or name..." class="form-control bg-surface border-start-0 border-charcoal-soft rounded-0 text-body-sm">
         </div>
 
-        <select name="status" class="bg-light-surface text-charcoal text-body-sm px-3 py-1.5 border border-charcoal/30 focus:border-charcoal outline-none rounded-none font-mono">
+        <select name="status" class="form-select form-select-sm bg-surface text-charcoal border-charcoal-soft rounded-0 font-mono-pt w-auto">
           <option value="all" <?= $filters['status'] === 'all' ? 'selected' : '' ?>>All Status</option>
           <option value="available" <?= $filters['status'] === 'available' ? 'selected' : '' ?>>Available</option>
           <option value="booked" <?= $filters['status'] === 'booked' ? 'selected' : '' ?>>Booked</option>
           <option value="sold" <?= $filters['status'] === 'sold' ? 'selected' : '' ?>>Adopted / Sold</option>
         </select>
 
-        <select name="category" class="bg-light-surface text-charcoal text-body-sm px-3 py-1.5 border border-charcoal/30 focus:border-charcoal outline-none rounded-none font-mono">
+        <select name="category" class="form-select form-select-sm bg-surface text-charcoal border-charcoal-soft rounded-0 font-mono-pt w-auto">
           <option value="all">All Categories</option>
           <?php foreach ($categories as $cat): ?>
             <option value="<?= esc((string) $cat['id']) ?>" <?= (string) $filters['category'] === (string) $cat['id'] ? 'selected' : '' ?>>
@@ -44,12 +46,12 @@ use App\Models\ItemModel;
           <?php endforeach; ?>
         </select>
 
-        <button type="submit" class="bg-light-surface hover:bg-charcoal text-charcoal hover:text-pure-white border border-charcoal/40 px-3 py-1.5 font-mono text-label-sm uppercase transition-colors">
+        <button type="submit" class="btn btn-pt btn-pt-outline btn-sm py-1 px-3 font-mono-pt text-label-sm">
           Filter
         </button>
       </form>
 
-      <button type="button" id="btn-open-create-product" class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-sm uppercase px-4 py-2 border border-charcoal transition-colors flex items-center gap-1.5 whitespace-nowrap">
+      <button type="button" id="btn-open-create-product" class="btn btn-pt btn-pt-primary btn-sm px-3 py-2 d-inline-flex align-items-center gap-1 text-label-sm text-nowrap">
         <span class="material-symbols-outlined text-body-md">add</span>
         <span>New Piece</span>
       </button>
@@ -57,23 +59,23 @@ use App\Models\ItemModel;
   </div>
 
   <!-- PRODUCTS TABLE -->
-  <div class="overflow-x-auto">
-    <table class="w-full text-left border-collapse">
-      <thead>
-        <tr class="bg-light-surface border-b border-charcoal/20 font-mono text-mono-sm uppercase text-charcoal/80">
-          <th class="py-3 px-4">Item &amp; Photos (Front/Hover)</th>
-          <th class="py-3 px-4">SKU / Code</th>
-          <th class="py-3 px-4">Category &amp; Style</th>
-          <th class="py-3 px-4">Measurements &amp; Condition</th>
-          <th class="py-3 px-4">Price (IDR)</th>
-          <th class="py-3 px-4">Stock Status</th>
-          <th class="py-3 px-4 text-right">Actions</th>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 text-body-sm">
+      <thead class="bg-surface text-mono-sm text-uppercase text-charcoal">
+        <tr>
+          <th class="py-3 px-3">Item &amp; Photos (Front/Hover)</th>
+          <th class="py-3 px-3">SKU / Code</th>
+          <th class="py-3 px-3">Category &amp; Style</th>
+          <th class="py-3 px-3">Measurements &amp; Condition</th>
+          <th class="py-3 px-3">Price (IDR)</th>
+          <th class="py-3 px-3">Stock Status</th>
+          <th class="py-3 px-3 text-end">Actions</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-charcoal/10 font-body text-body-sm">
+      <tbody>
         <?php if (empty($items)): ?>
           <tr>
-            <td colspan="7" class="py-10 px-4 text-center font-mono text-mono-sm text-charcoal/70">
+            <td colspan="7" class="py-5 px-3 text-center text-mono-sm text-gray-pt">
               No 1-of-1 products matched your filters.
             </td>
           </tr>
@@ -85,62 +87,55 @@ use App\Models\ItemModel;
           $hoverUrl = item_image_url(! empty($item['image_hover']) ? $item['image_hover'] : ($item['image_front'] ?? null));
           $status   = $item['status'];
           ?>
-          <tr class="hover:bg-light-surface/60 transition-colors">
-            <td class="py-3 px-4">
-              <div class="flex items-center gap-3">
-                <div class="flex -space-x-4 flex-shrink-0">
-                  <img src="<?= esc($frontUrl) ?>" alt="Front" class="w-12 h-14 object-cover border border-charcoal bg-pure-white shadow-sm">
-                  <img src="<?= esc($hoverUrl) ?>" alt="Hover" class="w-12 h-14 object-cover border border-charcoal bg-pure-white shadow-sm">
+          <tr>
+            <td class="py-3 px-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="d-flex flex-shrink-0">
+                  <img src="<?= esc($frontUrl) ?>" alt="Front" class="object-fit-cover border border-charcoal bg-white" style="width: 48px; height: 56px;">
+                  <img src="<?= esc($hoverUrl) ?>" alt="Hover" class="object-fit-cover border border-charcoal bg-white" style="width: 48px; height: 56px; margin-left: -14px;">
                 </div>
                 <div>
-                  <div class="font-headline font-bold text-label-md uppercase text-charcoal">
-                    <a href="<?= site_url('item/' . $item['slug']) ?>" target="_blank" rel="noopener noreferrer" class="hover:text-accent">
+                  <div class="text-label-md fw-bold text-uppercase text-charcoal">
+                    <a href="<?= site_url('item/' . $item['slug']) ?>" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-charcoal pt-underline">
                       <?= esc($item['name']) ?>
                     </a>
                   </div>
-                  <div class="font-mono text-mono-sm text-charcoal/70">
+                  <div class="text-mono-sm text-gray-pt">
                     Size <?= esc($item['size']) ?> · <?= esc($item['garment_type']) ?>
                   </div>
                 </div>
               </div>
             </td>
-            <td class="py-3 px-4 font-mono text-mono-sm font-bold text-charcoal"><?= esc($item['sku']) ?></td>
-            <td class="py-3 px-4">
-              <span class="bg-charcoal text-pure-white font-mono text-mono-sm px-1.5 py-0.5 uppercase"><?= esc($item['category_name'] ?? '-') ?></span>
-              <span class="text-charcoal/70 ml-1"><?= esc(ItemModel::styleLabel($item['style'])) ?></span>
+            <td class="py-3 px-3 font-mono-pt text-mono-sm fw-bold text-charcoal text-nowrap"><?= esc($item['sku']) ?></td>
+            <td class="py-3 px-3">
+              <span class="badge rounded-0 bg-charcoal text-white font-mono-pt text-mono-sm text-uppercase"><?= esc($item['category_name'] ?? '-') ?></span>
+              <span class="text-gray-pt ms-1"><?= esc(ItemModel::styleLabel($item['style'])) ?></span>
             </td>
-            <td class="py-3 px-4">
-              <div class="font-mono text-mono-sm text-charcoal">
+            <td class="py-3 px-3">
+              <div class="text-mono-sm text-charcoal">
                 Chest: <?= ! empty($item['measure_chest_cm']) ? esc((string) $item['measure_chest_cm']) . 'cm' : '-' ?>
                 · Len: <?= ! empty($item['measure_length_cm']) ? esc((string) $item['measure_length_cm']) . 'cm' : '-' ?>
               </div>
-              <div class="text-charcoal/70"><?= esc(ItemModel::conditionLabel($item['condition_grade'])) ?></div>
+              <div class="text-gray-pt text-body-sm"><?= esc(ItemModel::conditionLabel($item['condition_grade'])) ?></div>
             </td>
-            <td class="py-3 px-4 font-mono font-bold text-charcoal"><?= esc(rupiah((int) $item['price'])) ?></td>
-            <td class="py-3 px-4">
+            <td class="py-3 px-3 font-mono-pt fw-bold text-charcoal text-nowrap"><?= esc(rupiah((int) $item['price'])) ?></td>
+            <td class="py-3 px-3 text-nowrap">
               <?php if ($status === ItemModel::STATUS_SOLD): ?>
-                <span class="bg-charcoal text-pure-white font-mono text-mono-sm px-2 py-0.5 uppercase tracking-wider">
-                  Adopted / Sold
-                </span>
+                <span class="pt-badge pt-badge-sold">Adopted / Sold</span>
               <?php elseif ($status === ItemModel::STATUS_BOOKED): ?>
-                <span class="bg-medium-gray text-pure-white font-mono text-mono-sm px-2 py-0.5 uppercase font-bold border border-charcoal/40">
-                  Booked (Lock)
-                </span>
+                <span class="pt-badge pt-badge-booked">Booked (Lock)</span>
               <?php else: ?>
-                <span class="bg-pure-white text-charcoal font-mono text-mono-sm px-2 py-0.5 uppercase font-bold border-2 border-charcoal inline-flex items-center gap-1">
-                  <span class="w-1.5 h-1.5 bg-accent rounded-full"></span>
-                  Available
-                </span>
+                <span class="pt-badge pt-badge-available">Available</span>
               <?php endif; ?>
             </td>
-            <td class="py-3 px-4 text-right">
-              <div class="flex items-center justify-end gap-2">
-                <button type="button" data-edit-product="<?= (int) $item['id'] ?>" class="p-1 text-charcoal hover:text-accent border border-charcoal/30 bg-pure-white focus-visible:ring-2 focus-visible:ring-charcoal" title="Edit Piece">
+            <td class="py-3 px-3 text-end text-nowrap">
+              <div class="d-inline-flex align-items-center gap-2">
+                <button type="button" data-edit-product="<?= (int) $item['id'] ?>" class="btn btn-pt btn-pt-icon bg-white" title="Edit Piece">
                   <span class="material-symbols-outlined text-body-md">edit</span>
                 </button>
-                <form action="<?= site_url('admin/products/' . (int) $item['id'] . '/delete') ?>" method="POST" class="inline" onsubmit="return confirm('Delete <?= esc($item['name']) ?> permanently?');">
+                <form action="<?= site_url('admin/products/' . (int) $item['id'] . '/delete') ?>" method="POST" class="d-inline" onsubmit="return confirm('Delete <?= esc($item['name']) ?> permanently?');">
                   <?= csrf_field() ?>
-                  <button type="submit" class="p-1 text-charcoal hover:bg-charcoal hover:text-pure-white border border-charcoal/30 bg-pure-white focus-visible:ring-2 focus-visible:ring-charcoal" title="Delete Piece">
+                  <button type="submit" class="btn btn-pt btn-pt-icon bg-white" title="Delete Piece">
                     <span class="material-symbols-outlined text-body-md">delete</span>
                   </button>
                 </form>
@@ -154,219 +149,231 @@ use App\Models\ItemModel;
 
   <!-- PAGINATION -->
   <?php if ($pager->getPageCount() > 1): ?>
-    <div class="p-4 border-t border-charcoal/20 flex items-center justify-between font-mono text-mono-sm">
+    <div class="p-3 border-top border-charcoal-soft d-flex flex-wrap align-items-center justify-content-between gap-2 text-mono-sm">
       <span>Page <?= esc((string) $pager->getCurrentPage()) ?> of <?= esc((string) $pager->getPageCount()) ?></span>
-      <div class="flex items-center gap-1">
+      <nav aria-label="Products pagination" class="pagination pagination-sm mb-0">
         <?= $pager->links() ?>
-      </div>
+      </nav>
     </div>
   <?php endif; ?>
 
 </section>
 
-<!-- SHARED MODAL: ADD / EDIT 1-OF-1 PRODUCT -->
-<div id="product-form-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" class="fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-sm hidden flex items-start justify-center p-4 overflow-y-auto">
-  <div class="bg-pure-white border-2 border-charcoal max-w-3xl w-full p-6 md:p-8 shadow-2xl relative my-8">
+<!-- SHARED MODAL: ADD / EDIT 1-OF-1 PRODUCT (BOOTSTRAP MODAL-LG SCROLLABLE) -->
+<div class="modal fade" id="product-form-modal" tabindex="-1" aria-labelledby="product-modal-title" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+    <div class="modal-content rounded-0 border border-2 border-charcoal bg-white">
 
-    <button type="button" id="btn-close-product-modal" class="absolute top-5 right-5 text-charcoal hover:text-accent font-mono text-mono-sm p-1" aria-label="Close modal">
-      <span class="material-symbols-outlined text-headline-sm">close</span>
-    </button>
-
-    <div class="border-b border-charcoal/20 pb-4">
-      <div class="inline-block bg-charcoal text-accent font-mono text-mono-sm px-2 py-0.5 uppercase tracking-wider mb-1">
-        Catalog Vault Curation
+      <div class="modal-header border-bottom border-charcoal-soft px-4 py-3">
+        <div>
+          <div class="d-inline-block bg-charcoal text-accent text-mono-sm px-2 py-1 text-uppercase mb-1">
+            Catalog Vault Curation
+          </div>
+          <h2 id="product-modal-title" class="modal-title text-headline-sm text-uppercase text-charcoal mb-0">
+            Add 1-of-1 Preloved Product
+          </h2>
+        </div>
+        <button type="button" id="btn-close-product-modal" data-bs-dismiss="modal" class="btn btn-pt btn-pt-icon bg-surface" aria-label="Close modal">
+          <span class="material-symbols-outlined text-body-lg">close</span>
+        </button>
       </div>
-      <h2 id="product-modal-title" class="font-headline font-extrabold text-headline-sm md:text-headline-md uppercase text-charcoal">
-        Add 1-of-1 Preloved Product
-      </h2>
+
+      <div class="modal-body p-4">
+        <div id="product-form-banner-error" role="alert" class="d-none alert rounded-0 bg-surface border border-2 border-charcoal text-mono-sm text-charcoal mb-3"></div>
+
+        <form id="admin-product-form" method="POST" enctype="multipart/form-data" class="d-flex flex-column gap-4">
+
+          <!-- PHOTO UPLOADS -->
+          <div>
+            <label class="form-label text-label-md fw-bold text-uppercase text-charcoal mb-2">
+              Garment Photos (JPG, PNG, WEBP max 2 MB each)
+            </label>
+            <div class="row g-3">
+              <div class="col-12 col-sm-4">
+                <div class="border border-charcoal-soft p-3 bg-surface h-100">
+                  <label for="form-image-front" class="form-label text-mono-sm text-uppercase text-charcoal fw-bold mb-1">
+                    1. Front Photo <span id="front-required-star">*</span>
+                  </label>
+                  <input type="file" id="form-image-front" name="image_front" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm">
+                  <div class="invalid-feedback text-mono-sm d-none" data-field-error="image_front"></div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-4">
+                <div class="border border-charcoal-soft p-3 bg-surface h-100">
+                  <label for="form-image-hover" class="form-label text-mono-sm text-uppercase text-charcoal fw-bold mb-1">
+                    2. Hover Fit Photo
+                  </label>
+                  <input type="file" id="form-image-hover" name="image_hover" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm">
+                  <div class="invalid-feedback text-mono-sm d-none" data-field-error="image_hover"></div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-4">
+                <div class="border border-charcoal-soft p-3 bg-surface h-100">
+                  <label for="form-extra-images" class="form-label text-mono-sm text-uppercase text-charcoal fw-bold mb-1">
+                    3. Extra Photos (Opt.)
+                  </label>
+                  <input type="file" id="form-extra-images" name="extra_images[]" multiple accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm">
+                  <div class="invalid-feedback text-mono-sm d-none" data-field-error="extra_images"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NAME & SKU -->
+          <div class="row g-3">
+            <div class="col-12 col-sm-8">
+              <label for="form-item-name" class="form-label text-mono-sm text-uppercase text-charcoal mb-1">
+                Garment Title *
+              </label>
+              <input type="text" id="form-item-name" name="name" placeholder="e.g. Deconstructed Plaid Shacket" class="form-control bg-surface text-body-sm" required>
+              <div class="invalid-feedback text-mono-sm d-none" data-field-error="name"></div>
+            </div>
+            <div class="col-12 col-sm-4">
+              <label for="form-item-sku" class="form-label text-mono-sm text-uppercase text-charcoal mb-1">
+                SKU (Auto if blank)
+              </label>
+              <input type="text" id="form-item-sku" name="sku" placeholder="<?= esc($suggestedSku) ?>" class="form-control bg-surface font-mono-pt text-body-sm text-uppercase">
+              <div class="invalid-feedback text-mono-sm d-none" data-field-error="sku"></div>
+            </div>
+          </div>
+
+          <!-- CATEGORY, STYLE, GARMENT TYPE -->
+          <div class="row g-3">
+            <div class="col-12 col-sm-4">
+              <label for="form-category" class="form-label text-mono-sm text-uppercase text-charcoal mb-1">
+                Category *
+              </label>
+              <select id="form-category" name="category_id" class="form-select bg-surface text-body-sm">
+                <?php foreach ($categories as $cat): ?>
+                  <option value="<?= esc((string) $cat['id']) ?>"><?= esc($cat['name']) ?></option>
+                <?php endforeach; ?>
+              </select>
+              <div class="invalid-feedback text-mono-sm d-none" data-field-error="category_id"></div>
+            </div>
+            <div class="col-12 col-sm-4">
+              <label for="form-style" class="form-label text-mono-sm text-uppercase text-charcoal mb-1">
+                Style Aesthetic *
+              </label>
+              <select id="form-style" name="style" class="form-select bg-surface text-body-sm">
+                <?php foreach (ItemModel::STYLES as $sKey => $sLabel): ?>
+                  <option value="<?= esc($sKey) ?>"><?= esc($sLabel) ?></option>
+                <?php endforeach; ?>
+              </select>
+              <div class="invalid-feedback text-mono-sm d-none" data-field-error="style"></div>
+            </div>
+            <div class="col-12 col-sm-4">
+              <label for="form-garment-type" class="form-label text-mono-sm text-uppercase text-charcoal mb-1">
+                Garment Type *
+              </label>
+              <select id="form-garment-type" name="garment_type" class="form-select bg-surface text-body-sm">
+                <?php foreach (ItemModel::GARMENT_TYPES as $gLabel): ?>
+                  <option value="<?= esc($gLabel) ?>"><?= esc($gLabel) ?></option>
+                <?php endforeach; ?>
+              </select>
+              <div class="invalid-feedback text-mono-sm d-none" data-field-error="garment_type"></div>
+            </div>
+          </div>
+
+          <!-- SIZE, PRICE, CONDITION GRADE -->
+          <div class="row g-3">
+            <div class="col-12 col-sm-4">
+              <label for="form-size" class="form-label text-mono-sm text-uppercase text-charcoal mb-1">
+                Size *
+              </label>
+              <select id="form-size" name="size" class="form-select bg-surface text-body-sm">
+                <?php foreach (ItemModel::SIZES as $sz): ?>
+                  <option value="<?= esc($sz) ?>"><?= esc($sz) ?></option>
+                <?php endforeach; ?>
+              </select>
+              <div class="invalid-feedback text-mono-sm d-none" data-field-error="size"></div>
+            </div>
+            <div class="col-12 col-sm-4">
+              <label for="form-price" class="form-label text-mono-sm text-uppercase text-charcoal mb-1">
+                Price (IDR Integer) *
+              </label>
+              <input type="number" id="form-price" name="price" min="1000" step="1000" placeholder="e.g. 320000" class="form-control bg-surface font-mono-pt text-body-sm" required>
+              <div class="invalid-feedback text-mono-sm d-none" data-field-error="price"></div>
+            </div>
+            <div class="col-12 col-sm-4">
+              <label for="form-condition-grade" class="form-label text-mono-sm text-uppercase text-charcoal mb-1">
+                Condition Grade *
+              </label>
+              <select id="form-condition-grade" name="condition_grade" class="form-select bg-surface text-body-sm">
+                <?php foreach (ItemModel::CONDITION_LABELS as $cKey => $cLabel): ?>
+                  <option value="<?= esc($cKey) ?>"><?= esc($cLabel) ?></option>
+                <?php endforeach; ?>
+              </select>
+              <div class="invalid-feedback text-mono-sm d-none" data-field-error="condition_grade"></div>
+            </div>
+          </div>
+
+          <!-- MEASUREMENTS -->
+          <div class="row g-3">
+            <div class="col-12 col-sm-4">
+              <label for="form-measure-chest" class="form-label text-mono-sm text-uppercase text-charcoal mb-1">
+                Chest Width (cm)
+              </label>
+              <input type="number" id="form-measure-chest" name="measure_chest_cm" min="1" max="299" placeholder="e.g. 62" class="form-control bg-surface text-body-sm">
+              <div class="invalid-feedback text-mono-sm d-none" data-field-error="measure_chest_cm"></div>
+            </div>
+            <div class="col-12 col-sm-4">
+              <label for="form-measure-length" class="form-label text-mono-sm text-uppercase text-charcoal mb-1">
+                Body Length (cm)
+              </label>
+              <input type="number" id="form-measure-length" name="measure_length_cm" min="1" max="299" placeholder="e.g. 74" class="form-control bg-surface text-body-sm">
+              <div class="invalid-feedback text-mono-sm d-none" data-field-error="measure_length_cm"></div>
+            </div>
+            <div class="col-12 col-sm-4">
+              <label for="form-measure-shoulder" class="form-label text-mono-sm text-uppercase text-charcoal mb-1">
+                Shoulder (cm)
+              </label>
+              <input type="number" id="form-measure-shoulder" name="measure_shoulder_cm" min="1" max="299" placeholder="e.g. 54" class="form-control bg-surface text-body-sm">
+              <div class="invalid-feedback text-mono-sm d-none" data-field-error="measure_shoulder_cm"></div>
+            </div>
+          </div>
+
+          <!-- DESCRIPTION & CONDITION NOTE -->
+          <div class="row g-3">
+            <div class="col-12 col-sm-6">
+              <label for="form-description" class="form-label text-mono-sm text-uppercase text-charcoal mb-1">
+                Short Editorial Description
+              </label>
+              <textarea id="form-description" name="description" rows="2" placeholder="Raw distressed hem, Japanese tartan cut" class="form-control bg-surface text-body-sm"></textarea>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="form-condition-note" class="form-label text-mono-sm text-uppercase text-charcoal mb-1">
+                Curator Condition Note *
+              </label>
+              <textarea id="form-condition-note" name="condition_note" rows="2" placeholder="No stains, clean stitching, ozone sanitized." class="form-control bg-surface text-body-sm" required></textarea>
+              <div class="invalid-feedback text-mono-sm d-none" data-field-error="condition_note"></div>
+            </div>
+          </div>
+
+          <!-- STYLING TIPS -->
+          <div>
+            <label for="form-styling-tips" class="form-label text-mono-sm text-uppercase text-charcoal mb-1">
+              Styling Tips &amp; Outfit Ideas
+            </label>
+            <textarea id="form-styling-tips" name="styling_tips" rows="3" placeholder="Tactical Look :: Pair with parachute cargos and chunky boots." class="form-control bg-surface text-body-sm"></textarea>
+            <div class="form-text text-mono-sm text-gray-pt">
+              One idea per line as <code class="bg-surface px-1">Title :: tip text</code> (up to 3 cards rendered).
+            </div>
+          </div>
+
+          <div class="pt-3 border-top border-charcoal-soft d-flex flex-column flex-sm-row justify-content-end gap-2">
+            <button type="button" id="btn-cancel-product-modal" data-bs-dismiss="modal" class="btn btn-pt btn-pt-outline px-4 py-2 text-label-sm">
+              Cancel
+            </button>
+            <button type="submit" id="btn-submit-product" class="btn btn-pt btn-pt-primary px-4 py-2 text-label-sm d-inline-flex align-items-center justify-content-center gap-2">
+              <span class="material-symbols-outlined text-body-md">save</span>
+              <span id="btn-submit-product-label">Publish to Live Vault (1 Stock)</span>
+            </button>
+          </div>
+
+        </form>
+      </div>
+
     </div>
-
-    <div id="product-form-banner-error" class="hidden mt-4 p-3 bg-light-surface border-2 border-charcoal font-mono text-mono-sm text-charcoal"></div>
-
-    <form id="admin-product-form" method="POST" enctype="multipart/form-data" class="mt-6 space-y-5">
-
-      <!-- PHOTO UPLOADS -->
-      <div>
-        <label class="block font-headline font-bold text-label-md uppercase text-charcoal mb-2">
-          Garment Photos (JPG, PNG, WEBP max 2 MB each)
-        </label>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="border border-charcoal/30 p-3 bg-light-surface">
-            <label for="form-image-front" class="block font-mono text-mono-sm uppercase text-charcoal font-bold mb-1">
-              1. Front Photo <span id="front-required-star">*</span>
-            </label>
-            <input type="file" id="form-image-front" name="image_front" accept="image/jpeg,image/png,image/webp" class="w-full text-body-sm">
-            <p class="text-red-700 font-mono text-label-sm mt-1 hidden" data-field-error="image_front"></p>
-          </div>
-          <div class="border border-charcoal/30 p-3 bg-light-surface">
-            <label for="form-image-hover" class="block font-mono text-mono-sm uppercase text-charcoal font-bold mb-1">
-              2. Hover Fit Photo
-            </label>
-            <input type="file" id="form-image-hover" name="image_hover" accept="image/jpeg,image/png,image/webp" class="w-full text-body-sm">
-            <p class="text-red-700 font-mono text-label-sm mt-1 hidden" data-field-error="image_hover"></p>
-          </div>
-          <div class="border border-charcoal/30 p-3 bg-light-surface">
-            <label for="form-extra-images" class="block font-mono text-mono-sm uppercase text-charcoal font-bold mb-1">
-              3. Extra Photos (Opt.)
-            </label>
-            <input type="file" id="form-extra-images" name="extra_images[]" multiple accept="image/jpeg,image/png,image/webp" class="w-full text-body-sm">
-            <p class="text-red-700 font-mono text-label-sm mt-1 hidden" data-field-error="extra_images"></p>
-          </div>
-        </div>
-      </div>
-
-      <!-- NAME & SKU -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="sm:col-span-2">
-          <label for="form-item-name" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-            Garment Title *
-          </label>
-          <input type="text" id="form-item-name" name="name" placeholder="e.g. Deconstructed Plaid Shacket" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white outline-none rounded-none" required>
-          <p class="text-red-700 font-mono text-label-sm mt-1 hidden" data-field-error="name"></p>
-        </div>
-        <div>
-          <label for="form-item-sku" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-            SKU (Auto if blank)
-          </label>
-          <input type="text" id="form-item-sku" name="sku" placeholder="<?= esc($suggestedSku) ?>" class="w-full bg-light-surface text-charcoal font-mono text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white outline-none rounded-none uppercase">
-          <p class="text-red-700 font-mono text-label-sm mt-1 hidden" data-field-error="sku"></p>
-        </div>
-      </div>
-
-      <!-- CATEGORY, STYLE, GARMENT TYPE -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div>
-          <label for="form-category" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-            Category *
-          </label>
-          <select id="form-category" name="category_id" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white outline-none rounded-none">
-            <?php foreach ($categories as $cat): ?>
-              <option value="<?= esc((string) $cat['id']) ?>"><?= esc($cat['name']) ?></option>
-            <?php endforeach; ?>
-          </select>
-          <p class="text-red-700 font-mono text-label-sm mt-1 hidden" data-field-error="category_id"></p>
-        </div>
-        <div>
-          <label for="form-style" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-            Style Aesthetic *
-          </label>
-          <select id="form-style" name="style" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white outline-none rounded-none">
-            <?php foreach (ItemModel::STYLES as $sKey => $sLabel): ?>
-              <option value="<?= esc($sKey) ?>"><?= esc($sLabel) ?></option>
-            <?php endforeach; ?>
-          </select>
-          <p class="text-red-700 font-mono text-label-sm mt-1 hidden" data-field-error="style"></p>
-        </div>
-        <div>
-          <label for="form-garment-type" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-            Garment Type *
-          </label>
-          <select id="form-garment-type" name="garment_type" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white outline-none rounded-none">
-            <?php foreach (ItemModel::GARMENT_TYPES as $gLabel): ?>
-              <option value="<?= esc($gLabel) ?>"><?= esc($gLabel) ?></option>
-            <?php endforeach; ?>
-          </select>
-          <p class="text-red-700 font-mono text-label-sm mt-1 hidden" data-field-error="garment_type"></p>
-        </div>
-      </div>
-
-      <!-- SIZE, PRICE, CONDITION GRADE -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div>
-          <label for="form-size" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-            Size *
-          </label>
-          <select id="form-size" name="size" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white outline-none rounded-none">
-            <?php foreach (ItemModel::SIZES as $sz): ?>
-              <option value="<?= esc($sz) ?>"><?= esc($sz) ?></option>
-            <?php endforeach; ?>
-          </select>
-          <p class="text-red-700 font-mono text-label-sm mt-1 hidden" data-field-error="size"></p>
-        </div>
-        <div>
-          <label for="form-price" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-            Price (IDR Integer) *
-          </label>
-          <input type="number" id="form-price" name="price" min="1000" step="1000" placeholder="e.g. 320000" class="w-full bg-light-surface text-charcoal font-mono text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white outline-none rounded-none" required>
-          <p class="text-red-700 font-mono text-label-sm mt-1 hidden" data-field-error="price"></p>
-        </div>
-        <div>
-          <label for="form-condition-grade" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-            Condition Grade *
-          </label>
-          <select id="form-condition-grade" name="condition_grade" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white outline-none rounded-none">
-            <?php foreach (ItemModel::CONDITION_LABELS as $cKey => $cLabel): ?>
-              <option value="<?= esc($cKey) ?>"><?= esc($cLabel) ?></option>
-            <?php endforeach; ?>
-          </select>
-          <p class="text-red-700 font-mono text-label-sm mt-1 hidden" data-field-error="condition_grade"></p>
-        </div>
-      </div>
-
-      <!-- MEASUREMENTS -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div>
-          <label for="form-measure-chest" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-            Chest Width (cm)
-          </label>
-          <input type="number" id="form-measure-chest" name="measure_chest_cm" min="1" max="299" placeholder="e.g. 62" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white outline-none rounded-none">
-          <p class="text-red-700 font-mono text-label-sm mt-1 hidden" data-field-error="measure_chest_cm"></p>
-        </div>
-        <div>
-          <label for="form-measure-length" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-            Body Length (cm)
-          </label>
-          <input type="number" id="form-measure-length" name="measure_length_cm" min="1" max="299" placeholder="e.g. 74" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white outline-none rounded-none">
-          <p class="text-red-700 font-mono text-label-sm mt-1 hidden" data-field-error="measure_length_cm"></p>
-        </div>
-        <div>
-          <label for="form-measure-shoulder" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-            Shoulder (cm)
-          </label>
-          <input type="number" id="form-measure-shoulder" name="measure_shoulder_cm" min="1" max="299" placeholder="e.g. 54" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white outline-none rounded-none">
-          <p class="text-red-700 font-mono text-label-sm mt-1 hidden" data-field-error="measure_shoulder_cm"></p>
-        </div>
-      </div>
-
-      <!-- DESCRIPTION & CONDITION NOTE -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label for="form-description" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-            Short Editorial Description
-          </label>
-          <textarea id="form-description" name="description" rows="2" placeholder="Raw distressed hem, Japanese tartan cut" class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white outline-none rounded-none"></textarea>
-        </div>
-        <div>
-          <label for="form-condition-note" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-            Curator Condition Note *
-          </label>
-          <textarea id="form-condition-note" name="condition_note" rows="2" placeholder="No stains, clean stitching, ozone sanitized." class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white outline-none rounded-none" required></textarea>
-          <p class="text-red-700 font-mono text-label-sm mt-1 hidden" data-field-error="condition_note"></p>
-        </div>
-      </div>
-
-      <!-- STYLING TIPS -->
-      <div>
-        <label for="form-styling-tips" class="block font-mono text-mono-sm uppercase text-charcoal/80 mb-1">
-          Styling Tips &amp; Outfit Ideas
-        </label>
-        <textarea id="form-styling-tips" name="styling_tips" rows="3" placeholder="Tactical Look :: Pair with parachute cargos and chunky boots." class="w-full bg-light-surface text-charcoal text-body-sm px-3.5 py-2.5 border border-charcoal/30 focus:border-charcoal focus:bg-pure-white outline-none rounded-none"></textarea>
-        <p class="font-mono text-mono-sm text-charcoal/60 mt-1">
-          One idea per line as <code class="bg-light-surface px-1">Title :: tip text</code> (up to 3 cards rendered).
-        </p>
-      </div>
-
-      <div class="pt-4 border-t border-charcoal/20 flex flex-col sm:flex-row justify-end gap-3">
-        <button type="button" id="btn-cancel-product-modal" class="bg-pure-white text-charcoal hover:bg-light-surface font-headline font-bold text-label-sm uppercase px-5 py-3 border border-charcoal/40 transition-colors">
-          Cancel
-        </button>
-        <button type="submit" id="btn-submit-product" class="bg-charcoal text-pure-white hover:bg-accent hover:text-charcoal font-headline font-bold text-label-sm uppercase px-6 py-3 border-2 border-charcoal transition-all flex items-center justify-center gap-2">
-          <span class="material-symbols-outlined text-body-md">save</span>
-          <span id="btn-submit-product-label">Publish to Live Vault (1 Stock)</span>
-        </button>
-      </div>
-
-    </form>
   </div>
 </div>
 
@@ -390,27 +397,50 @@ use App\Models\ItemModel;
     function clearErrors() {
       if (bannerErr) {
         bannerErr.textContent = '';
-        bannerErr.classList.add('hidden');
+        bannerErr.classList.add('d-none');
       }
-      document.querySelectorAll('[data-field-error]').forEach(function (p) {
-        p.textContent = '';
-        p.classList.add('hidden');
+      document.querySelectorAll('[data-field-error]').forEach(function (el) {
+        el.textContent = '';
+        el.classList.add('d-none');
+        el.classList.remove('d-block');
       });
+      if (form) {
+        form.querySelectorAll('.is-invalid').forEach(function (inp) {
+          inp.classList.remove('is-invalid');
+        });
+      }
     }
 
     function showFieldErrors(errors, message) {
       if (bannerErr && message) {
         bannerErr.textContent = message;
-        bannerErr.classList.remove('hidden');
+        bannerErr.classList.remove('d-none');
       }
       if (!errors) return;
       Object.keys(errors).forEach(function (field) {
         const errEl = document.querySelector('[data-field-error="' + field + '"]');
         if (errEl) {
           errEl.textContent = errors[field];
-          errEl.classList.remove('hidden');
+          errEl.classList.remove('d-none');
+          errEl.classList.add('d-block');
+        }
+        if (form) {
+          const inp = form.querySelector('[name="' + field + '"], [name="' + field + '[]"]');
+          if (inp) inp.classList.add('is-invalid');
         }
       });
+    }
+
+    function showModal() {
+      if (modal && window.bootstrap && window.bootstrap.Modal) {
+        window.bootstrap.Modal.getOrCreateInstance(modal).show();
+      }
+    }
+
+    function closeModal() {
+      if (modal && window.bootstrap && window.bootstrap.Modal) {
+        window.bootstrap.Modal.getOrCreateInstance(modal).hide();
+      }
     }
 
     function openCreateModal() {
@@ -420,9 +450,9 @@ use App\Models\ItemModel;
       titleEl.textContent = 'Add 1-of-1 Preloved Product';
       submitLabelEl.textContent = 'Publish to Live Vault (1 Stock)';
       document.getElementById('form-item-sku').value = suggestedSku;
-      if (frontRequiredStar) frontRequiredStar.classList.remove('hidden');
+      if (frontRequiredStar) frontRequiredStar.classList.remove('d-none');
       if (frontInput) frontInput.required = true;
-      modal.classList.remove('hidden');
+      showModal();
     }
 
     async function openEditModal(id) {
@@ -458,25 +488,16 @@ use App\Models\ItemModel;
         document.getElementById('form-condition-note').value = item.condition_note || '';
         document.getElementById('form-styling-tips').value = item.styling_tips || '';
 
-        if (frontRequiredStar) frontRequiredStar.classList.add('hidden');
+        if (frontRequiredStar) frontRequiredStar.classList.add('d-none');
         if (frontInput) frontInput.required = false;
-        modal.classList.remove('hidden');
+        showModal();
       } catch (err) {
         window.showAdminToast('Error loading product details');
       }
     }
 
-    function closeModal() {
-      modal.classList.add('hidden');
-    }
-
     const createBtn = document.getElementById('btn-open-create-product');
     if (createBtn) createBtn.addEventListener('click', openCreateModal);
-
-    ['btn-close-product-modal', 'btn-cancel-product-modal'].forEach(function (id) {
-      const btn = document.getElementById(id);
-      if (btn) btn.addEventListener('click', closeModal);
-    });
 
     document.querySelectorAll('[data-edit-product]').forEach(function (btn) {
       btn.addEventListener('click', function () {

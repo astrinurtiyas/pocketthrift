@@ -18,33 +18,40 @@ $stats          = $stats ?? [];
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="<?= base_url('assets/css/pocketthrift.css') ?>" rel="stylesheet">
 </head>
-<body class="bg-surface text-charcoal min-vh-100 d-flex flex-column flex-md-row">
+<body class="bg-surface text-charcoal min-vh-100 d-flex flex-column flex-lg-row overflow-x-hidden">
 
-  <!-- LEFT SIDEBAR NAVIGATION -->
-  <aside class="pt-admin-sidebar d-flex flex-column">
+  <!-- LEFT SIDEBAR NAVIGATION (Offcanvas below lg, fixed sidebar lg+) -->
+  <aside id="admin-sidebar-offcanvas"
+         tabindex="-1"
+         aria-labelledby="admin-sidebar-label"
+         class="offcanvas-lg offcanvas-start pt-admin-sidebar d-flex flex-column">
 
     <!-- ADMIN LOGO HEADER -->
-    <div class="px-4 d-flex flex-column justify-content-center border-bottom border-white border-opacity-10" style="height: 80px;">
-      <a href="<?= site_url('admin') ?>" class="d-flex align-items-center text-decoration-none">
-        <span class="font-display fw-bold fs-5 text-white text-uppercase lh-1">
-          POCKET
-        </span>
-        <span class="font-display fw-bold fs-5 bg-accent text-charcoal px-1 ms-1 text-uppercase lh-1">
-          VAULT
-        </span>
-      </a>
-      <div class="d-flex align-items-center justify-content-between mt-1">
-        <span class="text-mono-sm text-uppercase text-white text-opacity-75">
-          Admin Console
-        </span>
-        <span class="pt-ping-dot"></span>
+    <div class="px-4 d-flex align-items-center justify-content-between border-bottom border-white border-opacity-10" style="height: 80px;">
+      <div>
+        <a href="<?= site_url('admin') ?>" id="admin-sidebar-label" class="d-flex align-items-center text-decoration-none">
+          <span class="font-display fw-bold fs-5 text-white text-uppercase lh-1">
+            POCKET
+          </span>
+          <span class="font-display fw-bold fs-5 bg-accent text-charcoal px-1 ms-1 text-uppercase lh-1">
+            VAULT
+          </span>
+        </a>
+        <div class="d-flex align-items-center gap-2 mt-1">
+          <span class="text-mono-sm text-uppercase text-white text-opacity-75">
+            Admin Console
+          </span>
+          <span class="pt-ping-dot"></span>
+        </div>
       </div>
+      <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#admin-sidebar-offcanvas" aria-label="Close navigation"></button>
     </div>
 
     <!-- NAVIGATION LINKS -->
-    <nav class="flex-grow-1 px-3 py-4 d-flex flex-column gap-1" aria-label="Admin navigation">
+    <nav class="flex-grow-1 px-3 py-4 d-flex flex-column gap-1 overflow-y-auto" aria-label="Admin navigation">
 
-      <a href="<?= site_url('admin') ?>"
+      <a id="nav-btn-overview"
+         href="<?= site_url('admin') ?>"
          class="admin-nav-item pt-admin-nav-link text-label-md text-uppercase fw-bold <?= $activeAdminNav === 'overview' ? 'is-active' : '' ?>">
         <div class="d-flex align-items-center gap-3">
           <span class="material-symbols-outlined text-body-lg">dashboard</span>
@@ -53,7 +60,8 @@ $stats          = $stats ?? [];
         <span class="text-mono-sm bg-accent text-charcoal px-1 fw-bold">LIVE</span>
       </a>
 
-      <a href="<?= site_url('admin/products') ?>"
+      <a id="nav-btn-products"
+         href="<?= site_url('admin/products') ?>"
          class="admin-nav-item pt-admin-nav-link text-label-md text-uppercase fw-bold <?= $activeAdminNav === 'products' ? 'is-active' : '' ?>">
         <div class="d-flex align-items-center gap-3">
           <span class="material-symbols-outlined text-body-lg">app_registration</span>
@@ -62,7 +70,8 @@ $stats          = $stats ?? [];
         <span class="text-mono-sm text-white text-opacity-75"><?= esc((string) ($stats['totalProducts'] ?? 0)) ?> pcs</span>
       </a>
 
-      <a href="<?= site_url('admin/orders') ?>"
+      <a id="nav-btn-orders"
+         href="<?= site_url('admin/orders') ?>"
          class="admin-nav-item pt-admin-nav-link text-label-md text-uppercase fw-bold <?= $activeAdminNav === 'orders' ? 'is-active' : '' ?>">
         <div class="d-flex align-items-center gap-3">
           <span class="material-symbols-outlined text-body-lg">local_shipping</span>
@@ -71,7 +80,8 @@ $stats          = $stats ?? [];
         <span class="text-mono-sm bg-white text-charcoal px-1 fw-bold"><?= esc((string) ($stats['actionOrdersTotal'] ?? 0)) ?> Act</span>
       </a>
 
-      <a href="<?= site_url('admin/categories') ?>"
+      <a id="nav-btn-categories"
+         href="<?= site_url('admin/categories') ?>"
          class="admin-nav-item pt-admin-nav-link text-label-md text-uppercase fw-bold <?= $activeAdminNav === 'categories' ? 'is-active' : '' ?>">
         <div class="d-flex align-items-center gap-3">
           <span class="material-symbols-outlined text-body-lg">category</span>
@@ -101,11 +111,11 @@ $stats          = $stats ?? [];
 
     <!-- ADMIN FOOTER ACCOUNT -->
     <div class="p-3 border-top border-white border-opacity-10 bg-white bg-opacity-10 d-flex align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 min-w-0">
+      <div class="d-flex align-items-center gap-2 overflow-hidden">
         <div class="rounded-circle bg-accent text-charcoal fw-bold d-flex align-items-center justify-content-center text-label-sm flex-shrink-0" style="width: 32px; height: 32px;">
           HQ
         </div>
-        <div class="min-w-0">
+        <div class="overflow-hidden">
           <div class="fw-bold text-label-sm text-white text-uppercase text-truncate">
             <?= esc($authUser['name'] ?? 'Vault Master') ?>
           </div>
@@ -124,25 +134,34 @@ $stats          = $stats ?? [];
   </aside>
 
   <!-- MAIN ADMIN WORKSPACE AREA -->
-  <div class="flex-grow-1 d-flex flex-column min-w-0 overflow-y-auto">
+  <div class="flex-grow-1 d-flex flex-column overflow-x-hidden">
 
     <!-- TOP ADMIN TOOLBAR -->
-    <header class="pt-sticky-header bg-white border-bottom border-charcoal-soft px-4 px-lg-5 d-flex align-items-center justify-content-between gap-3" style="height: 80px;">
-      <div class="d-flex align-items-center gap-3">
-        <div class="text-mono-sm text-uppercase text-charcoal">
+    <header class="pt-sticky-header bg-white border-bottom border-charcoal-soft px-3 px-lg-4 d-flex align-items-center justify-content-between gap-3" style="height: 76px;">
+      <div class="d-flex align-items-center gap-3 overflow-hidden">
+        <button type="button"
+                id="btn-admin-sidebar-toggle"
+                class="btn btn-pt btn-pt-icon border-charcoal-soft d-lg-none flex-shrink-0"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#admin-sidebar-offcanvas"
+                aria-controls="admin-sidebar-offcanvas"
+                aria-label="Open admin menu">
+          <span class="material-symbols-outlined text-headline-sm">menu</span>
+        </button>
+        <div class="text-mono-sm text-uppercase text-charcoal text-truncate">
           Terminal: <strong class="text-charcoal fw-bold">Jakarta Fulfillment Center</strong>
         </div>
-        <span class="text-charcoal fw-bold d-none d-sm-inline">/</span>
-        <div class="d-none d-sm-flex align-items-center gap-2 text-mono-sm text-charcoal">
+        <span class="text-charcoal fw-bold d-none d-md-inline">/</span>
+        <div class="d-none d-md-flex align-items-center gap-2 text-mono-sm text-charcoal text-nowrap">
           <span class="bg-charcoal rounded-circle d-inline-block" style="width: 8px; height: 8px;"></span>
           <span>1-of-1 Lock Synchronization: Active</span>
         </div>
       </div>
 
-      <div class="d-flex align-items-center gap-2">
-        <a href="<?= site_url('admin/products?open=create') ?>" class="btn btn-pt btn-pt-primary d-inline-flex align-items-center gap-2 text-label-sm">
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <a href="<?= site_url('admin/products?open=create') ?>" class="btn btn-pt btn-pt-primary d-inline-flex align-items-center gap-1 text-label-sm text-decoration-none">
           <span class="material-symbols-outlined text-body-lg">add</span>
-          <span>Add 1-of-1 Piece</span>
+          <span class="d-none d-sm-inline">Add 1-of-1 Piece</span>
         </a>
 
         <div class="d-none d-sm-block bg-surface border border-charcoal-soft px-3 py-2 text-mono-sm text-charcoal">
@@ -153,27 +172,34 @@ $stats          = $stats ?? [];
 
     <?= $this->include('partials/flash') ?>
 
-    <main class="p-4 p-lg-5 flex-grow-1">
+    <main class="container-fluid p-3 p-lg-4 d-flex flex-column gap-4 flex-grow-1">
       <?= $this->renderSection('content') ?>
     </main>
   </div>
 
-  <!-- ADMIN TOAST -->
-  <div id="admin-toast" class="pt-toast"></div>
+  <!-- ADMIN BOOTSTRAP TOAST CONTAINER -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div id="admin-toast"
+         class="toast rounded-0 bg-charcoal text-accent border border-2 border-accent"
+         role="status"
+         aria-live="polite"
+         aria-atomic="true"
+         data-bs-delay="2500">
+      <div id="admin-toast-body" class="toast-body font-mono-pt text-mono-sm text-uppercase fw-bold py-2 px-3"></div>
+    </div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     (function () {
-      let timer = null;
       window.showAdminToast = function (msg) {
         const el = document.getElementById('admin-toast');
         if (!el) return;
-        el.textContent = msg;
-        el.classList.add('is-visible');
-        if (timer) clearTimeout(timer);
-        timer = setTimeout(function () {
-          el.classList.remove('is-visible');
-        }, 2500);
+        const body = document.getElementById('admin-toast-body') || el;
+        body.textContent = msg;
+        if (window.bootstrap && window.bootstrap.Toast) {
+          window.bootstrap.Toast.getOrCreateInstance(el, { delay: 2500 }).show();
+        }
       };
 
       window.getAdminCsrfToken = function () {
