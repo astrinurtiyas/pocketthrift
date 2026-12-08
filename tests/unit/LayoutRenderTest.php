@@ -36,8 +36,8 @@ final class LayoutRenderTest extends CIUnitTestCase
 
         $this->assertStringContainsString('Curated Thrift.', $html);
         $this->assertStringContainsString('One-of-One.', $html);
-        $this->assertStringContainsString('family=Anton&amp;', $html);
-        $this->assertStringNotContainsString('Syne', $html);
+        $this->assertStringContainsString('family=Syne:wght@600;700;800&amp;', $html);
+        $this->assertStringNotContainsString('family=Anton', $html);
         $this->assertStringNotContainsString('Space+Grotesk', $html);
         $this->assertStringContainsString('Belanja per Kategori', $html);
         $this->assertStringContainsString('Pilih Sesuai Gaya', $html);

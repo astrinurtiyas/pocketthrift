@@ -7,140 +7,21 @@
   <meta name="csrf-token" content="<?= csrf_hash() ?>">
   <meta name="csrf-header" content="<?= csrf_header() ?>">
   <title><?= esc($title ?? 'PocketThrift — Koleksi Preloved 1-of-1 Terkurasi') ?></title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'accent': '#89CFF0',
-        'on-accent': '#141414',
-        'charcoal': '#141414',
-        'light-gray': '#F4F4F6',
-        'medium-gray': '#8E8E93',
-        'pure-white': '#FFFFFF',
-        'light-primary': '#141414',
-        'light-on-primary': '#FFFFFF',
-        'light-secondary': '#8E8E93',
-        'light-on-secondary': '#282828',
-        'light-surface': '#F4F4F6',
-        'light-on-surface': '#141414',
-        'light-surface-variant': '#FFFFFF',
-        'light-on-surface-variant': '#141414',
-        'light-outline': '#8E8E93',
-      },
-      borderRadius: {
-        'none': '0px',
-        'xs': '2px',
-        'sm': '4px',
-        'DEFAULT': '6px',
-        'md': '8px',
-        'lg': '12px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section-sm': '40px',
-        'section-md': '64px',
-        'section-lg': '96px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Anton"', 'sans-serif'],
-        'headline': ['"Sora"', 'sans-serif'],
-        'body': ['"Sora"', 'sans-serif'],
-        'label': ['"Sora"', 'sans-serif'],
-        'mono': ['"Space Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
-        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '700' }],
-        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
-        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
-        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
-        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.25px', fontWeight: '400' }],
-        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
-      },
-      transitionDuration: {
-        'hover-fade': '200ms',
-        'panel-slide': '250ms',
-      },
-      transitionDelay: {
-        'hover-fade': '0ms',
-        'panel-slide': '0ms',
-      },
-      transitionTimingFunction: {
-        'hover-fade': 'cubic-bezier(0.16, 1, 0.3, 1)',
-        'panel-slide': 'cubic-bezier(0.16, 1, 0.3, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Sora:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
-      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
-    }
-    .photo-swap-card:hover .photo-back {
-      opacity: 1;
-    }
-    .photo-swap-card:hover .photo-front {
-      opacity: 0;
-    }
-    .custom-scrollbar::-webkit-scrollbar {
-      height: 4px;
-      width: 4px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: #F4F4F6;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #8E8E93;
-    }
-    .filter-dropdown {
-      position: relative;
-    }
-    .filter-menu {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      z-index: 40;
-      margin-top: 4px;
-    }
-    .filter-dropdown.active .filter-menu {
-      display: block;
-    }
-  </style>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="<?= base_url('assets/css/pocketthrift.css') ?>" rel="stylesheet">
   <?= $this->renderSection('head') ?>
 </head>
-<body class="bg-light-surface text-charcoal font-body min-h-screen flex flex-col antialiased selection:bg-accent selection:text-charcoal overflow-x-hidden">
+<body class="bg-surface text-charcoal min-vh-100 d-flex flex-column overflow-x-hidden">
 
   <?= $this->include('partials/header') ?>
 
   <?= $this->include('partials/flash') ?>
 
-  <main class="flex-1">
+  <main class="flex-grow-1">
     <?= $this->renderSection('content') ?>
   </main>
 
@@ -148,6 +29,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <?= $this->include('partials/login_modal') ?>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     (function () {
       const WISHLIST_KEY = 'pocketthrift_wishlist';
@@ -243,14 +125,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (titleEl) titleEl.textContent = previewItem.name || '';
           if (descEl) descEl.textContent = previewItem.description || '';
           if (priceEl) priceEl.textContent = previewItem.price_formatted || ('Rp ' + Number(previewItem.price || 0).toLocaleString('id-ID'));
-          previewWrap.classList.remove('hidden');
+          previewWrap.classList.remove('d-none');
         }
-        modal.classList.remove('hidden');
+        modal.classList.remove('d-none');
       };
 
       window.closeLoginModal = function () {
         const modal = document.getElementById('google-login-modal');
-        if (modal) modal.classList.add('hidden');
+        if (modal) modal.classList.add('d-none');
       };
 
       ['btn-close-login-modal', 'btn-cancel-login-modal'].forEach(function (id) {
@@ -269,10 +151,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const toast = document.getElementById('global-toast');
         if (!toast) return;
         toast.textContent = message;
-        toast.classList.remove('opacity-0', 'translate-y-20');
+        toast.classList.add('is-visible');
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
-          toast.classList.add('opacity-0', 'translate-y-20');
+          toast.classList.remove('is-visible');
         }, 2400);
       };
 
@@ -302,11 +184,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const icon = btn.querySelector('.material-symbols-outlined');
           if (isSaved) {
             btn.classList.add('bg-accent', 'border-charcoal');
-            btn.classList.remove('bg-pure-white/90', 'bg-pure-white');
+            btn.classList.remove('bg-white');
             if (icon) icon.style.fontVariationSettings = "'FILL' 1";
           } else {
             btn.classList.remove('bg-accent', 'border-charcoal');
-            btn.classList.add('bg-pure-white/90');
+            btn.classList.add('bg-white');
             if (icon) icon.style.fontVariationSettings = "'FILL' 0";
           }
         });

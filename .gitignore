@@ -140,3 +140,5 @@ public/uploads/items/*
 !public/uploads/items/.gitkeep
 writable/uploads/proofs/*
 !writable/uploads/proofs/.gitkeep
+design/baseline/
+design/baseline/
