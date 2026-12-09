@@ -72,7 +72,7 @@ final class PublicPagesTest extends CIUnitTestCase
 
     public function testItemDetailAvailableBookedSoldAnd404(): void
     {
-        // Available item: has Add to Bag, Checkout Now, LD = 62*2 = 124, and 3 styling cards
+        // Available item: has Add to Bag, Checkout Now, LD = 62*2 = 124, recommendations, and no Styling Notes section
         $avail = $this->get('/item/deconstructed-plaid-shacket');
         $avail->assertOK();
         $availBody = $avail->response()->getBody();
@@ -81,7 +81,7 @@ final class PublicPagesTest extends CIUnitTestCase
         $this->assertStringContainsString('LD 124', $availBody);
         $this->assertStringContainsString('Tambah ke Tas', $availBody);
         $this->assertStringContainsString('Checkout Sekarang', $availBody);
-        $this->assertStringContainsString('Tips Styling &amp; Ide Outfit', $availBody);
+        $this->assertStringNotContainsString('Tips Styling &amp; Ide Outfit', $availBody);
         $this->assertStringContainsString('Mungkin Kamu Juga Suka', $availBody);
 
         // Item with empty styling_tips hides the Styling Notes section

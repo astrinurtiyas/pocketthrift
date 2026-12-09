@@ -91,7 +91,7 @@ final class LayoutRenderTest extends CIUnitTestCase
         $this->assertStringContainsString('LD 124', $html);
         $this->assertStringContainsString('Tambah ke Tas', $html);
         $this->assertStringContainsString('Checkout Sekarang', $html);
-        $this->assertStringContainsString('Tips Styling &amp; Ide Outfit', $html);
+        $this->assertStringNotContainsString('Tips Styling &amp; Ide Outfit', $html);
         $this->assertStringContainsString('Mungkin Kamu Juga Suka', $html);
         $this->assertStringContainsString('data-item-id="1"', $html);
     }

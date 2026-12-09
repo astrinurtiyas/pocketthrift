@@ -326,47 +326,6 @@ if ($isBooked && ! empty($item['booked_until'])) {
 
   </div>
 
-  <!-- TIPS STYLING & IDE OUTFIT (HIDDEN WHEN EMPTY) -->
-  <?php if (! empty($stylingCards)): ?>
-    <section class="mt-5 bg-white border border-charcoal-soft p-4 p-sm-5">
-      <div class="border-bottom border-charcoal-soft pb-3 mb-4 d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-2">
-        <div>
-          <span class="d-inline-block bg-charcoal text-accent px-2 py-1 font-mono-pt text-label-sm text-uppercase fw-bold mb-1">
-            Inspirasi Padu Padan
-          </span>
-          <h2 class="text-headline-lg text-uppercase text-charcoal mb-0">
-            Tips Styling &amp; Ide Outfit
-          </h2>
-        </div>
-        <span class="text-mono-sm text-gray-pt">Rekomendasi Gaya Korean Acubi Streetech</span>
-      </div>
-
-      <div class="row row-cols-1 <?= count($stylingCards) === 3 ? 'row-cols-md-3' : (count($stylingCards) === 2 ? 'row-cols-md-2' : 'row-cols-md-1') ?> g-3">
-        <?php foreach ($stylingCards as $idx => $card): ?>
-          <div class="col">
-            <div class="bg-surface border border-charcoal-soft p-4 h-100 d-flex flex-column justify-content-between">
-              <div>
-                <span class="d-inline-block bg-charcoal text-white font-mono-pt text-label-sm px-2 py-1 text-uppercase mb-2">
-                  Gaya <?= sprintf('%02d', $idx + 1) ?>
-                </span>
-                <h3 class="text-headline-sm text-uppercase text-charcoal mb-2">
-                  <?= esc($card['title']) ?>
-                </h3>
-                <p class="text-body-sm text-charcoal mb-3">
-                  <?= esc($card['tip']) ?>
-                </p>
-              </div>
-              <div class="pt-3 border-top border-charcoal-soft d-flex align-items-center justify-content-between text-mono-sm">
-                <span class="text-gray-pt text-uppercase">Gaya: <?= esc($styleLabel) ?></span>
-                <span class="text-charcoal fw-bold">Kurasi 1-of-1</span>
-              </div>
-            </div>
-          </div>
-        <?php endforeach; ?>
-      </div>
-    </section>
-  <?php endif; ?>
-
   <!-- MUNGKIN KAMU JUGA SUKA -->
   <?php if (! empty($relatedItems)): ?>
     <section class="mt-5 bg-white border border-charcoal-soft p-4 p-sm-5">
