@@ -296,6 +296,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  overflow: visible;
 }
 
 /* --------------------------------------------------------------------------
@@ -845,19 +846,21 @@
 /* --------------------------------------------------------------------------
    7. Material Symbols & Scrollbar Helper Rules
    -------------------------------------------------------------------------- */
-.material-symbols-outlined,
-.material-symbols-rounded,
-.material-symbols-sharp,
-.material-icons {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined' !important;
+  font-weight: normal;
+  font-style: normal;
   line-height: 1 !important;
-  box-sizing: content-box;
-  overflow: hidden;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  display: inline-block;
   white-space: nowrap;
+  word-wrap: normal;
   direction: ltr;
   vertical-align: middle;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
 }
 
 .custom-scrollbar::-webkit-scrollbar {

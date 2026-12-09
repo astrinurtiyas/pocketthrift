@@ -185,8 +185,8 @@ $subNavItems = [
           <?php endif; ?>
 
           <!-- CART ICON WITH LIVE NUMERIC BADGE -->
-          <a href="<?= site_url('cart') ?>" aria-label="Tas Belanja (<?= $cartCount ?> item)" class="position-relative btn btn-pt btn-pt-icon border-charcoal-soft text-decoration-none">
-            <span class="material-symbols-outlined text-headline-sm">shopping_bag</span>
+          <a href="<?= site_url('cart') ?>" aria-label="Tas Belanja (<?= $cartCount ?> item)" class="position-relative overflow-visible btn btn-pt btn-pt-icon border-charcoal-soft text-decoration-none">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 20px;">shopping_bag</span>
             <span id="header-cart-badge"
                   data-component-id="badge-numeric"
                   data-component-type="badge"
@@ -204,7 +204,7 @@ $subNavItems = [
                   data-bs-target="#mobile-nav-offcanvas"
                   aria-controls="mobile-nav-offcanvas"
                   aria-label="Buka menu navigasi">
-            <span class="material-symbols-outlined text-headline-sm">menu</span>
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 22px;">menu</span>
           </button>
         </div>
 
