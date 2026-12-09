@@ -9,6 +9,10 @@ $routes->get('catalog/grid', 'CatalogController::grid');
 $routes->get('item/(:segment)', 'ItemController::show/$1');
 
 // Auth routes
+$routes->get('login', 'AuthController::loginRedirect');
+$routes->get('register', 'AuthController::registerRedirect');
+$routes->post('auth/login', 'AuthController::loginWithEmail');
+$routes->post('auth/register', 'AuthController::registerWithEmail');
 $routes->get('auth/google', 'AuthController::google');
 $routes->get('auth/google/callback', 'AuthController::callback');
 $routes->post('logout', 'AuthController::logout');

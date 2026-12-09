@@ -19,6 +19,7 @@ class UserModel extends Model
         'google_id',
         'name',
         'email',
+        'password_hash',
         'avatar_url',
         'role',
     ];
@@ -29,11 +30,12 @@ class UserModel extends Model
     protected $updatedField  = 'updated_at';
 
     protected $validationRules = [
-        'google_id'  => 'required|max_length[64]',
-        'name'       => 'required|max_length[120]',
-        'email'      => 'required|valid_email|max_length[191]',
-        'avatar_url' => 'permit_empty|max_length[500]',
-        'role'       => 'in_list[buyer,admin]',
+        'google_id'     => 'permit_empty|max_length[64]',
+        'name'          => 'required|max_length[120]',
+        'email'         => 'required|valid_email|max_length[191]',
+        'password_hash' => 'permit_empty|max_length[255]',
+        'avatar_url'    => 'permit_empty|max_length[500]',
+        'role'          => 'in_list[buyer,admin]',
     ];
 
     public function findByGoogleId(string $googleId): ?array

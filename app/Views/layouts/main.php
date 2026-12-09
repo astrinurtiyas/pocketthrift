@@ -106,26 +106,59 @@
         return data;
       };
 
-      window.openLoginModal = function (redirectPath, previewItem) {
+      function setAuthModalTab(tabKey) {
+        const targetId = tabKey === 'register' ? 'tab-btn-register' : 'tab-btn-login';
+        const loginTabBtn = document.getElementById('tab-btn-login');
+        const regTabBtn = document.getElementById('tab-btn-register');
+        const targetBtn = document.getElementById(targetId);
+
+        if (targetBtn && window.bootstrap && window.bootstrap.Tab) {
+          window.bootstrap.Tab.getOrCreateInstance(targetBtn).show();
+        }
+        [loginTabBtn, regTabBtn].forEach(function (btn) {
+          if (!btn) return;
+          const isActive = btn.id === targetId;
+          btn.classList.toggle('bg-charcoal', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('border-charcoal', isActive);
+          btn.classList.toggle('bg-surface', !isActive);
+          btn.classList.toggle('text-charcoal', !isActive);
+          btn.classList.toggle('border-charcoal-soft', !isActive);
+        });
+      }
+
+      window.openLoginModal = function (redirectPath, previewItem, activeTab) {
         const modal = document.getElementById('google-login-modal');
         if (!modal) return;
+        const safeRedirect = redirectPath || (window.location.pathname + window.location.search) || '/cart';
         const cta = document.getElementById('login-modal-google-cta');
         if (cta) {
-          cta.href = <?= json_encode(site_url('auth/google')) ?> + '?redirect=' + encodeURIComponent(redirectPath || '/cart');
+          cta.href = <?= json_encode(site_url('auth/google')) ?> + '?redirect=' + encodeURIComponent(safeRedirect);
         }
+        modal.querySelectorAll('input[data-auth-redirect]').forEach(function (inp) {
+          inp.value = safeRedirect;
+        });
+
         const previewWrap = document.getElementById('login-modal-item-preview');
-        if (previewWrap && previewItem) {
-          const imgEl = document.getElementById('login-preview-img');
-          const metaEl = document.getElementById('login-preview-meta');
-          const titleEl = document.getElementById('login-preview-title');
-          const descEl = document.getElementById('login-preview-desc');
-          const priceEl = document.getElementById('login-preview-price');
-          if (imgEl && previewItem.image_url) imgEl.src = previewItem.image_url;
-          if (metaEl) metaEl.textContent = 'Ukuran ' + (previewItem.size || '') + ' · ' + (previewItem.garment_type || '');
-          if (titleEl) titleEl.textContent = previewItem.name || '';
-          if (descEl) descEl.textContent = previewItem.description || '';
-          if (priceEl) priceEl.textContent = previewItem.price_formatted || ('Rp ' + Number(previewItem.price || 0).toLocaleString('id-ID'));
-          previewWrap.classList.remove('d-none');
+        if (previewWrap) {
+          if (previewItem) {
+            const imgEl = document.getElementById('login-preview-img');
+            const metaEl = document.getElementById('login-preview-meta');
+            const titleEl = document.getElementById('login-preview-title');
+            const descEl = document.getElementById('login-preview-desc');
+            const priceEl = document.getElementById('login-preview-price');
+            if (imgEl && previewItem.image_url) imgEl.src = previewItem.image_url;
+            if (metaEl) metaEl.textContent = 'Ukuran ' + (previewItem.size || '') + ' · ' + (previewItem.garment_type || '');
+            if (titleEl) titleEl.textContent = previewItem.name || '';
+            if (descEl) descEl.textContent = previewItem.description || '';
+            if (priceEl) priceEl.textContent = previewItem.price_formatted || ('Rp ' + Number(previewItem.price || 0).toLocaleString('id-ID'));
+            previewWrap.classList.remove('d-none');
+          } else {
+            previewWrap.classList.add('d-none');
+          }
+        }
+        if (activeTab === 'register' || activeTab === 'login') {
+          setAuthModalTab(activeTab);
         }
         if (window.bootstrap && window.bootstrap.Modal) {
           window.bootstrap.Modal.getOrCreateInstance(modal).show();
@@ -217,10 +250,32 @@
         }
       });
 
+      document.addEventListener('click', function (e) {
+        const toggleBtn = e.target.closest('[data-toggle-password]');
+        if (toggleBtn) {
+          const targetId = toggleBtn.getAttribute('data-toggle-password');
+          const inp = targetId ? document.getElementById(targetId) : null;
+          if (inp) {
+            const isPwd = inp.type === 'password';
+            inp.type = isPwd ? 'text' : 'password';
+            const icon = toggleBtn.querySelector('.material-symbols-outlined');
+            if (icon) icon.textContent = isPwd ? 'visibility_off' : 'visibility';
+          }
+          return;
+        }
+      });
+
+      document.addEventListener('shown.bs.tab', function (e) {
+        if (e.target && (e.target.id === 'tab-btn-login' || e.target.id === 'tab-btn-register')) {
+          setAuthModalTab(e.target.id === 'tab-btn-register' ? 'register' : 'login');
+        }
+      });
+
       document.addEventListener('DOMContentLoaded', function () {
         window.syncWishlistButtons();
         const autoModal = document.getElementById('google-login-modal');
         if (autoModal && autoModal.getAttribute('data-auto-open') === '1' && window.bootstrap && window.bootstrap.Modal) {
+          setAuthModalTab(autoModal.getAttribute('data-auth-tab') || 'login');
           window.bootstrap.Modal.getOrCreateInstance(autoModal).show();
         }
       });
