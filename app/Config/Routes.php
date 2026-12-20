@@ -38,9 +38,20 @@ $routes->group('', ['filter' => 'auth'], static function (RouteCollection $route
     $routes->get('orders/(:segment)/proof', 'OrderController::proof/$1');
 });
 
-// Admin area (authenticated + role=admin via 'admin' filter)
+// Admin authentication (outside protected 'admin' group)
+$routes->get('admin/login', 'Admin\AuthController::loginForm');
+$routes->post('admin/login', 'Admin\AuthController::login');
+
+// Admin area (separate admin session via 'admin' filter)
 $routes->group('admin', ['filter' => 'admin', 'namespace' => 'App\Controllers\Admin'], static function (RouteCollection $routes): void {
     $routes->get('/', 'DashboardController::index');
+    $routes->post('logout', 'AuthController::logout');
+    $routes->get('account', 'AuthController::account');
+    $routes->post('account/password', 'AuthController::updatePassword');
+
+    $routes->get('reports', 'ReportController::index');
+    $routes->get('reports/data', 'ReportController::data');
+    $routes->get('reports/export', 'ReportController::export');
 
     $routes->get('products', 'ProductController::index');
     $routes->get('products/(:num)/json', 'ProductController::showJson/$1');
@@ -49,6 +60,7 @@ $routes->group('admin', ['filter' => 'admin', 'namespace' => 'App\Controllers\Ad
     $routes->post('products/(:num)/delete', 'ProductController::delete/$1');
 
     $routes->get('orders', 'OrderController::index');
+    $routes->get('orders/(:segment)/proof', 'OrderController::proof/$1');
     $routes->post('orders/(:num)/ship', 'OrderController::ship/$1');
     $routes->post('orders/(:num)/complete', 'OrderController::complete/$1');
 

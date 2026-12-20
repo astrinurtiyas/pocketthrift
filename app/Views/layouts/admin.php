@@ -1,5 +1,5 @@
 <?php
-$authUser       = session()->get('user') ?? [];
+$adminSession   = session()->get('admin') ?? [];
 $activeAdminNav = $activeAdminNav ?? 'overview';
 $stats          = $stats ?? [];
 ?>
@@ -8,6 +8,7 @@ $stats          = $stats ?? [];
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
   <meta name="csrf-token" content="<?= csrf_hash() ?>">
   <meta name="csrf-header" content="<?= csrf_header() ?>">
   <title><?= esc($title ?? 'Admin Console — PocketThrift') ?></title>
@@ -24,7 +25,8 @@ $stats          = $stats ?? [];
   <aside id="admin-sidebar-offcanvas"
          tabindex="-1"
          aria-labelledby="admin-sidebar-label"
-         class="offcanvas-lg offcanvas-start pt-admin-sidebar d-flex flex-column">
+         class="offcanvas-lg offcanvas-start pt-admin-sidebar bg-charcoal text-white d-flex flex-column d-print-none"
+         style="background-color: #141414; color: #FFFFFF;">
 
     <!-- ADMIN LOGO HEADER -->
     <div class="px-4 d-flex align-items-center justify-content-between border-bottom border-white border-opacity-10" style="height: 80px;">
@@ -60,6 +62,15 @@ $stats          = $stats ?? [];
         <span class="text-mono-sm bg-accent text-charcoal px-1 fw-bold">LIVE</span>
       </a>
 
+      <a id="nav-btn-reports"
+         href="<?= site_url('admin/reports') ?>"
+         class="admin-nav-item pt-admin-nav-link text-label-md text-uppercase fw-bold <?= $activeAdminNav === 'reports' ? 'is-active' : '' ?>">
+        <div class="d-flex align-items-center gap-3">
+          <span class="material-symbols-outlined text-body-lg">bar_chart</span>
+          <span>Laporan</span>
+        </div>
+      </a>
+
       <a id="nav-btn-products"
          href="<?= site_url('admin/products') ?>"
          class="admin-nav-item pt-admin-nav-link text-label-md text-uppercase fw-bold <?= $activeAdminNav === 'products' ? 'is-active' : '' ?>">
@@ -90,44 +101,53 @@ $stats          = $stats ?? [];
         <span class="text-mono-sm text-white text-opacity-75"><?= esc((string) ($stats['totalCategories'] ?? 0)) ?></span>
       </a>
 
+      <a id="nav-btn-account"
+         href="<?= site_url('admin/account') ?>"
+         class="admin-nav-item pt-admin-nav-link text-label-md text-uppercase fw-bold <?= $activeAdminNav === 'account' ? 'is-active' : '' ?>">
+        <div class="d-flex align-items-center gap-3">
+          <span class="material-symbols-outlined text-body-lg">manage_accounts</span>
+          <span>Account</span>
+        </div>
+      </a>
+
       <div class="pt-4 pb-2">
         <div class="border-top border-white border-opacity-10 mx-2"></div>
       </div>
 
-      <div class="px-3 py-1 text-mono-sm text-uppercase text-white text-opacity-50">
+      <div class="px-3 py-1 text-mono-sm text-uppercase text-white text-opacity-75">
         Storefront Shortcuts
       </div>
 
-      <a href="<?= site_url('catalog') ?>" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center gap-3 px-3 py-2 text-label-sm text-uppercase fw-semibold text-white text-opacity-75 text-decoration-none">
+      <a href="<?= site_url('catalog') ?>" target="_blank" rel="noopener noreferrer" class="pt-admin-shortcut-link text-label-sm text-uppercase fw-semibold">
         <span class="material-symbols-outlined text-body-lg">open_in_new</span>
         <span>View Live Catalog</span>
       </a>
 
-      <a href="<?= site_url('/') ?>" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center gap-3 px-3 py-2 text-label-sm text-uppercase fw-semibold text-white text-opacity-75 text-decoration-none">
+      <a href="<?= site_url('/') ?>" target="_blank" rel="noopener noreferrer" class="pt-admin-shortcut-link text-label-sm text-uppercase fw-semibold">
         <span class="material-symbols-outlined text-body-lg">storefront</span>
         <span>View Live Home</span>
       </a>
     </nav>
 
     <!-- ADMIN FOOTER ACCOUNT -->
-    <div class="p-3 border-top border-white border-opacity-10 bg-white bg-opacity-10 d-flex align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 overflow-hidden">
+    <div class="p-3 border-top border-white border-opacity-25 d-flex align-items-center justify-content-between gap-2" style="background-color: #1E1E1E;">
+      <a href="<?= site_url('admin/account') ?>" class="d-flex align-items-center gap-2 overflow-hidden text-decoration-none">
         <div class="rounded-circle bg-accent text-charcoal fw-bold d-flex align-items-center justify-content-center text-label-sm flex-shrink-0" style="width: 32px; height: 32px;">
-          HQ
+          <?= esc(strtoupper(substr((string) ($adminSession['name'] ?? 'AD'), 0, 2))) ?>
         </div>
         <div class="overflow-hidden">
           <div class="fw-bold text-label-sm text-white text-uppercase text-truncate">
-            <?= esc($authUser['name'] ?? 'Vault Master') ?>
+            <?= esc($adminSession['name'] ?? 'Admin') ?>
           </div>
-          <div class="text-mono-sm text-white text-opacity-50 text-truncate">
-            <?= esc($authUser['email'] ?? 'admin@pocketthrift.id') ?>
+          <div class="text-mono-sm text-accent text-truncate">
+            @<?= esc($adminSession['username'] ?? '-') ?>
           </div>
         </div>
-      </div>
-      <form action="<?= site_url('logout') ?>" method="POST">
+      </a>
+      <form action="<?= site_url('admin/logout') ?>" method="POST">
         <?= csrf_field() ?>
-        <button type="submit" class="btn btn-sm text-white text-opacity-75 font-mono-pt text-label-sm text-uppercase px-2 py-1 border border-white border-opacity-25 rounded-0" title="Sign out">
-          Exit
+        <button type="submit" class="btn btn-sm text-white fw-bold font-mono-pt text-label-sm text-uppercase px-2 py-1 border border-white border-opacity-50 rounded-0" title="Logout admin">
+          Logout
         </button>
       </form>
     </div>
@@ -137,7 +157,7 @@ $stats          = $stats ?? [];
   <div class="flex-grow-1 d-flex flex-column overflow-x-hidden">
 
     <!-- TOP ADMIN TOOLBAR -->
-    <header class="pt-sticky-header bg-white border-bottom border-charcoal-soft px-3 px-lg-4 d-flex align-items-center justify-content-between gap-3" style="height: 76px;">
+    <header class="pt-sticky-header bg-white border-bottom border-charcoal-soft px-3 px-lg-4 d-flex align-items-center justify-content-between gap-3 d-print-none" style="height: 76px;">
       <div class="d-flex align-items-center gap-3 overflow-hidden">
         <button type="button"
                 id="btn-admin-sidebar-toggle"

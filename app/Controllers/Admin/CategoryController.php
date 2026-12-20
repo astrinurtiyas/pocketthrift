@@ -11,7 +11,13 @@ class CategoryController extends BaseAdminController
     public function index(): string
     {
         $categories = model(CategoryModel::class)
-            ->select('categories.*, COUNT(items.id) AS total_items')
+            ->select("
+                categories.*,
+                COUNT(items.id) AS total_items,
+                SUM(CASE WHEN items.status = 'available' THEN 1 ELSE 0 END) AS available_count,
+                SUM(CASE WHEN items.status = 'booked' THEN 1 ELSE 0 END) AS booked_count,
+                SUM(CASE WHEN items.status = 'sold' THEN 1 ELSE 0 END) AS sold_count
+            ", false)
             ->join('items', 'items.category_id = categories.id', 'left')
             ->groupBy('categories.id')
             ->orderBy('categories.id', 'ASC')

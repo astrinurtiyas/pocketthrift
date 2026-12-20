@@ -84,7 +84,7 @@ $needsRefundCount = (int) ($stats['needsRefundOrders'] ?? 0);
           $ordItems       = $order['items'] ?? [];
           $status         = (string) $order['status'];
           $hasProof       = ! empty($order['payment_proof_path']);
-          $proofUrl       = $hasProof ? site_url('orders/' . urlencode($order['order_number']) . '/proof') : '';
+          $proofUrl       = $hasProof ? site_url('admin/orders/' . urlencode($order['order_number']) . '/proof') : '';
           $proofName      = $hasProof ? basename((string) $order['payment_proof_path']) : '';
           $isPdfProof     = $hasProof && str_ends_with(strtolower($proofName), '.pdf');
           $buyerName      = $order['recipient_name'] ?: ($order['user_name'] ?? 'Buyer');
@@ -106,7 +106,7 @@ $needsRefundCount = (int) ($stats['needsRefundOrders'] ?? 0);
               default                          => 'bg-surface text-charcoal border-charcoal-soft',
           };
           ?>
-          <tr>
+          <tr id="order-<?= esc($order['order_number']) ?>">
             <td class="py-3 px-3 text-nowrap">
               <div class="font-mono-pt fw-bold text-mono-sm text-charcoal">#<?= esc($order['order_number']) ?></div>
               <div class="text-mono-sm text-gray-pt"><?= esc(date('d M, H:i', strtotime((string) $order['created_at']))) ?> WIB</div>

@@ -169,13 +169,12 @@ class OrderController extends BaseController
 
     /**
      * Serve uploaded payment proof privately from writable/uploads/proofs/
-     * ONLY to the order owner or an admin user (403 otherwise).
+     * ONLY to the order owner (403 otherwise). Admins use /admin/orders/{no}/proof.
      */
     public function proof(string $orderNumber): ResponseInterface
     {
-        $user    = session()->get('user');
-        $userId  = (int) ($user['id'] ?? 0);
-        $isAdmin = ($user['role'] ?? '') === UserModel::ROLE_ADMIN;
+        $user   = session()->get('user');
+        $userId = (int) ($user['id'] ?? 0);
 
         $order = model(OrderModel::class)->where('order_number', $orderNumber)->first();
 
@@ -183,7 +182,7 @@ class OrderController extends BaseController
             return $this->response->setStatusCode(404)->setBody('Not found');
         }
 
-        if (! $isAdmin && (int) $order['user_id'] !== $userId) {
+        if ((int) $order['user_id'] !== $userId) {
             return $this->response->setStatusCode(403)->setBody('Forbidden');
         }
 

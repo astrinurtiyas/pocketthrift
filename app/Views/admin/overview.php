@@ -91,6 +91,29 @@ $needsRefundCount = (int) ($stats['needsRefundOrders'] ?? count($needsRefundList
 
 </section>
 
+<!-- COMPACT MONTH-TO-DATE REPORT CARD -->
+<?php $mtd = $monthToDate ?? ['revenue' => 0, 'paid_orders' => 0]; ?>
+<section aria-label="Ringkasan laporan bulan ini" class="bg-white border border-2 border-charcoal p-3 p-md-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+  <div class="d-flex align-items-center gap-3">
+    <div class="bg-accent text-charcoal border border-charcoal d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bar_chart</span>
+    </div>
+    <div>
+      <span class="text-mono-sm text-uppercase text-gray-pt fw-bold">Bulan Ini</span>
+      <div class="d-flex flex-wrap align-items-baseline gap-3">
+        <span class="font-mono-pt fw-bold text-headline-lg text-charcoal"><?= esc(rupiah((int) ($mtd['revenue'] ?? 0))) ?></span>
+        <span class="text-mono-sm text-charcoal">
+          <strong><?= esc((string) ($mtd['paid_orders'] ?? 0)) ?></strong> pesanan dibayar
+        </span>
+      </div>
+    </div>
+  </div>
+  <a href="<?= site_url('admin/reports?preset=this_month') ?>" class="btn btn-pt btn-pt-primary d-inline-flex align-items-center gap-2 text-label-sm text-decoration-none text-nowrap">
+    <span>Lihat Laporan Lengkap</span>
+    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+  </a>
+</section>
+
 <!-- NEEDS REFUND ALERT SECTION -->
 <?php if ($needsRefundCount > 0): ?>
 <section aria-label="Orders needing refund" class="bg-white border border-2 border-charcoal">

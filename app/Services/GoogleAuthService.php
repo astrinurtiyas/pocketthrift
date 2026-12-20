@@ -95,38 +95,60 @@ class GoogleAuthService
         $oauth2   = new Oauth2($client);
         $userInfo = $oauth2->userinfo->get();
 
-        $googleId  = trim((string) $userInfo->id);
-        $email     = strtolower(trim((string) $userInfo->email));
-        $name      = trim((string) ($userInfo->name ?: $email));
-        $avatarUrl = $userInfo->picture ? (string) $userInfo->picture : null;
+        $googleId      = trim((string) $userInfo->id);
+        $email         = strtolower(trim((string) $userInfo->email));
+        $name          = trim((string) ($userInfo->name ?: $email));
+        $avatarUrl     = $userInfo->picture ? (string) $userInfo->picture : null;
+        $emailVerified = $userInfo->verifiedEmail === true;
 
         if ($googleId === '' || $email === '') {
             throw new RuntimeException('Google profile did not include a valid ID and email.');
         }
 
-        return $this->upsertUser($googleId, $name, $email, $avatarUrl);
+        if (! $emailVerified) {
+            throw new \DomainException('Email akun Google kamu belum terverifikasi. Verifikasi email di Google terlebih dahulu sebelum masuk.');
+        }
+
+        return $this->upsertUser($googleId, $name, $email, $avatarUrl, $emailVerified);
     }
 
     /**
-     * Upsert user by google_id (falling back to email) and assign role from ADMIN_EMAILS.
+     * Upsert buyer user by google_id (falling back to email).
+     * Never assigns admin role. When linking a verified Google login to an existing
+     * email-only row that has a password_hash, clears password_hash to prevent pre-hijacking.
      */
-    public function upsertUser(string $googleId, string $name, string $email, ?string $avatarUrl): array
-    {
+    public function upsertUser(
+        string $googleId,
+        string $name,
+        string $email,
+        ?string $avatarUrl,
+        bool $emailVerified = true
+    ): array {
+        if (! $emailVerified) {
+            throw new \DomainException('Email akun Google kamu belum terverifikasi. Verifikasi email di Google terlebih dahulu sebelum masuk.');
+        }
+
         $userModel = model(UserModel::class);
         $email     = strtolower(trim($email));
-        $role      = $this->resolveRole($email);
 
-        $existing = $userModel->findByGoogleId($googleId) ?? $userModel->findByEmail($email);
+        $byGoogleId = $userModel->findByGoogleId($googleId);
+        $existing   = $byGoogleId ?? $userModel->findByEmail($email);
 
         $payload = [
             'google_id'  => $googleId,
             'name'       => mb_substr($name, 0, 120),
             'email'      => $email,
             'avatar_url' => $avatarUrl,
-            'role'       => $role,
+            'role'       => UserModel::ROLE_BUYER,
         ];
 
         if ($existing) {
+            // Account pre-hijacking protection: if matching by email on a row with no google_id
+            // and a pre-set password_hash, clear the password_hash now that Google proved ownership.
+            if ($byGoogleId === null && empty($existing['google_id']) && ! empty($existing['password_hash'])) {
+                $payload['password_hash'] = null;
+            }
+
             $userModel->update((int) $existing['id'], $payload);
 
             return $userModel->find((int) $existing['id']) ?? array_merge($existing, $payload);
@@ -135,17 +157,5 @@ class GoogleAuthService
         $newId = (int) $userModel->insert($payload, true);
 
         return $userModel->find($newId) ?? array_merge(['id' => $newId], $payload);
-    }
-
-    public function resolveRole(string $email): string
-    {
-        $adminList = array_filter(array_map(
-            static fn (string $e): string => strtolower(trim($e)),
-            explode(',', (string) env('ADMIN_EMAILS', ''))
-        ));
-
-        return in_array(strtolower(trim($email)), $adminList, true)
-            ? UserModel::ROLE_ADMIN
-            : UserModel::ROLE_BUYER;
     }
 }

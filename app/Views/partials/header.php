@@ -4,7 +4,6 @@ $cartItems  = session()->get('cart') ?? [];
 $cartCount  = is_array($cartItems) ? count($cartItems) : 0;
 $activeNav  = $activeNav ?? '';
 $searchTerm = $searchTerm ?? '';
-$isAdmin    = is_array($authUser) && (($authUser['role'] ?? '') === 'admin');
 
 // Determine dynamic active sub-navigation item from current route & query parameters
 $req        = service('request');
@@ -158,14 +157,6 @@ $subNavItems = [
                     <span>Pesanan Saya</span>
                   </a>
                 </li>
-                <?php if ($isAdmin): ?>
-                  <li>
-                    <a class="dropdown-item text-label-md py-2 d-flex align-items-center gap-2" href="<?= site_url('admin') ?>">
-                      <span class="material-symbols-outlined text-body-md">admin_panel_settings</span>
-                      <span>Admin Console</span>
-                    </a>
-                  </li>
-                <?php endif; ?>
                 <li><hr class="dropdown-divider my-1"></li>
                 <li class="px-2 py-1">
                   <form action="<?= site_url('logout') ?>" method="POST">
@@ -294,11 +285,6 @@ $subNavItems = [
           <a href="<?= site_url('orders') ?>" class="text-label-lg text-uppercase fw-bold text-decoration-none py-2 border-bottom border-charcoal-soft <?= $activeNav === 'orders' ? 'text-charcoal' : 'text-gray-pt' ?>">
             Pesanan Saya
           </a>
-          <?php if ($isAdmin): ?>
-            <a href="<?= site_url('admin') ?>" class="text-label-lg text-uppercase fw-bold text-decoration-none py-2 border-bottom border-charcoal-soft text-charcoal">
-              Admin Console
-            </a>
-          <?php endif; ?>
         <?php endif; ?>
       </nav>
     </div>

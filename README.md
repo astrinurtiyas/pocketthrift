@@ -58,7 +58,6 @@ Copy `.env.example` to `.env` and configure the following keys (never commit `.e
 | `GOOGLE_CLIENT_ID` | *(from Google Cloud)* | Google OAuth 2.0 Client ID |
 | `GOOGLE_CLIENT_SECRET` | *(from Google Cloud)* | Google OAuth 2.0 Client Secret |
 | `GOOGLE_REDIRECT_URI` | `http://localhost:8080/auth/google/callback` | Exact OAuth callback URI |
-| `ADMIN_EMAILS` | `admin@pocketthrift.id` | Comma-separated email allowlist promoted to `admin` on Google login |
 | `STOCK_LOCK_MINUTES` | `15` | Checkout reservation lock duration in minutes |
 | `SHIPPING_FLAT_FEE` | `18000` | Flat domestic shipping fee in integer Rupiah |
 | `MIDTRANS_SERVER_KEY` | `SB-Mid-server-...` | Midtrans Server Key (**server-side only**; never exposed to views/JS/logs) |
@@ -124,12 +123,82 @@ Midtrans webhooks cannot reach `http://localhost:8080` directly. PocketThrift su
 
 ---
 
-## 5. Creating the First Admin Account
+## 5. Admin Authentication, Routes & Reports
 
-PocketThrift assigns roles automatically on Google sign-in:
-1. Add your Google email address to `ADMIN_EMAILS` in `.env` (comma-separated for multiple admins, e.g. `ADMIN_EMAILS = you@gmail.com,ops@pocketthrift.id`).
-2. Sign in once via **Login with Google** (`GET /auth/google`).
-3. Your user row in `users` is automatically upserted with `role = 'admin'`, unlocking `/admin`, `/admin/products`, `/admin/orders`, and `/admin/categories`.
+### A. How Admin Login Works
+Admin rights **no longer depend on buyer emails** (`users.role` is always `buyer`, and registering with any email or Google account never grants admin access). Admins live in a dedicated `admins` table and authenticate with a username + password at `/admin/login` using an isolated `session('admin')` key (separate from `session('user')` and the buyer cart).
+
+Protections built into `AdminAuthService` & `AdminFilter`:
+- Session ID regenerated on login, logout, and password change; `Cache-Control: no-store` on all admin responses.
+- Cookies use `HttpOnly`, `SameSite=Lax`, and `Secure` automatically when `CI_ENVIRONMENT=production`.
+- Idle timeout: **60 minutes**; absolute lifetime: **8 hours**; DB `is_active` re-checked on every request.
+- Account lockout: **5 consecutive failures** lock the account for **15 minutes**.
+- IP throttle: max **10 login attempts per minute per IP** (HTTP `429`).
+- Constant-ish timing dummy `password_verify()` and identical generic error (`Username atau password salah`) for wrong password, unknown username, inactive account, and locked account.
+- Passwords are never logged, echoed, or hard-coded.
+
+### B. Creating & Managing Admin Accounts
+First run migrations, then create your first admin interactively:
+
+```bash
+php spark migrate
+php spark admin:create [username]
+```
+
+Password rules: **12–72 characters** (typed twice interactively; on Windows terminals without hidden input, CLI prints a warning that typing is visible).
+
+Other admin CLI commands:
+- `php spark admin:list` — list all admin accounts (`username`, `name`, `active`, `last login`)
+- `php spark admin:reset-password {username}` — reset an admin password and clear lockout
+- `php spark admin:disable {username}` / `php spark admin:enable {username}` — disable or re-enable an admin account
+
+### C. Admin Routes & Filters
+| Method | Route | Handler | Before Filters | After Filters |
+| --- | --- | --- | --- | --- |
+| `GET` | `/admin/login` | `Admin\AuthController::loginForm` | `csrf` | `securityheaders` |
+| `POST` | `/admin/login` | `Admin\AuthController::login` | `csrf` | `securityheaders` |
+| `POST` | `/admin/logout` | `Admin\AuthController::logout` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `GET` | `/admin` | `Admin\DashboardController::index` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `GET` | `/admin/account` | `Admin\AuthController::account` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `POST` | `/admin/account/password` | `Admin\AuthController::updatePassword` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `GET` | `/admin/reports` | `Admin\ReportController::index` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `GET` | `/admin/reports/data` | `Admin\ReportController::data` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `GET` | `/admin/reports/export` | `Admin\ReportController::export` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `GET` | `/admin/products` | `Admin\ProductController::index` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `GET` | `/admin/products/{id}/json` | `Admin\ProductController::showJson` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `POST` | `/admin/products` | `Admin\ProductController::create` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `POST` | `/admin/products/{id}/update` | `Admin\ProductController::update` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `POST` | `/admin/products/{id}/delete` | `Admin\ProductController::delete` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `GET` | `/admin/orders` | `Admin\OrderController::index` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `GET` | `/admin/orders/{order_number}/proof` | `Admin\OrderController::proof` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `POST` | `/admin/orders/{id}/ship` | `Admin\OrderController::ship` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `POST` | `/admin/orders/{id}/complete` | `Admin\OrderController::complete` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `GET` | `/admin/categories` | `Admin\CategoryController::index` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `POST` | `/admin/categories` | `Admin\CategoryController::create` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `POST` | `/admin/categories/{id}/update` | `Admin\CategoryController::update` | `csrf`, `admin` | `admin`, `securityheaders` |
+| `POST` | `/admin/categories/{id}/delete` | `Admin\CategoryController::delete` | `csrf`, `admin` | `admin`, `securityheaders` |
+
+*(Guests and logged-in buyers accessing any protected `/admin/*` route are redirected to `/admin/login`; AJAX/JSON requests receive HTTP `401` with `loginUrl: /admin/login` and a fresh `csrf` token.)*
+
+### D. Order Reports & CSV Export
+Definitions enforced centrally in `app/Services/ReportService.php`:
+- **Timezone**: `Asia/Jakarta` (WIB).
+- **Paid orders**: `status IN ('order_created', 'shipped', 'completed')`.
+- **Revenue**: `SUM(orders.total)` of paid orders only (integer Rupiah formatted as `Rp 185.000`).
+- **Excluded from revenue**: `awaiting_payment`, `cancelled`, and `expired` (shown in separate counters).
+- **Single reference date field**: `COALESCE(orders.confirmed_at, orders.paid_at, orders.created_at)` for all KPIs, trends, breakdowns, table rows, and CSV exports.
+- **Items sold**: count of `order_items` in paid orders; rankings are by **category** and **style** (all items are 1-of-1).
+- **Trend granularity**: daily by default; automatically grouped weekly when the selected range exceeds **92 days** (max allowed range: **366 days**).
+- **CSV export (`GET /admin/reports/export`)**: streamed in chunks of 500 rows, filename `laporan-pesanan-YYYYMMDD-YYYYMMDD.csv`, **UTF-8 with BOM**, delimiter `;` (Indonesian Excel default), formula-injection cells (`=`, `+`, `-`, `@`, `\t`, `\r`) prefixed with `'`, never includes payment proof paths, passwords, or tokens. Columns:
+  `order_number;tanggal;pembeli;email;nama_penerima;kota;provinsi;item;kategori;jumlah_item;subtotal;ongkir;total;metode_bayar;status;kurir;nomor_resi`
+
+### E. Production Hardening Notes
+- Serve exclusively over **HTTPS** (`app.forceGlobalSecureRequests = true`).
+- Set `CI_ENVIRONMENT = production` so session/CSRF cookies automatically enable the **`Secure`** flag (`Cookie::$secure = (ENVIRONMENT === 'production')`) and stack traces stay hidden.
+- Choose a **long, unique admin password** (12–72 chars) per operator via `php spark admin:create`.
+- **Never commit `.env`** (already listed in `.gitignore`); keep `.env.example` free of real keys.
+- Schedule regular **MySQL database backups** (including `orders`, `order_items`, `items`, `admins`, and `payment_notifications`) and back up `public/uploads/items/` + `writable/uploads/proofs/`.
+- Keep `app/Views/admin/*` non-indexed (`<meta name="robots" content="noindex,nofollow">`).
 
 ---
 

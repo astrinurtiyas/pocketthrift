@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Models\OrderItemModel;
 use App\Models\OrderModel;
+use App\Services\ReportService;
 use App\Services\StockLockService;
 
 class DashboardController extends BaseAdminController
@@ -33,6 +34,7 @@ class DashboardController extends BaseAdminController
         unset($ord);
 
         $needsRefundOrders = $orderModel->getByStatus('needs_refund');
+        $monthToDate       = (new ReportService())->getMonthToDateSummary();
 
         return view('admin/overview', [
             'title'               => 'Admin Overview — PocketThrift Vault',
@@ -40,6 +42,7 @@ class DashboardController extends BaseAdminController
             'stats'               => $stats,
             'ordersNeedingAction' => $ordersNeedingAction,
             'needsRefundOrders'   => $needsRefundOrders,
+            'monthToDate'         => $monthToDate,
         ]);
     }
 }
