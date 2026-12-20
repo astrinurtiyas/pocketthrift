@@ -955,3 +955,49 @@
     text-decoration: none !important;
   }
 }
+
+/* FIX FINAL: AUTH MODAL TABS CONTRAST */
+#auth-modal-tabs .nav-link {
+    background-color: #EEEEEE !important;
+    color: #141414 !important;
+    -webkit-text-fill-color: #141414 !important;
+    border: 1px solid #DEE0E2 !important;
+    opacity: 1 !important;
+}
+
+/* TAB AKTIF */
+#auth-modal-tabs .nav-link.active,
+#auth-modal-tabs .nav-link[aria-selected="true"],
+#auth-modal-tabs .nav-item.show .nav-link {
+    background-color: #141414 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border-color: #141414 !important;
+    opacity: 1 !important;
+}
+
+/* TAB TIDAK AKTIF */
+#auth-modal-tabs .nav-link:not(.active):not([aria-selected="true"]) {
+    background-color: #EEEEEE !important;
+    color: #141414 !important;
+    -webkit-text-fill-color: #141414 !important;
+}
+
+/* HOVER DAN FOCUS */
+#auth-modal-tabs .nav-link:not(.active):not([aria-selected="true"]):hover,
+#auth-modal-tabs .nav-link:not(.active):not([aria-selected="true"]):focus {
+    background-color: #E0E0E0 !important;
+    color: #141414 !important;
+    -webkit-text-fill-color: #141414 !important;
+    border-color: #141414 !important;
+}
+
+/* TAB AKTIF SAAT HOVER */
+#auth-modal-tabs .nav-link.active:hover,
+#auth-modal-tabs .nav-link.active:focus,
+#auth-modal-tabs .nav-link[aria-selected="true"]:hover,
+#auth-modal-tabs .nav-link[aria-selected="true"]:focus {
+    background-color: #141414 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
