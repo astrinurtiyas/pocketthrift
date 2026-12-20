@@ -159,6 +159,7 @@ $isRegisterTab = $activeTab === 'register';
                          class="form-control bg-surface text-body-sm <?= $isLoginTab && isset($authErrors['password']) ? 'is-invalid' : '' ?>"
                          placeholder="Masukkan kata sandi"
                          autocomplete="current-password"
+                         maxlength="72"
                          required>
                   <button type="button"
                           class="btn btn-pt btn-pt-outline border-charcoal-soft px-2"
@@ -231,6 +232,7 @@ $isRegisterTab = $activeTab === 'register';
                          class="form-control bg-surface text-body-sm <?= $isRegisterTab && isset($authErrors['password']) ? 'is-invalid' : '' ?>"
                          placeholder="Minimal 8 karakter"
                          minlength="8"
+                         maxlength="72"
                          autocomplete="new-password"
                          required>
                   <button type="button"
@@ -254,6 +256,7 @@ $isRegisterTab = $activeTab === 'register';
                          class="form-control bg-surface text-body-sm <?= $isRegisterTab && isset($authErrors['password_confirm']) ? 'is-invalid' : '' ?>"
                          placeholder="Ulangi kata sandi"
                          minlength="8"
+                         maxlength="72"
                          autocomplete="new-password"
                          required>
                   <button type="button"

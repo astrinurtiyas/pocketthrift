@@ -157,16 +157,16 @@ final class OrderServiceFeatureTest extends CIUnitTestCase
             ],
         ];
 
-        // Guest gets redirected to login modal on protected routes
-        $this->get('/admin')->assertRedirect();
+        // Guest gets redirected to admin login on /admin and to buyer login modal on /orders
+        $this->get('/admin')->assertRedirectTo('/admin/login');
         $this->get('/orders')->assertRedirect();
         $this->get('/orders/' . $res['order_number'] . '/proof')->assertRedirect();
 
-        // Non-admin buyer gets 403 on all /admin URLs and on another buyer's proof, and 404 on another buyer's order page
-        $this->withSession($session)->get('/admin')->assertStatus(403);
-        $this->withSession($session)->get('/admin/products')->assertStatus(403);
-        $this->withSession($session)->get('/admin/orders')->assertStatus(403);
-        $this->withSession($session)->get('/admin/categories')->assertStatus(403);
+        // Buyer is redirected to /admin/login on all /admin URLs, gets 403 on another buyer's proof, and 404 on another buyer's order page
+        $this->withSession($session)->get('/admin')->assertRedirectTo('/admin/login');
+        $this->withSession($session)->get('/admin/products')->assertRedirectTo('/admin/login');
+        $this->withSession($session)->get('/admin/orders')->assertRedirectTo('/admin/login');
+        $this->withSession($session)->get('/admin/categories')->assertRedirectTo('/admin/login');
         $this->withSession($session)->get('/orders/' . $res['order_number'])->assertStatus(404);
         $this->withSession($session)->get('/orders/' . $res['order_number'] . '/proof')->assertStatus(403);
     }

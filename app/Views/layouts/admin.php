@@ -1,5 +1,5 @@
 <?php
-$authUser       = session()->get('user') ?? [];
+$adminSession   = session()->get('admin') ?? [];
 $activeAdminNav = $activeAdminNav ?? 'overview';
 $stats          = $stats ?? [];
 ?>
@@ -8,6 +8,7 @@ $stats          = $stats ?? [];
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
   <meta name="csrf-token" content="<?= csrf_hash() ?>">
   <meta name="csrf-header" content="<?= csrf_header() ?>">
   <title><?= esc($title ?? 'Admin Console — PocketThrift') ?></title>
@@ -90,6 +91,15 @@ $stats          = $stats ?? [];
         <span class="text-mono-sm text-white text-opacity-75"><?= esc((string) ($stats['totalCategories'] ?? 0)) ?></span>
       </a>
 
+      <a id="nav-btn-account"
+         href="<?= site_url('admin/account') ?>"
+         class="admin-nav-item pt-admin-nav-link text-label-md text-uppercase fw-bold <?= $activeAdminNav === 'account' ? 'is-active' : '' ?>">
+        <div class="d-flex align-items-center gap-3">
+          <span class="material-symbols-outlined text-body-lg">manage_accounts</span>
+          <span>Account</span>
+        </div>
+      </a>
+
       <div class="pt-4 pb-2">
         <div class="border-top border-white border-opacity-10 mx-2"></div>
       </div>
@@ -111,23 +121,23 @@ $stats          = $stats ?? [];
 
     <!-- ADMIN FOOTER ACCOUNT -->
     <div class="p-3 border-top border-white border-opacity-10 bg-white bg-opacity-10 d-flex align-items-center justify-content-between gap-2">
-      <div class="d-flex align-items-center gap-2 overflow-hidden">
+      <a href="<?= site_url('admin/account') ?>" class="d-flex align-items-center gap-2 overflow-hidden text-decoration-none">
         <div class="rounded-circle bg-accent text-charcoal fw-bold d-flex align-items-center justify-content-center text-label-sm flex-shrink-0" style="width: 32px; height: 32px;">
-          HQ
+          <?= esc(strtoupper(substr((string) ($adminSession['name'] ?? 'AD'), 0, 2))) ?>
         </div>
         <div class="overflow-hidden">
           <div class="fw-bold text-label-sm text-white text-uppercase text-truncate">
-            <?= esc($authUser['name'] ?? 'Vault Master') ?>
+            <?= esc($adminSession['name'] ?? 'Admin') ?>
           </div>
           <div class="text-mono-sm text-white text-opacity-50 text-truncate">
-            <?= esc($authUser['email'] ?? 'admin@pocketthrift.id') ?>
+            @<?= esc($adminSession['username'] ?? '-') ?>
           </div>
         </div>
-      </div>
-      <form action="<?= site_url('logout') ?>" method="POST">
+      </a>
+      <form action="<?= site_url('admin/logout') ?>" method="POST">
         <?= csrf_field() ?>
-        <button type="submit" class="btn btn-sm text-white text-opacity-75 font-mono-pt text-label-sm text-uppercase px-2 py-1 border border-white border-opacity-25 rounded-0" title="Sign out">
-          Exit
+        <button type="submit" class="btn btn-sm text-white text-opacity-75 font-mono-pt text-label-sm text-uppercase px-2 py-1 border border-white border-opacity-25 rounded-0" title="Logout admin">
+          Logout
         </button>
       </form>
     </div>

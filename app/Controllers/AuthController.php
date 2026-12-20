@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Models\UserModel;
 use App\Services\GoogleAuthService;
 use CodeIgniter\HTTP\RedirectResponse;
+use CodeIgniter\HTTP\ResponseInterface;
 
 class AuthController extends BaseController
 {
@@ -30,7 +31,7 @@ class AuthController extends BaseController
         ]);
     }
 
-    public function registerWithEmail(): RedirectResponse
+    public function registerWithEmail(): RedirectResponse|ResponseInterface
     {
         $authService    = new GoogleAuthService();
         $redirectTarget = $authService->sanitizeRedirect((string) $this->request->getPost('redirect'));
@@ -39,6 +40,18 @@ class AuthController extends BaseController
         $email           = strtolower(trim((string) $this->request->getPost('email')));
         $password        = (string) $this->request->getPost('password');
         $passwordConfirm = (string) $this->request->getPost('password_confirm');
+
+        $ip        = (string) $this->request->getIPAddress();
+        $throttler = service('throttler');
+        $bucketKey = 'buyer-register-' . sha1($ip . '|' . $email);
+
+        if ($throttler->check($bucketKey, 5, MINUTE) === false) {
+            return $this->response
+                ->setStatusCode(429)
+                ->setBody(view('errors/html/error_429', [
+                    'message' => 'Terlalu banyak percobaan pendaftaran. Silakan tunggu 1 menit sebelum mencoba lagi.',
+                ]));
+        }
 
         $errors = [];
 
@@ -54,8 +67,11 @@ class AuthController extends BaseController
             $errors['email'] = 'Alamat email terlalu panjang.';
         }
 
-        if (mb_strlen($password) < 8) {
+        $passwordLen = strlen($password);
+        if ($passwordLen < 8) {
             $errors['password'] = 'Kata sandi minimal 8 karakter.';
+        } elseif ($passwordLen > 72) {
+            $errors['password'] = 'Kata sandi maksimal 72 karakter.';
         }
 
         if ($passwordConfirm === '' || $password !== $passwordConfirm) {
@@ -74,14 +90,13 @@ class AuthController extends BaseController
             ]);
         }
 
-        $role    = $authService->resolveRole($email);
         $payload = [
             'google_id'     => null,
             'name'          => $name,
             'email'         => $email,
             'password_hash' => password_hash($password, PASSWORD_DEFAULT),
             'avatar_url'    => null,
-            'role'          => $role,
+            'role'          => UserModel::ROLE_BUYER,
         ];
 
         $newId = (int) $userModel->insert($payload, true);
@@ -92,7 +107,7 @@ class AuthController extends BaseController
         return redirect()->to($redirectTarget)->with('success', 'Akun berhasil dibuat! Selamat datang, ' . $user['name']);
     }
 
-    public function loginWithEmail(): RedirectResponse
+    public function loginWithEmail(): RedirectResponse|ResponseInterface
     {
         $authService    = new GoogleAuthService();
         $redirectTarget = $authService->sanitizeRedirect((string) $this->request->getPost('redirect'));
@@ -100,12 +115,26 @@ class AuthController extends BaseController
         $email    = strtolower(trim((string) $this->request->getPost('email')));
         $password = (string) $this->request->getPost('password');
 
+        $ip        = (string) $this->request->getIPAddress();
+        $throttler = service('throttler');
+        $bucketKey = 'buyer-login-' . sha1($ip . '|' . $email);
+
+        if ($throttler->check($bucketKey, 5, MINUTE) === false) {
+            return $this->response
+                ->setStatusCode(429)
+                ->setBody(view('errors/html/error_429', [
+                    'message' => 'Terlalu banyak percobaan masuk. Silakan tunggu 1 menit sebelum mencoba lagi.',
+                ]));
+        }
+
         $errors = [];
         if ($email === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
             $errors['email'] = 'Masukkan alamat email yang valid.';
         }
         if ($password === '') {
             $errors['password'] = 'Kata sandi wajib diisi.';
+        } elseif (strlen($password) > 72) {
+            $errors['password'] = 'Kata sandi maksimal 72 karakter.';
         }
 
         if ($errors !== []) {
@@ -183,6 +212,8 @@ class AuthController extends BaseController
 
         try {
             $user = $authService->handleCallback($code);
+        } catch (\DomainException $e) {
+            return redirect()->to('/')->with('error', $e->getMessage());
         } catch (\Throwable $e) {
             log_message('error', 'Google OAuth callback error: ' . $e->getMessage());
 

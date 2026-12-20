@@ -1,18 +1,27 @@
 <?php
 
 use App\Filters\AdminFilter;
+use App\Models\AdminModel;
 use App\Models\OrderModel;
 use App\Models\UserModel;
+use App\Services\AdminAuthService;
 use App\Services\OrderService;
 use CodeIgniter\Database\BaseConnection;
-use CodeIgniter\HTTP\IncomingRequest;
 use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\HTTP\ResponseInterface;
 use CodeIgniter\Test\CIUnitTestCase;
+use CodeIgniter\Test\DatabaseTestTrait;
 use Config\Services;
 
 final class Phase4AdminTest extends CIUnitTestCase
 {
+    use DatabaseTestTrait;
+
+    protected $migrate     = true;
+    protected $migrateOnce = false;
+    protected $refresh     = true;
+    protected $namespace   = 'App';
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -42,19 +51,29 @@ final class Phase4AdminTest extends CIUnitTestCase
         $this->assertFalse($service->canTransition(OrderModel::STATUS_EXPIRED, OrderModel::STATUS_ORDER_CREATED));
     }
 
-    public function testAdminFilterRedirectsGuestAndReturns403ForBuyerAndAllowsAdmin(): void
+    public function testAdminFilterRedirectsGuestAndBuyerToAdminLoginAndAllowsAdmin(): void
     {
+        $adminModel = model(AdminModel::class);
+        $adminId    = (int) $adminModel->insert([
+            'username'        => 'ops_admin',
+            'name'            => 'Ops Admin',
+            'password_hash'   => password_hash('ValidAdminPass123!', PASSWORD_DEFAULT),
+            'is_active'       => 1,
+            'failed_attempts' => 0,
+        ], true);
+
         $filter  = new AdminFilter();
         $request = Services::incomingrequest(null, false);
         $request->getUri()->setPath('admin/orders');
 
-        // 1. Guest -> Redirect to / with login modal flash
+        // 1. Guest -> Redirect to /admin/login
         session()->remove('user');
+        session()->remove(AdminAuthService::SESSION_KEY);
         $guestResult = $filter->before($request);
         $this->assertInstanceOf(RedirectResponse::class, $guestResult);
-        $this->assertNotNull(session()->getFlashdata('open_login_modal'));
+        $this->assertStringContainsString('/admin/login', $guestResult->getHeaderLine('Location'));
 
-        // 2. Logged-in buyer -> 403 Forbidden
+        // 2. Logged-in buyer -> Redirect to /admin/login (no longer 403)
         session()->set('user', [
             'id'    => 10,
             'name'  => 'Buyer',
@@ -62,20 +81,34 @@ final class Phase4AdminTest extends CIUnitTestCase
             'role'  => UserModel::ROLE_BUYER,
         ]);
         $buyerResult = $filter->before($request);
-        $this->assertInstanceOf(ResponseInterface::class, $buyerResult);
-        $this->assertSame(403, $buyerResult->getStatusCode());
+        $this->assertInstanceOf(RedirectResponse::class, $buyerResult);
+        $this->assertStringContainsString('/admin/login', $buyerResult->getHeaderLine('Location'));
 
-        // 3. Logged-in admin -> null (allowed)
+        // 3. Even a forged user.role=admin session must NOT bypass AdminFilter
         session()->set('user', [
-            'id'    => 1,
-            'name'  => 'Admin',
-            'email' => 'admin@pocketthrift.id',
-            'role'  => UserModel::ROLE_ADMIN,
+            'id'    => 11,
+            'name'  => 'Forged',
+            'email' => 'forged@example.com',
+            'role'  => 'admin',
+        ]);
+        $forgedResult = $filter->before($request);
+        $this->assertInstanceOf(RedirectResponse::class, $forgedResult);
+        $this->assertStringContainsString('/admin/login', $forgedResult->getHeaderLine('Location'));
+
+        // 4. Valid admin session -> null (allowed)
+        session()->remove('user');
+        $now = time();
+        session()->set(AdminAuthService::SESSION_KEY, [
+            'id'            => $adminId,
+            'username'      => 'ops_admin',
+            'name'          => 'Ops Admin',
+            'logged_in_at'  => $now,
+            'last_activity' => $now,
         ]);
         $adminResult = $filter->before($request);
         $this->assertNull($adminResult);
 
-        session()->remove('user');
+        session()->remove(AdminAuthService::SESSION_KEY);
     }
 
     public function testAdminViewsRenderCleanlyWithRealStructures(): void

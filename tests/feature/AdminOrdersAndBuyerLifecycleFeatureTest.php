@@ -1,9 +1,11 @@
 <?php
 
 use App\Database\Seeds\DatabaseSeeder;
+use App\Models\AdminModel;
 use App\Models\ItemModel;
 use App\Models\OrderModel;
 use App\Models\UserModel;
+use App\Services\AdminAuthService;
 use App\Services\MidtransService;
 use App\Services\PaymentService;
 use App\Services\StockLockService;
@@ -99,14 +101,37 @@ final class AdminOrdersAndBuyerLifecycleFeatureTest extends CIUnitTestCase
         return $payload;
     }
 
+    private function createAdminSession(string $suffix): array
+    {
+        $username = 'admin_' . strtolower($suffix);
+        $id       = (int) model(AdminModel::class)->insert([
+            'username'        => $username,
+            'name'            => 'Admin ' . $suffix,
+            'password_hash'   => password_hash('StrongAdminPass123!', PASSWORD_DEFAULT),
+            'is_active'       => 1,
+            'failed_attempts' => 0,
+        ], true);
+
+        $now = time();
+
+        return [
+            AdminAuthService::SESSION_KEY => [
+                'id'            => $id,
+                'username'      => $username,
+                'name'          => 'Admin ' . $suffix,
+                'logged_in_at'  => $now,
+                'last_activity' => $now,
+            ],
+        ];
+    }
+
     public function testFullLifecycleWithoutManualPaymentStep(): void
     {
         $buyer = $this->createUser(UserModel::ROLE_BUYER, 'e2e');
-        $admin = $this->createUser(UserModel::ROLE_ADMIN, 'e2e');
         $item  = model(ItemModel::class)->where('status', ItemModel::STATUS_AVAILABLE)->first();
 
         $buyerSession = ['user' => ['id' => (int) $buyer['id'], 'name' => $buyer['name'], 'email' => $buyer['email'], 'role' => 'buyer']];
-        $adminSession = ['user' => ['id' => (int) $admin['id'], 'name' => $admin['name'], 'email' => $admin['email'], 'role' => 'admin']];
+        $adminSession = $this->createAdminSession('e2e');
 
         // 1. Buyer locks item via checkout/start
         $startRes = $this->withSession($buyerSession)
@@ -201,7 +226,6 @@ final class AdminOrdersAndBuyerLifecycleFeatureTest extends CIUnitTestCase
     public function testAdminOverviewAndOrdersShowNeedsRefundAwaitingPaymentAndLegacyReceipt(): void
     {
         $db    = \Config\Database::connect();
-        $admin = $this->createUser(UserModel::ROLE_ADMIN, 'dash');
         $b1    = $this->createUser(UserModel::ROLE_BUYER, 'active');
         $b2    = $this->createUser(UserModel::ROLE_BUYER, 'refund');
         $b3    = $this->createUser(UserModel::ROLE_BUYER, 'legacy');
@@ -231,7 +255,7 @@ final class AdminOrdersAndBuyerLifecycleFeatureTest extends CIUnitTestCase
             'confirmed_at'       => date('Y-m-d H:i:s'),
         ]);
 
-        $adminSession = ['user' => ['id' => (int) $admin['id'], 'name' => $admin['name'], 'email' => $admin['email'], 'role' => 'admin']];
+        $adminSession = $this->createAdminSession('dash');
 
         // Overview shows Awaiting Payment, Needs Refund alert + Midtrans Dashboard instruction
         $overviewRes = $this->withSession($adminSession)->get('/admin');

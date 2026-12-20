@@ -58,7 +58,6 @@ Copy `.env.example` to `.env` and configure the following keys (never commit `.e
 | `GOOGLE_CLIENT_ID` | *(from Google Cloud)* | Google OAuth 2.0 Client ID |
 | `GOOGLE_CLIENT_SECRET` | *(from Google Cloud)* | Google OAuth 2.0 Client Secret |
 | `GOOGLE_REDIRECT_URI` | `http://localhost:8080/auth/google/callback` | Exact OAuth callback URI |
-| `ADMIN_EMAILS` | `admin@pocketthrift.id` | Comma-separated email allowlist promoted to `admin` on Google login |
 | `STOCK_LOCK_MINUTES` | `15` | Checkout reservation lock duration in minutes |
 | `SHIPPING_FLAT_FEE` | `18000` | Flat domestic shipping fee in integer Rupiah |
 | `MIDTRANS_SERVER_KEY` | `SB-Mid-server-...` | Midtrans Server Key (**server-side only**; never exposed to views/JS/logs) |
@@ -124,12 +123,18 @@ Midtrans webhooks cannot reach `http://localhost:8080` directly. PocketThrift su
 
 ---
 
-## 5. Creating the First Admin Account
+## 5. Creating Admin Accounts
 
-PocketThrift assigns roles automatically on Google sign-in:
-1. Add your Google email address to `ADMIN_EMAILS` in `.env` (comma-separated for multiple admins, e.g. `ADMIN_EMAILS = you@gmail.com,ops@pocketthrift.id`).
-2. Sign in once via **Login with Google** (`GET /auth/google`).
-3. Your user row in `users` is automatically upserted with `role = 'admin'`, unlocking `/admin`, `/admin/products`, `/admin/orders`, and `/admin/categories`.
+Admin authentication uses a dedicated `admins` table (separate from buyer Google/email accounts) and is accessible at `/admin/login`. Admin accounts can only be created via Spark CLI where you type the password interactively (minimum 12 characters, maximum 72 characters):
+
+```bash
+php spark admin:create [username]
+```
+
+Other admin management commands:
+- `php spark admin:list` — list admin accounts (`username`, `name`, `active`, `last login`)
+- `php spark admin:reset-password {username}` — reset an admin password and clear lockout
+- `php spark admin:disable {username}` / `php spark admin:enable {username}` — toggle account access
 
 ---
 
