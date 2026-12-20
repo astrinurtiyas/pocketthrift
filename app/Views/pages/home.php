@@ -28,7 +28,7 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
             <span class="text-accent border-bottom border-4 border-accent pb-1 d-inline-block">One-of-One.</span>
           </h1>
           <p class="text-body-md text-white text-opacity-75 mb-4" style="max-width: 460px;">
-            PocketThrift menghadirkan koleksi fesyen preloved pilihan di mana setiap pakaian hanya punya <strong class="text-white">1 stok saja</strong>. Tanpa kembaran, tanpa restock. Siapa cepat dia dapat — begitu pembayaran berhasil, item resmi jadi milikmu.
+            PocketThrift menghadirkan koleksi fesyen preloved pilihan di mana setiap pakaian hanya punya <strong class="text-white">1 stok saja</strong>. Tanpa kembaran, tanpa restock. Jangan Sampai Keduluan! — begitu pembayaran berhasil, item resmi jadi milikmu.
           </p>
         </div>
 
@@ -378,7 +378,7 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
   </div>
 </section>
 
-<!-- 6. POLICY & STORE INFO HIGHLIGHT (SIAPA CEPAT DIA DAPAT) -->
+<!-- 6. POLICY & STORE INFO HIGHLIGHT (Jangan Sampai Keduluan!) -->
 <section id="policy-info" class="pt-section">
   <div class="container-xl px-3 px-sm-4">
     <div class="bg-charcoal text-white p-4 p-sm-5 border border-charcoal">
@@ -387,7 +387,7 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
         <div class="col-12 col-lg-8">
           <div class="d-inline-flex align-items-center gap-2 bg-accent bg-opacity-25 border border-accent px-2 py-1 text-accent text-mono-sm text-uppercase mb-3">
             <span class="pt-ping-dot"></span>
-            <span>Aturan Belanja: Siapa Cepat Dia Dapat</span>
+            <span>Aturan Belanja: Jangan Sampai Keduluan!</span>
           </div>
           <h3 class="text-headline-lg text-uppercase text-white mb-3">
             Cara Kerja Stok 1-of-1 di PocketThrift
