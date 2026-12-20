@@ -76,7 +76,7 @@ $activeSizeLabel  = $sizeOptions[$filters['size']] ?? 'Semua Ukuran';
           Katalog Koleksi Preloved
         </h1>
         <p class="text-body-md text-gray-pt mb-0" style="max-width: 640px;">
-          Temukan seluruh koleksi preloved 1-of-1 pilihan mulai dari gaya Korean Acubi, Y2K cyber, celana kargo taktikal, hingga streetwear vintage. Hanya 1 stok per item — siapa cepat dia dapat.
+          Temukan seluruh koleksi preloved 1-of-1 pilihan mulai dari gaya Korean Acubi, Y2K cyber, celana kargo taktikal, hingga streetwear vintage. Hanya 1 stok per item — Find It. Love It. Own It..
         </p>
       </div>
 
@@ -280,7 +280,7 @@ $activeSizeLabel  = $sizeOptions[$filters['size']] ?? 'Semua Ukuran';
     <div class="d-flex align-items-center gap-2 flex-wrap">
       <span class="pt-ping-dot"></span>
       <span class="text-charcoal fw-bold text-uppercase">Status Stok Katalog:</span>
-      <span class="text-gray-pt">1 Item = 1 Stok · Sinkronisasi real-time · Siapa Cepat Dia Dapat</span>
+      <span class="text-gray-pt">1 Item = 1 Stok · Sinkronisasi real-time · Find It. Love It. Own It.</span>
     </div>
     <div class="d-flex align-items-center gap-3 text-label-sm text-gray-pt">
       <span>Tersedia: <strong class="text-charcoal fw-bold"><?= esc((string) ($statusCounts['available'] ?? 0)) ?></strong></span>

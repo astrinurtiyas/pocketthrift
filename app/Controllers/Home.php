@@ -20,7 +20,7 @@ class Home extends BaseController
 
         return view('pages/home', [
             'title'           => 'PocketThrift — Koleksi Preloved 1-of-1 Terkurasi',
-            'metaDescription' => 'Toko preloved terkurasi bergaya Korean Acubi, Y2K, dan streetwear pilihan. Setiap item hanya 1 stok — siapa cepat dia dapat.',
+            'metaDescription' => 'Toko preloved terkurasi bergaya Korean Acubi, Y2K, dan streetwear pilihan. Find It. Love It. Own It.',
             'activeNav'       => 'home',
             'categoryMap'     => $categoryMap,
             'priceCounts'     => $itemModel->getPriceTierCounts(),

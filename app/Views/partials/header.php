@@ -76,7 +76,7 @@ $subNavItems = [
     <span class="pt-ping-dot flex-shrink-0"></span>
     <span data-design-text-token="label-sm" class="text-label-sm text-truncate">Drop Kurasi 04: &quot;Neo-Subculture&quot; Sudah Rilis</span>
     <span class="text-white text-opacity-50 d-none d-md-inline">|</span>
-    <span class="text-accent d-none d-md-inline fw-bold">1 Item = 1 Stok · Siapa Cepat Dia Dapat</span>
+    <span class="text-accent d-none d-md-inline fw-bold">1 Item = 1 Stok · Find It. Love It. Own It.</span>
   </div>
   <div class="d-flex align-items-center gap-3 text-white text-opacity-75 flex-shrink-0">
     <span class="d-none d-sm-inline">Dikirim dari Jakarta &amp; Bandung</span>

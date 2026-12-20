@@ -48,7 +48,7 @@ if ($isBooked && ! empty($item['booked_until'])) {
       <?php if ($isAvailable): ?>
         <span class="d-inline-flex align-items-center gap-2 text-charcoal fw-semibold text-uppercase">
           <span class="pt-ping-dot"></span>
-          <span>Tersedia 1 Unit · Siapa Cepat Dia Dapat</span>
+          <span>Tersedia 1 Unit · Find It. Love It. Own It.</span>
         </span>
       <?php elseif ($isBooked): ?>
         <span class="d-inline-flex align-items-center gap-2 text-gray-pt fw-semibold text-uppercase">

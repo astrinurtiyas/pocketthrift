@@ -12,7 +12,7 @@
   </h1>
 
   <p class="text-body-md text-gray-pt mx-auto mb-4" style="max-width: 540px;">
-    Karena setiap koleksi PocketThrift <strong class="text-charcoal">hanya memiliki 1 stok</strong> (aturan Siapa Cepat Dia Dapat), kunci pada item pilihanmu telah dilepas kembali ke katalog agar bisa dibeli pembeli lain.
+    Karena setiap koleksi PocketThrift <strong class="text-charcoal">hanya memiliki 1 stok</strong> (aturan Find It. Love It. Own It.), kunci pada item pilihanmu telah dilepas kembali ke katalog agar bisa dibeli pembeli lain.
   </p>
 
   <?php if (! empty($orderItems)): ?>

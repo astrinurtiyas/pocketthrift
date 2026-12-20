@@ -38,7 +38,7 @@
         </h4>
         <ul class="list-unstyled d-flex flex-column gap-2 text-body-sm text-white text-opacity-75 mb-0">
           <li><strong class="text-white">Khusus 1-of-1:</strong> Hanya 1 stok untuk tiap item.</li>
-          <li><strong class="text-white">Siapa Cepat Dia Dapat:</strong> Masuk tas belum mengunci stok sampai lanjut checkout.</li>
+          <li><strong class="text-white">Find It. Love It. Own It.:</strong> Masuk tas belum mengunci stok sampai lanjut checkout.</li>
           <li><strong class="text-white">Kunci 15 Menit:</strong> Otomatis lepas kembali ke katalog jika belum dibayar.</li>
           <li><strong class="text-white">Arsip Terjual:</strong> Tetap tampil transparan sebagai referensi koleksi.</li>
           <li><strong class="text-white">Pengiriman:</strong> J&amp;T, JNE, SiCepat, AnterAja lengkap dengan resi.</li>

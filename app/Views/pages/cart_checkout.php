@@ -12,7 +12,7 @@
       <span class="text-charcoal fw-bold">/</span>
       <span class="text-charcoal fw-bold">Tas &amp; Checkout</span>
     </nav>
-    <span class="text-mono-sm text-gray-pt text-uppercase">1 Item = 1 Stok · Siapa Cepat Dia Dapat</span>
+    <span class="text-mono-sm text-gray-pt text-uppercase">1 Item = 1 Stok · Find It. Love It. Own It.</span>
   </div>
 </div>
 

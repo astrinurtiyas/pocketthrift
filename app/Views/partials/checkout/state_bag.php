@@ -127,7 +127,7 @@ $availCount = count($availableItems);
           <div class="mt-3 p-3 bg-surface border-start border-4 border-charcoal d-flex align-items-center gap-2 text-body-sm">
             <span class="material-symbols-outlined text-charcoal text-body-lg flex-shrink-0">info</span>
             <span class="text-charcoal">
-              <strong>Siapa Cepat Dia Dapat:</strong> Masuk tas <strong>belum</strong> mengunci stok 1-of-1 ini. Tekan tombol Checkout untuk mulai kunci stok 15 menit.
+              <strong>Find It. Love It. Own It.:</strong> Masuk tas <strong>belum</strong> mengunci stok 1-of-1 ini. Tekan tombol Checkout untuk mulai kunci stok 15 menit.
             </span>
           </div>
         <?php endif; ?>
@@ -190,7 +190,7 @@ $availCount = count($availableItems);
             <?php endif; ?>
 
             <p class="text-mono-sm text-center text-gray-pt mb-0">
-              Siapa cepat dia dapat. Waktu kunci 15 menit dimulai segera setelah kamu lanjut ke checkout.
+              Find It. Love It. Own It.. Waktu kunci 15 menit dimulai segera setelah kamu lanjut ke checkout.
             </p>
           </div>
         </div>
