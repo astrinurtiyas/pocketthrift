@@ -72,7 +72,7 @@
               <?php endif; ?>
             </td>
             <td class="py-3 px-3 text-end">
-              <form action="<?= site_url('admin/categories/' . (int) $cat['id'] . '/delete') ?>" method="POST" class="d-inline" onsubmit="return confirm('Delete category <?= esc($cat['name']) ?>?');">
+              <form action="<?= site_url('admin/categories/' . (int) $cat['id'] . '/delete') ?>" method="POST" class="d-inline" data-category-name="<?= esc($cat['name']) ?>" onsubmit="return confirm('Delete category ' + this.getAttribute('data-category-name') + '?');">
                 <?= csrf_field() ?>
                 <button type="submit"
                         class="btn btn-pt btn-pt-outline btn-sm py-1 px-3 font-mono-pt text-label-sm <?= $totItems > 0 ? 'opacity-50' : '' ?>"

@@ -306,6 +306,7 @@ $colCount        = $isSingleCategory ? 6 : 7;
         </div>
 
         <form id="admin-product-form" method="POST" enctype="multipart/form-data" class="d-flex flex-column gap-4">
+          <?= csrf_field() ?>
           <input type="hidden" name="return_to" value="<?= esc($currentReturnTo) ?>">
 
           <!-- STEP 1: CATEGORY SELECTOR (ALWAYS FIRST) -->
