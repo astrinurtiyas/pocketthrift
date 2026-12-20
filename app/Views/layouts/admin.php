@@ -25,7 +25,7 @@ $stats          = $stats ?? [];
   <aside id="admin-sidebar-offcanvas"
          tabindex="-1"
          aria-labelledby="admin-sidebar-label"
-         class="offcanvas-lg offcanvas-start pt-admin-sidebar d-flex flex-column">
+         class="offcanvas-lg offcanvas-start pt-admin-sidebar d-flex flex-column d-print-none">
 
     <!-- ADMIN LOGO HEADER -->
     <div class="px-4 d-flex align-items-center justify-content-between border-bottom border-white border-opacity-10" style="height: 80px;">
@@ -59,6 +59,15 @@ $stats          = $stats ?? [];
           <span>Overview</span>
         </div>
         <span class="text-mono-sm bg-accent text-charcoal px-1 fw-bold">LIVE</span>
+      </a>
+
+      <a id="nav-btn-reports"
+         href="<?= site_url('admin/reports') ?>"
+         class="admin-nav-item pt-admin-nav-link text-label-md text-uppercase fw-bold <?= $activeAdminNav === 'reports' ? 'is-active' : '' ?>">
+        <div class="d-flex align-items-center gap-3">
+          <span class="material-symbols-outlined text-body-lg">bar_chart</span>
+          <span>Laporan</span>
+        </div>
       </a>
 
       <a id="nav-btn-products"
@@ -147,7 +156,7 @@ $stats          = $stats ?? [];
   <div class="flex-grow-1 d-flex flex-column overflow-x-hidden">
 
     <!-- TOP ADMIN TOOLBAR -->
-    <header class="pt-sticky-header bg-white border-bottom border-charcoal-soft px-3 px-lg-4 d-flex align-items-center justify-content-between gap-3" style="height: 76px;">
+    <header class="pt-sticky-header bg-white border-bottom border-charcoal-soft px-3 px-lg-4 d-flex align-items-center justify-content-between gap-3 d-print-none" style="height: 76px;">
       <div class="d-flex align-items-center gap-3 overflow-hidden">
         <button type="button"
                 id="btn-admin-sidebar-toggle"

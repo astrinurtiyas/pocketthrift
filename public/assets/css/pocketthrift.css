@@ -875,3 +875,64 @@
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background: var(--pt-gray);
 }
+
+/* --------------------------------------------------------------------------
+   8. Admin Report Helpers & Print Stylesheet
+   -------------------------------------------------------------------------- */
+.pt-report-bar-track {
+  height: 6px;
+  background-color: var(--pt-surface);
+  border: 1px solid rgba(20, 20, 20, 0.15);
+  overflow: hidden;
+}
+
+.pt-report-bar-fill {
+  height: 100%;
+  background-color: var(--pt-accent);
+  border-right: 1px solid var(--pt-charcoal);
+}
+
+.pt-report-bar-fill-dark {
+  height: 100%;
+  background-color: var(--pt-charcoal);
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #141414 !important;
+    display: block !important;
+  }
+
+  .pt-admin-sidebar,
+  .pt-sticky-header,
+  .toast-container,
+  .d-print-none {
+    display: none !important;
+  }
+
+  main.container-fluid {
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .pt-card,
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .table-responsive {
+    overflow: visible !important;
+  }
+
+  .pt-print-expand-table {
+    font-size: 11px !important;
+  }
+
+  a {
+    color: #141414 !important;
+    text-decoration: none !important;
+  }
+}

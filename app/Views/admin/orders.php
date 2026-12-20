@@ -106,7 +106,7 @@ $needsRefundCount = (int) ($stats['needsRefundOrders'] ?? 0);
               default                          => 'bg-surface text-charcoal border-charcoal-soft',
           };
           ?>
-          <tr>
+          <tr id="order-<?= esc($order['order_number']) ?>">
             <td class="py-3 px-3 text-nowrap">
               <div class="font-mono-pt fw-bold text-mono-sm text-charcoal">#<?= esc($order['order_number']) ?></div>
               <div class="text-mono-sm text-gray-pt"><?= esc(date('d M, H:i', strtotime((string) $order['created_at']))) ?> WIB</div>

@@ -49,6 +49,10 @@ $routes->group('admin', ['filter' => 'admin', 'namespace' => 'App\Controllers\Ad
     $routes->get('account', 'AuthController::account');
     $routes->post('account/password', 'AuthController::updatePassword');
 
+    $routes->get('reports', 'ReportController::index');
+    $routes->get('reports/data', 'ReportController::data');
+    $routes->get('reports/export', 'ReportController::export');
+
     $routes->get('products', 'ProductController::index');
     $routes->get('products/(:num)/json', 'ProductController::showJson/$1');
     $routes->post('products', 'ProductController::create');
