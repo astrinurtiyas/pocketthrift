@@ -63,7 +63,7 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
 
       <!-- Right Lookbook Photo Showcase -->
       <div class="col-12 col-lg-6 position-relative bg-charcoal border-top border-lg-top-0 border-start-lg border-white border-opacity-10" style="min-height: 360px;">
-        <img src="<?= esc($placeholderImg) ?>" alt="Lookbook Streetwear Acubi PocketThrift" loading="lazy" class="w-100 h-100 object-fit-cover" style="filter: grayscale(15%) contrast(1.08);">
+        <img src="<?= esc(item_image_url('uploads/items/deconstructed-plaid-shacket.jpg')) ?>" alt="Lookbook Streetwear Acubi PocketThrift" loading="lazy" class="w-100 h-100 object-fit-contain bg-white">
         <div class="position-absolute bottom-0 end-0 m-3 bg-charcoal border border-white border-opacity-25 px-3 py-2 text-mono-sm text-white d-inline-flex align-items-center gap-2">
           <span class="d-inline-block rounded-circle bg-accent" style="width: 8px; height: 8px;"></span>
           <span>DROP 04 · KOLEKSI EKSKLUSIF</span>
@@ -98,8 +98,8 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
       <!-- Category 1: Women -->
       <div class="col">
         <a href="<?= site_url('catalog?category=women') ?>" class="pt-card pt-category-card pt-group d-flex flex-column h-100 p-3 text-decoration-none">
-          <div class="ratio ratio-4x3 bg-surface overflow-hidden mb-3 border border-charcoal-soft position-relative">
-            <img src="<?= esc($placeholderImg) ?>" alt="Koleksi Preloved Wanita" loading="lazy" class="w-100 h-100 object-fit-cover pt-zoom-img">
+          <div class="ratio ratio-4x3 bg-white overflow-hidden mb-3 border border-charcoal-soft position-relative">
+            <img src="<?= esc(item_image_url('uploads/items/bungee-parachute-midi-skirt.jpg')) ?>" alt="Koleksi Preloved Wanita" loading="lazy" class="w-100 h-100 object-fit-contain pt-zoom-img">
             <div class="pt-category-badge position-absolute top-0 start-0 m-2 font-mono-pt text-label-sm fw-bold px-2 py-1 text-uppercase w-auto h-auto">
               <?= esc((string) $womenCount) ?> Unit Tersedia
             </div>
@@ -117,8 +117,8 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
       <!-- Category 2: Men -->
       <div class="col">
         <a href="<?= site_url('catalog?category=men') ?>" class="pt-card pt-category-card pt-group d-flex flex-column h-100 p-3 text-decoration-none">
-          <div class="ratio ratio-4x3 bg-surface overflow-hidden mb-3 border border-charcoal-soft position-relative">
-            <img src="<?= esc($placeholderImg) ?>" alt="Koleksi Preloved Pria" loading="lazy" class="w-100 h-100 object-fit-cover pt-zoom-img">
+          <div class="ratio ratio-4x3 bg-white overflow-hidden mb-3 border border-charcoal-soft position-relative">
+            <img src="<?= esc(item_image_url('uploads/items/deconstructed-plaid-shacket.jpg')) ?>" alt="Koleksi Preloved Pria" loading="lazy" class="w-100 h-100 object-fit-contain pt-zoom-img">
             <div class="pt-category-badge position-absolute top-0 start-0 m-2 font-mono-pt text-label-sm fw-bold px-2 py-1 text-uppercase w-auto h-auto">
               <?= esc((string) $menCount) ?> Unit Tersedia
             </div>
@@ -136,8 +136,8 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
       <!-- Category 3: Kids -->
       <div class="col">
         <a href="<?= site_url('catalog?category=kids') ?>" class="pt-card pt-category-card pt-group d-flex flex-column h-100 p-3 text-decoration-none">
-          <div class="ratio ratio-4x3 bg-surface overflow-hidden mb-3 border border-charcoal-soft position-relative">
-            <img src="<?= esc($placeholderImg) ?>" alt="Koleksi Preloved Anak" loading="lazy" class="w-100 h-100 object-fit-cover pt-zoom-img">
+          <div class="ratio ratio-4x3 bg-white overflow-hidden mb-3 border border-charcoal-soft position-relative">
+            <img src="<?= esc(item_image_url('uploads/items/kids-mini-streetwear-hoodie.jpg')) ?>" alt="Koleksi Preloved Anak" loading="lazy" class="w-100 h-100 object-fit-contain pt-zoom-img">
             <div class="pt-category-badge position-absolute top-0 start-0 m-2 font-mono-pt text-label-sm fw-bold px-2 py-1 text-uppercase w-auto h-auto">
               <?= esc((string) $kidsCount) ?> Unit Tersedia
             </div>
@@ -177,7 +177,7 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
       <div class="col">
         <a href="<?= site_url('catalog?style=' . ItemModel::STYLE_GIRLY) ?>" class="pt-card pt-style-card pt-group bg-surface d-flex flex-column h-100 p-2 p-sm-3 text-decoration-none">
           <div class="pt-photo mb-3 border border-charcoal-soft bg-white">
-            <img src="<?= esc($placeholderImg) ?>" alt="Preloved Gaya Girly" loading="lazy" class="pt-zoom-img">
+            <img src="<?= esc(item_image_url('uploads/items/coquette-lace-trim-cami.jpg')) ?>" alt="Preloved Gaya Girly" loading="lazy" class="pt-zoom-img">
             <span class="position-absolute top-0 start-0 m-2 font-mono-pt text-label-sm fw-bold px-2 py-1 text-uppercase pt-style-badge">Girly Coquette</span>
           </div>
           <h3 class="text-headline-sm text-uppercase text-charcoal mb-1">Girly</h3>
@@ -189,7 +189,7 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
       <div class="col">
         <a href="<?= site_url('catalog?style=' . ItemModel::STYLE_Y2K) ?>" class="pt-card pt-style-card pt-group bg-surface d-flex flex-column h-100 p-2 p-sm-3 text-decoration-none">
           <div class="pt-photo mb-3 border border-charcoal-soft bg-white">
-            <img src="<?= esc($placeholderImg) ?>" alt="Preloved Gaya Y2K" loading="lazy" class="pt-zoom-img">
+            <img src="<?= esc(item_image_url('uploads/items/distressed-cyber-bolero-top.jpg')) ?>" alt="Preloved Gaya Y2K" loading="lazy" class="pt-zoom-img">
             <span class="position-absolute top-0 start-0 m-2 font-mono-pt text-label-sm fw-bold px-2 py-1 text-uppercase pt-style-badge">Y2K Cyber</span>
           </div>
           <h3 class="text-headline-sm text-uppercase text-charcoal mb-1">Y2K</h3>
@@ -201,7 +201,7 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
       <div class="col">
         <a href="<?= site_url('catalog?style=' . ItemModel::STYLE_OVERSIZE) ?>" class="pt-card pt-style-card pt-group bg-surface d-flex flex-column h-100 p-2 p-sm-3 text-decoration-none">
           <div class="pt-photo mb-3 border border-charcoal-soft bg-white">
-            <img src="<?= esc($placeholderImg) ?>" alt="Preloved Gaya Oversize" loading="lazy" class="pt-zoom-img">
+            <img src="<?= esc(item_image_url('uploads/items/washed-boxy-heavyweight-tee.jpg')) ?>" alt="Preloved Gaya Oversize" loading="lazy" class="pt-zoom-img">
             <span class="position-absolute top-0 start-0 m-2 font-mono-pt text-label-sm fw-bold px-2 py-1 text-uppercase pt-style-badge">Potongan Oversize</span>
           </div>
           <h3 class="text-headline-sm text-uppercase text-charcoal mb-1">Oversize</h3>
@@ -213,7 +213,7 @@ $placeholderImg = base_url('assets/images/placeholder-item.svg');
       <div class="col">
         <a href="<?= site_url('catalog?style=' . ItemModel::STYLE_SPORTY_CASUAL) ?>" class="pt-card pt-style-card pt-group bg-surface d-flex flex-column h-100 p-2 p-sm-3 text-decoration-none">
           <div class="pt-photo mb-3 border border-charcoal-soft bg-white">
-            <img src="<?= esc($placeholderImg) ?>" alt="Preloved Gaya Sporty Casual" loading="lazy" class="pt-zoom-img">
+            <img src="<?= esc(item_image_url('uploads/items/washed-tactical-parachute-pants.jpg')) ?>" alt="Preloved Gaya Sporty Casual" loading="lazy" class="pt-zoom-img">
             <span class="position-absolute top-0 start-0 m-2 font-mono-pt text-label-sm fw-bold px-2 py-1 text-uppercase pt-style-badge">Sporty Casual</span>
           </div>
           <h3 class="text-headline-sm text-uppercase text-charcoal mb-1">Sporty Casual</h3>
