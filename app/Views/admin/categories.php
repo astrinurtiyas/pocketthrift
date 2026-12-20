@@ -45,6 +45,12 @@
       </thead>
       <tbody>
         <?php foreach ($categories as $cat): ?>
+          <?php
+          $totItems   = (int) ($cat['total_items'] ?? 0);
+          $availItems = (int) ($cat['available_count'] ?? 0);
+          $bookItems  = (int) ($cat['booked_count'] ?? 0);
+          $soldItems  = (int) ($cat['sold_count'] ?? 0);
+          ?>
           <tr>
             <td class="py-3 px-3 font-mono-pt text-mono-sm fw-bold text-charcoal">#<?= esc((string) $cat['id']) ?></td>
             <td class="py-3 px-3">
@@ -57,11 +63,20 @@
               </form>
             </td>
             <td class="py-3 px-3 text-mono-sm text-gray-pt"><?= esc($cat['slug']) ?></td>
-            <td class="py-3 px-3 text-mono-sm fw-bold text-charcoal"><?= esc((string) $cat['total_items']) ?> item(s)</td>
+            <td class="py-3 px-3">
+              <a href="<?= site_url('admin/products?category=' . urlencode((string) $cat['slug'])) ?>" class="text-mono-sm fw-bold text-charcoal text-decoration-underline">
+                <?= esc((string) $totItems) ?> item(s)
+              </a>
+              <?php if ($totItems > 0): ?>
+                <div class="text-mono-sm text-gray-pt"><?= esc((string) $availItems) ?> avail · <?= esc((string) $bookItems) ?> book · <?= esc((string) $soldItems) ?> sold</div>
+              <?php endif; ?>
+            </td>
             <td class="py-3 px-3 text-end">
               <form action="<?= site_url('admin/categories/' . (int) $cat['id'] . '/delete') ?>" method="POST" class="d-inline" onsubmit="return confirm('Delete category <?= esc($cat['name']) ?>?');">
                 <?= csrf_field() ?>
-                <button type="submit" class="btn btn-pt btn-pt-outline btn-sm py-1 px-3 font-mono-pt text-label-sm">
+                <button type="submit"
+                        class="btn btn-pt btn-pt-outline btn-sm py-1 px-3 font-mono-pt text-label-sm <?= $totItems > 0 ? 'opacity-50' : '' ?>"
+                        <?= $totItems > 0 ? 'disabled title="Tidak dapat dihapus selama masih ada barang"' : '' ?>>
                   Delete
                 </button>
               </form>

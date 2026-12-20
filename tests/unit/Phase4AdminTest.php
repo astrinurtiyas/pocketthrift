@@ -174,13 +174,17 @@ final class Phase4AdminTest extends CIUnitTestCase
                     return '';
                 }
             },
-            'categories'     => [['id' => 1, 'name' => 'Women', 'slug' => 'women']],
-            'suggestedSku'   => 'PT-0017',
-            'filters'        => ['q' => '', 'status' => 'all', 'category' => 'all'],
+            'categories'       => [['id' => 1, 'name' => 'Women', 'slug' => 'women', 'total_items' => 1, 'available_count' => 1, 'booked_count' => 0, 'sold_count' => 0]],
+            'allCounts'        => ['total' => 1, 'available' => 1, 'booked' => 0, 'sold' => 0],
+            'activeCategory'   => null,
+            'categoryRulesMap' => \App\Models\ItemModel::buildCategoryRulesMap([['id' => 1, 'name' => 'Women', 'slug' => 'women']]),
+            'orderedItemIds'   => [],
+            'suggestedSku'     => 'PT-0017',
+            'filters'          => ['q' => '', 'status' => 'all', 'category' => 'all', 'sort' => 'newest', 'page' => 1],
         ]);
         $this->assertStringContainsString('Deconstructed Plaid Shacket', $productsHtml);
         $this->assertStringContainsString('PT-0017', $productsHtml);
-        $this->assertStringContainsString('Title :: tip text', $productsHtml);
+        $this->assertStringNotContainsString('styling_tips', $productsHtml);
 
         $ordersHtml = view('admin/orders', [
             'title'          => 'Admin Orders',

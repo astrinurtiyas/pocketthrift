@@ -73,6 +73,131 @@ class ItemModel extends Model
         self::CONDITION_RAW      => 'Distressed / Raw',
     ];
 
+    /**
+     * Single source of truth for per-category product form & server validation rules.
+     * Any category slug not listed here automatically falls back to GENERIC_CATEGORY_RULE.
+     *
+     * @var array<string, array{
+     *   garment_types: list<string>,
+     *   sizes: list<string>,
+     *   allow_custom_size: bool,
+     *   measurements: array<string, string>
+     * }>
+     */
+    public const CATEGORY_RULES = [
+        'women' => [
+            'garment_types'     => [
+                'Outerwear & Shackets',
+                'Cargo & Pants',
+                'Tops & Boleros',
+                'Parachute Skirts',
+                'Footwear & Boots',
+            ],
+            'sizes'             => ['XS', 'S', 'M', 'L', 'XL', 'One Size'],
+            'allow_custom_size' => false,
+            'measurements'      => [
+                'chest'    => 'Lebar Dada (cm)',
+                'length'   => 'Panjang Badan (cm)',
+                'shoulder' => 'Lebar Bahu (cm)',
+            ],
+        ],
+        'men' => [
+            'garment_types'     => [
+                'Outerwear & Shackets',
+                'Cargo & Pants',
+                'Tops & Boleros',
+                'Footwear & Boots',
+            ],
+            'sizes'             => ['XS', 'S', 'M', 'L', 'XL', 'One Size'],
+            'allow_custom_size' => false,
+            'measurements'      => [
+                'chest'    => 'Lebar Dada (cm)',
+                'length'   => 'Panjang Badan (cm)',
+                'shoulder' => 'Lebar Bahu (cm)',
+            ],
+        ],
+        'kids' => [
+            'garment_types'     => [
+                'Outerwear & Shackets',
+                'Cargo & Pants',
+                'Tops & Boleros',
+                'Parachute Skirts',
+                'Footwear & Boots',
+            ],
+            'sizes'             => ['2-3Y', '4-5Y', '6-7Y', '8-9Y', '10-12Y'],
+            'allow_custom_size' => false,
+            'measurements'      => [
+                'chest'  => 'Lebar Dada (cm)',
+                'length' => 'Panjang Badan (cm)',
+            ],
+        ],
+        'accessories-bags' => [
+            'garment_types'     => [
+                'Bags & Accessories',
+                'Footwear & Boots',
+            ],
+            'sizes'             => ['One Size'],
+            'allow_custom_size' => true,
+            'measurements'      => [
+                'chest'  => 'Lebar (cm, opsional)',
+                'length' => 'Panjang (cm, opsional)',
+            ],
+        ],
+    ];
+
+    public const GENERIC_CATEGORY_RULE = [
+        'garment_types'     => [
+            'Outerwear & Shackets',
+            'Cargo & Pants',
+            'Tops & Boleros',
+            'Parachute Skirts',
+            'Footwear & Boots',
+            'Bags & Accessories',
+        ],
+        'sizes'             => ['One Size'],
+        'allow_custom_size' => true,
+        'measurements'      => [
+            'chest'  => 'Lebar (cm, opsional)',
+            'length' => 'Panjang (cm, opsional)',
+        ],
+    ];
+
+    /**
+     * Resolve the category-specific form/validation rule set, falling back to GENERIC_CATEGORY_RULE.
+     *
+     * @return array{garment_types: list<string>, sizes: list<string>, allow_custom_size: bool, measurements: array<string, string>}
+     */
+    public static function getCategoryRule(string $categorySlug): array
+    {
+        $slug = strtolower(trim($categorySlug));
+
+        return self::CATEGORY_RULES[$slug] ?? self::GENERIC_CATEGORY_RULE;
+    }
+
+    /**
+     * Build a map of category_id => rule array for frontend dynamic form adaptation.
+     *
+     * @param list<array<string, mixed>> $categories
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public static function buildCategoryRulesMap(array $categories): array
+    {
+        $map = [];
+        foreach ($categories as $cat) {
+            $id        = (int) ($cat['id'] ?? 0);
+            $slug      = (string) ($cat['slug'] ?? '');
+            $rule      = self::getCategoryRule($slug);
+            $map[$id]  = array_merge($rule, [
+                'id'   => $id,
+                'name' => (string) ($cat['name'] ?? ''),
+                'slug' => $slug,
+            ]);
+        }
+
+        return $map;
+    }
+
     public const SORTS = [
         'featured',
         'price-asc',
@@ -123,7 +248,7 @@ class ItemModel extends Model
         'name'                => 'required|max_length[160]',
         'style'               => 'required|in_list[girly,y2k,oversize,sporty_casual]',
         'garment_type'        => 'required|max_length[60]',
-        'size'                => 'required|max_length[10]',
+        'size'                => 'required|max_length[30]',
         'price'               => 'required|integer|greater_than[0]',
         'measure_chest_cm'    => 'permit_empty|integer',
         'measure_length_cm'   => 'permit_empty|integer',
