@@ -242,50 +242,11 @@ $ordersUrl    = site_url('orders?order=' . urlencode($order['order_number']));
           </div>
         </section>
 
-        <!-- SECTION 3: INSTANT PAYMENT VIA MIDTRANS SNAP -->
-        <section class="bg-white border border-charcoal-soft p-4">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 border-bottom border-charcoal-soft">
-            <div class="d-flex align-items-center gap-2">
-              <span class="bg-charcoal text-white font-mono-pt text-label-sm d-inline-flex align-items-center justify-content-center fw-bold" style="width: 28px; height: 28px;">3</span>
-              <h2 class="text-headline-sm text-uppercase text-charcoal mb-0">
-                Pembayaran Instan (Midtrans)
-              </h2>
-            </div>
-            <span class="text-mono-sm text-gray-pt text-uppercase">Konfirmasi Otomatis</span>
+        <?php if (empty($midtransConfigured)): ?>
+          <div class="alert rounded-0 bg-surface border border-2 border-charcoal text-mono-sm text-charcoal mb-0" role="alert">
+            <strong>Konfigurasi pembayaran belum aktif:</strong> Lengkapi kredensial Midtrans di <code>.env</code> untuk membuka popup Midtrans Snap.
           </div>
-
-          <div class="row g-3 align-items-center mt-2">
-            <div class="col-12 col-md-7">
-              <p class="text-body-sm text-charcoal mb-2">
-                Klik <strong>Bayar Sekarang</strong> untuk memilih metode pembayaran favoritmu lewat popup resmi Midtrans Snap. Pesanan 1-of-1 langsung terkonfirmasi otomatis begitu pembayaran selesai — tanpa perlu upload bukti transfer.
-              </p>
-              <div class="d-flex flex-wrap gap-2">
-                <span class="bg-surface border border-charcoal-soft px-2 py-1 text-mono-sm text-charcoal">QRIS</span>
-                <span class="bg-surface border border-charcoal-soft px-2 py-1 text-mono-sm text-charcoal">GoPay / ShopeePay</span>
-                <span class="bg-surface border border-charcoal-soft px-2 py-1 text-mono-sm text-charcoal">Virtual Account (BCA / BNI / BRI / Mandiri)</span>
-                <span class="bg-surface border border-charcoal-soft px-2 py-1 text-mono-sm text-charcoal">Kartu Kredit / Debit</span>
-              </div>
-            </div>
-
-            <div class="col-12 col-md-5">
-              <div class="bg-surface border border-charcoal-soft p-3">
-                <div class="d-flex align-items-center gap-2 text-label-md fw-bold text-uppercase text-charcoal mb-1">
-                  <span class="material-symbols-outlined text-body-lg">verified_user</span>
-                  <span>Kunci Otomatis 1-of-1</span>
-                </div>
-                <p class="text-mono-sm text-charcoal mb-0">
-                  Begitu pembayaran terverifikasi Midtrans, status pesanan langsung berubah menjadi <strong>Pesanan Dibuat</strong> dan item ditandai <strong>TERJUAL</strong>.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <?php if (empty($midtransConfigured)): ?>
-            <div class="alert rounded-0 bg-surface border border-2 border-charcoal text-mono-sm text-charcoal mt-3 mb-0" role="alert">
-              <strong>Konfigurasi pembayaran belum aktif:</strong> Lengkapi kredensial Midtrans di <code>.env</code> untuk membuka popup Midtrans Snap.
-            </div>
-          <?php endif; ?>
-        </section>
+        <?php endif; ?>
 
       </div>
 
