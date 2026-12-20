@@ -422,14 +422,14 @@
   width: 100%;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  background-color: var(--pt-surface);
+  background-color: #ffffff;
 }
 
-.pt-photo > img {
+.pt-photo img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: opacity 200ms var(--pt-ease-out);
 }
 
